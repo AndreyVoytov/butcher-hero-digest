@@ -132,8 +132,8 @@ dialog::backdrop{background:#06060dbf;backdrop-filter:blur(5px)}
  #date{font-size:12px;padding:7px 10px;gap:7px;background:#171525b8}
  #total{font-size:12px;color:#f3edf5;text-shadow:0 1px 3px black}
  #notice{padding:11px 13px;font-size:13px;margin:-3px 0 15px;gap:5px}
- .filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:2px 0;gap:1px;margin:0 -16px 11px;padding-inline:16px}
- .filters button{font-size:13px;padding:6px 11px;min-height:37px}
+ .filters{gap:1px;padding:2px 0;margin:0 0 11px;justify-content:flex-start}
+ .filters button{font-size:13px;padding:6px 8px;min-height:37px;gap:5px}
  .story{padding:17px 16px 14px;border-radius:14px;margin-bottom:12px}
  .story h2{font-size:20px;margin:12px 0 7px}
  .meta,.tag,.by,.scope{font-size:12px}
@@ -145,10 +145,13 @@ dialog::backdrop{background:#06060dbf;backdrop-filter:blur(5px)}
  footer{font-size:12px}#content{padding-inline:18px}
 }
 @media(max-width:390px){
- .wrap{width:calc(100% - 24px)}.filters{margin-inline:-12px;padding-inline:12px}
+ .wrap{width:calc(100% - 24px)}.filters button{padding-inline:6px}
  .hero{padding:20px 14px 15px}.eyebrow{letter-spacing:1px}
  #datebar{gap:7px}#date{padding:6px 8px;gap:5px}#total{font-size:11px}
  .actions a svg{display:none}.story{padding-inline:14px}.story h2{font-size:19px}
  .meta{gap:7px;font-size:11px}.label{max-width:41%}
+}
+@media(max-width:360px){
+ .filters button{padding-inline:4px;font-size:12px}.filters b{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -116,3 +116,24 @@ test('Ручной запуск отклоняет посторонний Origin
   const req=new Request('https://demo.test/api/run',{method:'POST',headers:{Origin:'https://other.example','X-Digest':'run'}})
   assert.equal((await worker.fetch(req,{})).status,403)
 })
+test('Только заголовок остаётся помеченным даже при уверенной разметке модели',async()=>{
+  const env=sqlite()
+  const video={...review,kind:'video',coverage:'title',title:'Butcher Hero — 57 secret chests',text:''}
+  await run(env,{...options,load:load(video)})
+  const [card]=(await read(env.DB)).cards
+  assert.equal(card.label,'title')
+  assert.equal(card.links[0].coverage,'title')
+})
+test('Дневной лимит сохраняет все оставшиеся материалы для следующего дня',async()=>{
+  const env=sqlite()
+  env.DB.prepare('INSERT INTO budget VALUES(?,?)').bind(dayOf(now),30).run()
+  const report=await run(env,options)
+  assert.equal(report.pending,1)
+  assert.equal((await read(env.DB)).cards.length,0)
+  await run(env,{...options,now:now+86400000,load:load()})
+  assert.equal((await read(env.DB)).cards.length,1)
+})
+test('Переход через полночь в Тбилиси и единая дата архива',()=>{
+  assert.equal(dayOf(Date.parse('2026-12-16T19:59:59Z')),'2026-12-16')
+  assert.equal(dayOf(Date.parse('2026-12-16T20:00:00Z')),'2026-12-17')
+})
