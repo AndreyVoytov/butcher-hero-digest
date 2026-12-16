@@ -1,14 +1,15 @@
+import {enrich,videoText} from './video.js'
 import {decode} from 'html-entities'
 import {watch,rules} from './config.js'
 import {keep,canonical} from './filter.js'
 
 const enc=encodeURIComponent
-const plain = (s='')=>decode(s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim()
-const tag=(s,k)=>s.match(new RegExp('<'+k+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+k+'>','i'))?.[1].replace(/^<!\[CDATA\[|\]\]>$/g,'').trim()||''
+export const plain = (s='')=>decode(s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim()
+export const tag=(s,k)=>s.match(new RegExp('<'+k+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+k+'>','i'))?.[1].replace(/^<!\[CDATA\[|\]\]>$/g,'').trim()||''
 const iso = n => new Date(n).toISOString()
 const valid = (v,msg='Изменился формат ответа')=>{if(!v) throw Error(msg);return v}
 const day=86400000
-async function get(url,headers={}) {
+export async function get(url,headers={}) {
   const r=await fetch(url,{signal:AbortSignal.timeout(10500),headers:{'user-agent':'BHCommunityDigest/1.0 (independent game digest)','accept-language':'en-US,en;q=0.8',...headers}})
   if(!r.ok) {r.body?.cancel();throw Error('HTTP '+r.status)}
   const text=await r.text()
@@ -25,7 +26,7 @@ async function parts(inputs,fn,note) {
   return good.flatMap(r=>r.value)
 }
 
-async function apple({note}) {
+export async function apple({note}) {
   return parts(['us','ru'],async region=>{
     const {feed}=await json('https://itunes.apple.com/'+region+'/rss/customerreviews/id=6757722046/sortby=mostrecent/json')
     valid(feed?.id && Array.isArray(feed.entry))
@@ -87,7 +88,7 @@ async function checkApp({since,note}) {
     return {...i,kind:'guide',text,coverage}
   }))
 }
-async function news({now,note}) {
+export async function news({now,note}) {
   return parts(['en-US','ru-RU'],async lang=>{
     const [l,c]=lang.split('-')
     const q=enc('('+watch.news+') when:7d')
@@ -143,7 +144,7 @@ export function tweets(data) {
   })
 }
 async function xSearch({env,note,now}) {
-  if(!env.X_BEARER_TOKEN) throw Error('Нужен ключ X API')
+  if(!env.X_BEARER_TOKEN) throw Error('Прямой поиск отключён без ключа X API')
   const search=async q=>tweets(await json('https://api.x.com/2/tweets/search/recent?'+new URLSearchParams({
     query:q,'tweet.fields':'author_id,created_at,conversation_id,referenced_tweets',
     expansions:'author_id,referenced_tweets.id,referenced_tweets.id.author_id','user.fields':'username',max_results:'50'
@@ -158,7 +159,7 @@ async function xSearch({env,note,now}) {
   return rows.concat(await parts(ids,async id=>(await search('conversation_id:'+id+' -is:retweet')).map(i=>({...i,scoped:true})),note))
 }
 
-function ytPublic(html,now) {
+export function ytPublic(html,now) {
   const raw=valid(html.split('var ytInitialData = ')[1]?.split(';</script>')[0], 'Нет доступа к выдаче YouTube')
   const data=JSON.parse(raw)
   const sections=valid(data.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents)
@@ -170,9 +171,20 @@ function ytPublic(html,now) {
     const units={second:1,minute:60,hour:3600,day:86400,week:604800,month:2592000,year:31536000,s:1,m:60,h:3600,d:86400,w:604800,mo:2592000,y:31536000}
     const author=v.ownerText?.runs?.[0]
     const text=v.detailedMetadataSnippets?.[0]?.snippetText?.runs?.map(r=>r.text).join('')||''
-    return [{kind:'video',title:v.title.runs.map(r=>r.text).join(''),author:author?.text,handle:author?.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl,
+    return [{kind:'video',title:v.title.runs.map(r=>r.text).join(''),author:author?.text,channelId:author?.navigationEndpoint?.browseEndpoint?.browseId,handle:author?.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl,
       url:'https://www.youtube.com/watch?v='+v.videoId,date:iso(now-m[1]*units[m[2]]*1000),approx:true,
       text,coverage:text?'description':'title'}]
+  })
+}
+export function feedVideos(xml){
+  valid(xml.includes('<feed')&&xml.includes('</feed>'))
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(([,entry])=>{
+    const id=tag(entry,'yt:videoId'),raw=decode(tag(entry,'media:description'))
+    if(!/^[\w-]{11}$/.test(id)||!Date.parse(tag(entry,'published')))return []
+    const item={source:'YouTube',kind:'video',url:'https://www.youtube.com/watch?v='+id,
+      channelId:tag(entry,'yt:channelId'),date:iso(tag(entry,'published')),author:plain(tag(entry,'name')),
+      title:plain(tag(entry,'title')),raw,...videoText(raw)}
+    return keep(item)?[item]:[]
   })
 }
 async function youtube({env,since,now,note}) {
@@ -184,14 +196,8 @@ async function youtube({env,since,now,note}) {
     return Promise.all(hits.map(async item=>{
       try {
         const html=await get(item.url+'&hl=en')
-        const date=html.match(/itemprop="datePublished" content="([^"]+)"/)?.[1]
-        if(date){item.date=iso(date);item.approx=false}
-        const desc=html.match(/"shortDescription":("(?:[^"\\]|\\.)*")/)?.[1]
-        if(desc) item.text=JSON.parse(desc).split(/\n\s*(?:https?:|#|Join |Subscribe )/i)[0].trim().slice(0,1250)
-      } catch { /* Search results retain their approximate date. */ }
-      if(!item.text || /подписывайт|ставьте лайк|subscribe to|thanks for watching/i.test(item.text.slice(0,70))) item.text=''
-      item.coverage=item.text?'description':'title'
-      return item
+        return await enrich(item,html,get)
+      } catch { return {...item,...videoText(item.text)} }
     }))
   }
   return parts(watch.youtube,async q=>{
@@ -204,7 +210,7 @@ async function youtube({env,since,now,note}) {
     const channels=await json('https://www.googleapis.com/youtube/v3/channels?part=snippet&id='+[...new Set(videos.items.map(v=>v.snippet.channelId))].join(','),headers)
     const handles=new Map(channels.items.map(c=>[c.id,c.snippet.customUrl]))
     return videos.items.map(({id,snippet:s})=>({kind:'video',author:s.channelTitle,handle:handles.get(s.channelId),date:iso(s.publishedAt),
-      url:'https://www.youtube.com/watch?v='+id,title:plain(s.title),text:plain(s.description),coverage:s.description?'description':'title'}))
+      url:'https://www.youtube.com/watch?v='+id,title:plain(s.title),...videoText(s.description)}))
   },note)
 }
 
@@ -226,9 +232,9 @@ async function wiki({since,note,now}){
   },note)
 }
 const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
-function reason(e){
+export function reason(e){
   return e?.name==='TimeoutError'?'Время ожидания истекло':
-    /^(HTTP \d+|Нужен |Нет |Изменился )/.test(e.message)?e.message.slice(0,80):'Не удалось получить данные'
+    /^(HTTP \d+|Нужен |Прямой |Нет |Изменился )/.test(e.message)?e.message.slice(0,80):'Не удалось получить данные'
 }
 export async function collect(env,now,history={},sources=adapters) {
   return Promise.all(Object.entries(sources).map(async ([source,fn])=>{

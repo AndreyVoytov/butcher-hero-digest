@@ -16,6 +16,7 @@ const official={...review,url:origin,author:'Multicast Games',text:'Вышло �
 function sqlite(){
   const db=new DatabaseSync(':memory:')
   db.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'))
+  db.exec(readFileSync(new URL('../migrations/0002.sql',import.meta.url),'utf8'))
   return {DB:{
     prepare(sql){return {bind(...args){const stmt=db.prepare(sql)
       return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>stmt.run(...args)}}}},
@@ -136,4 +137,125 @@ test('Дневной лимит сохраняет все оставшиеся �
 test('Переход через полночь в Тбилиси и единая дата архива',()=>{
   assert.equal(dayOf(Date.parse('2026-12-16T19:59:59Z')),'2026-12-16')
   assert.equal(dayOf(Date.parse('2026-12-16T20:00:00Z')),'2026-12-17')
+})
+
+import {description,videoText,enrich} from '../src/video.js'
+import {references,verifyChannel,alertItems,embedX} from '../src/social.js'
+import {persist,discovery,cache} from '../src/scout.js'
+import {feedVideos} from '../src/sources.js'
+import {understand,videoPass} from '../src/gemini.js'
+import {scoreFilter,simulate} from '../public/bench.js'
+
+const id='Abc12345-X_'
+const video={...review,source:'YouTube',kind:'video',url:'https://www.youtube.com/watch?v='+id,coverage:'title',text:''}
+const intro='Всем привет! Подписывайтесь на канал.\nhttps://t.me/fans_channel\n00:00 Подготовка\n04:01 Расчёт кристаллов\n09:56 Улучшение колец'
+test('Главы и ссылка после приглашения подписаться не теряются',async()=>{
+  const html=JSON.stringify({shortDescription:intro})
+  const item=await enrich({...video},html)
+  assert.equal(item.coverage,'chapters')
+  assert.equal(item.chapters[1].seconds,241)
+  assert(!item.text.includes('Подписывайтесь'))
+  assert(!item.text.includes('t.me'))
+  assert.equal(references(description(html))[0].url,'https://t.me/fans_channel')
+  assert.equal(videoText('Subscribe to my channel').coverage,'title')
+})
+test('Публичный RSS канала содержит название, полное описание и дату',()=>{
+  const xml='<feed><entry><yt:videoId>'+id+'</yt:videoId><title>Butcher Hero</title><published>'+when+'</published><media:description>'+intro+'</media:description></entry></feed>'
+  const [i]=feedVideos(xml)
+  assert.equal(i.url,video.url)
+  assert.equal(i.chapters.length,3)
+  assert.equal(references(i.raw)[0].platform,'Telegram')
+})
+test('Отсечение приватных и официальных ссылок, дублей и поддельных доменов',()=>{
+  const refs=references('https://t.me/FanChannel/34 t.me/s/fanchannel/43 https://telegram.me/fanchannel t.me/+private t.me/joinchat/test t.me/addlist/bad discord.gg/VnESabRtfF https://discord.com/invite/Abc42 https://discord.gg/Abc42 https://fake.t.me/group https://t.me.evil.com/channel')
+  assert.deepEqual(refs.map(i=>i.url),['https://t.me/fanchannel','https://discord.gg/Abc42'])
+})
+test('Сбой повторной проверки сохраняет имя, размер и время успеха в D1',async()=>{
+  const env=sqlite()
+  const [ref]=references('https://t.me/FanChannel')
+  const first=await verifyChannel({...ref,first:when},now,async()=>'<div class="tgme_page_title"><span>Butcher Hero Fans</span></div><div class="tgme_page_extra">1 568 subscribers</div>')
+  const save=async c=>persist(env.DB,{channels:[c],items:[],checked:c.checked,checks:[]},'worker',Date.parse(c.checked))
+  await save(first)
+  const later=await verifyChannel(first,now+86400000,async()=>{throw Error('HTTP 503')})
+  await save(later)
+  await save(first)
+  const [record]=(await discovery(env.DB)).channels
+  assert.equal(record.members,1568)
+  assert.equal(record.lastOk,when)
+  assert.equal(record.state,'error')
+  assert.equal(record.name,'Butcher Hero Fans')
+})
+test('Приглашение Discord с истёкшим сроком не считается активным',async()=>{
+  const [ref]=references('https://discord.com/invite/PublicCode')
+  const item=await verifyChannel(ref,now,async()=>JSON.stringify({guild:{name:'Player club'},expires_at:when}))
+  assert.equal(item.state,'gone')
+})
+test('Ссылка X из Atom проверяется через oEmbed, ссылка на профиль не становится постом',async()=>{
+  const link='https://x.com/author/status/2000000000000000000'
+  const [item]=alertItems('<feed><entry><title>Butcher Hero</title><link href="https://www.google.com/url?url='+encodeURIComponent(link)+'"/><updated>'+when+'</updated></entry></feed>')
+  const [ref]=references(item.url)
+  assert.equal(ref.url,link)
+  const post=await embedX(ref,async()=>JSON.stringify({author_url:'https://twitter.com/author',html:'<p>Butcher Hero Gem Ring</p><a href="'+link+'">date</a>'}))
+  assert.equal(post.author,'author')
+  assert.equal(references('https://x.com/author').length,0)
+  await assert.rejects(embedX(ref,async()=>'{}'))
+})
+test('Видео с теми же главами не дублируется при смене площадки',()=>{
+  const item={...video,...videoText(intro+'\n12:30 Итоги')}
+  assert.equal(select([item,{...item,source:'Rutube',url:review.url,title:'Butcher Hero другое имя',text:'другая подпись'}]).length,1)
+  assert.notEqual(canonical(video.url),canonical(video.url+'&lc=demo1'))
+})
+test('Перепроверка заголовка заменяет его выжимкой в той же карточке без дубля',async()=>{
+  const env=sqlite()
+  await run(env,{...options,load:load(video),ai:async()=>assert.fail('no title summary')})
+  const item={...video,...videoText(intro)}
+  await persist(env.DB,{channels:[],checks:[],items:[item],checked:when},'worker',now)
+  assert.equal((await cache(env.DB,now)).length,1)
+  await run(env,{...options,load:load()})
+  const after=await read(env.DB)
+  assert.equal(after.cards.length,1)
+  assert.equal(after.cards[0].links.length,1)
+  assert.equal(after.cards[0].links[0].chapters[1].seconds,241)
+  assert.notEqual(after.cards[0].label,'title')
+  assert.equal((await run(env,{...options,load:load()})).ai.processed,0)
+})
+test('Gemini получает только URL публичного видео и возвращает выжимку с отметками',async()=>{
+  const env={GEMINI_API_KEY:'test'}
+  const item=await understand(video,env,async(url,request)=>{
+    assert(!url.includes('test'))
+    assert.equal(JSON.parse(request.body).contents[0].parts[0].fileData.fileUri,video.url)
+    const data={available:true,summary:'Автор проверяет одну сборку на первой волне и меняет снаряжение перед последним боссом.',moments:[{seconds:0,title:'Начало'},{seconds:241,title:'Подготовка'}]}
+    return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(data)}]}}]})
+  })
+  assert.equal(item.coverage,'gemini')
+  assert.equal(item.chapters[1].time,'04:01')
+  await assert.rejects(understand({...video,url:'https://evil.test/'},env))
+  await assert.rejects(understand(video,env,async()=>new Response(null,{status:429})),/429/)
+  await assert.rejects(understand(video,env,async()=>Response.json({})))
+  assert.equal((await videoPass({},[video],now)).check.state,'error')
+})
+test('Симулятор хранит очередь только в памяти. Дубли не проходят повторный запуск',()=>{
+  const cards=[{links:[video,review]}]
+  const state=simulate(cards,{},'quota')
+  assert(state.pending>0)
+  assert.equal(simulate(cards,state,'recover').pending,0)
+  assert.equal(simulate(cards,state,'repeat').added,0)
+  assert.equal(simulate(cards,state,'down').missing,1)
+  assert(scoreFilter().size>=50)
+})
+test('Публичный прогон модели и подмена локальными данными недоступны',async()=>{
+  for(const [route,status] of [['assess',403],['scout-local',404],['scan',403]]){
+    assert.equal((await worker.fetch(new Request('https://digest.example/api/'+route,{method:'POST'}),{})).status,status)
+  }
+})
+
+test('Обзор другой игры с явным сравнением сохраняется в разборе рынка',async()=>{
+  const env=sqlite()
+  const other={...video,title:'Similar to Butcher Hero (Skull Hero Gameplay)',text:'I compare Skull Hero to the original Butcher Hero.',coverage:'description'}
+  await run(env,{...options,load:load(other)})
+  const after=await read(env.DB)
+  assert.equal(after.cards.length,0)
+  assert.equal(after.report.comparisons[0].game,'Skull Hero')
+  await run(env,{...options,load:load(other)})
+  assert.equal((await read(env.DB)).report.comparisons.length,1)
 })

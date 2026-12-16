@@ -1,3 +1,5 @@
+import {measure} from './quality.js'
+import {scan} from './scout.js'
 import {read,run} from './digest.js'
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
@@ -11,9 +13,21 @@ export default {
         const issue=await read(env.DB,day)
         return issue?reply(issue):reply({error:'Выпуск не найден'},404)
       }
-      if(url.pathname==='/api/run' && req.method==='POST'){
+      if(url.pathname==='/api/assess'&&req.method==='POST'){
+        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        return reply(await measure(env))
+      }
+      if(['/api/run','/api/scan'].includes(url.pathname) && req.method==='POST'){
         if(req.headers.get('X-Digest')!=='run' || (req.headers.has('Origin') && req.headers.get('Origin')!==url.origin))return reply({error:'Запрос отклонён'},403)
         const force=!!env.RUN_TOKEN && req.headers.get('Authorization')==='Bearer '+env.RUN_TOKEN
+        if(url.pathname==='/api/scan'){
+          const now=Date.now()
+          if(!force){
+            const lock=await env.DB.prepare("INSERT INTO locks VALUES('discover',?,?) ON CONFLICT(name) DO UPDATE SET until=excluded.until WHERE locks.until<=? RETURNING until").bind(now+900000,'public',now).first()
+            if(!lock)return reply({error:'Повторная проверка через 15 минут'},429)
+          }
+          return reply(await scan(env,true))
+        }
         const result=await run(env,{force})
         return result?reply(result):reply({error:'Сбор уже идёт или недавно завершён. Повторный запуск доступен раз в 15 минут.'},429)
       }
@@ -24,5 +38,8 @@ export default {
       return reply({error:'Не удалось обработать запрос. Сохранённые выпуски доступны после восстановления связи.'},503)
     }
   },
-  async scheduled(event,env) {await run(env,{force:true})}
+  async scheduled(event,env) {
+    if(event.cron.startsWith('15 '))await scan(env)
+    else await run(env,{force:true})
+  }
 }

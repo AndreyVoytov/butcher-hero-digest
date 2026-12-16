@@ -1,3 +1,4 @@
+import {panels} from './panels.js'
 const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
 let demo=params.has('demo'), selected='all', data, busy=false, timer
@@ -20,7 +21,7 @@ const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 2
 const kinds={all:'Все',discussion:'Обсуждения',video:'Видео',guide:'Гайды',review:'Отзывы',article:'Статьи'}
 const tags={discussion:'Обсуждение',video:'Видео',guide:'Гайд',review:'Отзыв',article:'Статья'}
 const labels={opinion:'Мнение',report:'Возможная ошибка',analysis:'Разбор автора',publication:'Публикация',title:'Только заголовок'}
-const coverage={title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
+const coverage={chapters:'По главам автора',gemini:'По видео · Gemini',transcript:'По субтитрам',title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const plural=(n,forms)=>n+' '+forms[new Intl.PluralRules('ru').select(n)]
 const topics=n=>plural(n,{one:'тема',few:'темы',many:'тем'})
@@ -36,11 +37,16 @@ const sources={
  'Google News':['news',icon('article',15)],'App Store':['apple','A'],'X':['twitter','𝕏'],'Check-App':['checkapp','C'],'BH Wiki':['wiki','W']
 }
 const badge=name=>{const [cls,content]=sources[name]||['other',icon('link',15)];return `<span aria-hidden="true" class="brand ${cls}">${content}</span>`}
+function moments(l){
+  if(!l.chapters?.length)return ''
+  const list=l.chapters.map(m=>l.source==='YouTube'?ext(l.url+'&t='+Number(m.seconds)+'s',esc(m.time))+' '+esc(m.title):esc(m.time+' '+m.title))
+  return '<details class="moments"><summary>'+(l.coverage==='gemini'?'Моменты':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
+}
 function entry(l){
   return `<div class="source-link"><div>${badge(l.source)}<b>${esc(l.source)}</b>
     ${l.author!==l.source?' · '+esc(l.author):''} · ${l.approx?'≈ ':''}${long(l.date)}</div>
     ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${coverage[l.coverage]||''}${l.version?' · v'+esc(l.version):''}</small>
-    ${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
+    ${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
 }
 function card(c,index){
   const l=c.links[0], multi=c.links.length>1
@@ -58,17 +64,19 @@ function card(c,index){
       <div class="by">${sourceList.map(badge).join('')}<span>${esc(sourceList.join(' · '))}${sourceList.length===1&&l.author!==l.source?' <i>·</i> '+esc(l.author):''}${multi&&sourceList.length===1&&c.links.some(s=>s.author!==l.author)?' и др.':''}</span></div>
       ${multi||l.reply&&l.thread&&l.thread!==l.url?`<button class="more" data-index="${index}">${multi?refs(c.links.length):'Ветка и ответ'}${icon('next',15)}</button>`:ext(l.url,l.kind==='video'?'К видео':'Оригинал','more')}
     </div>
-    ${!multi&&['description','excerpt'].includes(l.coverage)?'<div class="scope">'+coverage[l.coverage]+(l.updated?' · Дата обновления':'')+'</div>':''}
+    ${!multi?moments(l):''}
+    ${!multi&&['chapters','gemini','transcript','description','excerpt'].includes(l.coverage)?'<div class="scope">'+coverage[l.coverage]+(l.updated?' · Дата обновления':'')+'</div>':''}
   </article>`
 }
 function drawFeed(){
-  const list=data.cards
+  const list=data.cards.filter(c=>c.label!=='title')
   const filters=Object.keys(kinds).map(key=>[key,list.filter(c=>key==='all'||c.links.some(l=>l.kind===key)).length])
   $('#filters').innerHTML=filters.filter(([key,n])=>n||key==='all').map(([key,n])=>
     `<button data-filter="${key}" aria-pressed="${selected===key}">${kinds[key]}${key==='all'?'<b>'+n+'</b>':''}</button>`).join('')
-  const empty=data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
-  const previous=data.archive.find(d=>d.count)
-  $('#feed').innerHTML=list.map((c,i)=>selected==='all'||c.links.some(l=>l.kind===selected)?card(c,i):'').join('')||
+  const only=!!data.cards.length&&!list.length
+  const empty=only?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
+  const previous=data.archive.find(d=>d.count&&d.day!==data.day)
+  $('#feed').innerHTML=list.map((c,i)=>selected==='all'||c.links.some(l=>l.kind===selected)?card(c,data.cards.indexOf(c)):'').join('')||
     `<div class="panel empty"><h2>${empty}</h2>${!data.report?.complete?'<p>Часть данных недоступна. Проверьте состояние источников.</p>':''}${previous?'<button class="more" data-day="'+previous.day+'">Выпуск за '+long(previous.day)+'</button>':'<a href="/?demo=1">Открыть демо</a>'}</div>`
 }
 function statusRows(full=false){
@@ -81,23 +89,28 @@ function statusRows(full=false){
 function render(){
   const {report:r,day,cards,archive}=data
   const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
-  const total=cards.reduce((s,c)=>s+c.links.length,0)
+  const visible=cards.filter(c=>c.label!=='title')
+  const total=visible.reduce((s,c)=>s+c.links.length,0)
   $('#mode').innerHTML=icon('layers')+(demo?'К ленте':'Демо')
   $('#mode').href=demo?'/':'/?demo=1'
   $('#mode').hidden=$('#download').hidden=demo&&location.port==='4173'
   $('#refresh').hidden=demo
   $('#date').innerHTML=icon('calendar',16)+long(day)+icon('down',14)
-  $('#total').textContent=topics(cards.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
+  $('#total').textContent=topics(visible.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
   $('#sidebar').innerHTML=`<section class="panel status"><h2>Источники<span>${n} из ${count}</span></h2>
     <p>${demo?'Сохранённый выпуск':'Проверка'} · ${date(r.checked)}, ${time(r.checked)}</p>
     <div class="rows">${statusRows()}</div>
     <button class="details" data-open="sources">Подробнее о проверке ${icon('next',16)}</button></section>
     <div class="schedule">${icon('clock',18)}<div>Каждый день в 09:00<small>Тбилиси · UTC+4</small></div></div>
     <div class="schedule">${icon('sparkle',18)}<div>Выжимки с помощью ИИ<small>Сверяйте выводы с оригиналами</small></div></div>`
-  const notice=demo?'Демо · Сохранённые материалы. Проверка источников отключена.':
+  const notice=demo?(data.sample?'Демо · Подборка из сохранённого выпуска по датам оригиналов.':'Демо · Снимок автоматического сбора. Проверка отключена.'):
     day!==archive[0].day?'Архивный выпуск':r.ai.state!=='ok'?r.ai.detail+'. На повторной обработке: '+r.pending+'.':''
   $('#notice').hidden=!notice&&r.complete
   $('#notice').innerHTML=(notice?'<span>'+esc(notice)+'</span>':'')+(!r.complete&&!demo?`<button data-open="sources">${icon('alert',16)} Проверено ${n} из ${count} источников ${icon('next',15)}</button>`:'')
+  if(visible.length!==cards.length){
+    $('#notice').hidden=false
+    $('#notice').innerHTML+='<button data-open="sources">Только заголовок · '+(cards.length-visible.length)+'</button>'
+  }
   $('#notice').className=notice?'':'compact'
   drawFeed()
 }
@@ -107,14 +120,10 @@ function modal(title,html){
   $('dialog').showModal()
   $('#content').scrollTop=0
 }
-function showSources(){
-  const ai=data.report.ai
-  modal('Проверка источников',`<p>${demo?'Материалы загружены из сохранённого примера.':'Поиск по названию игры, вариантам написания и механикам. Каналы студии и повторы исключаются.'}</p>
-    ${statusRows(true)}<p>${ai.detail?esc(ai.detail)+' · Ожидают обработки: '+data.report.pending:'ИИ · '+(demo?'Сохранённые выжимки':'Ошибок обработки нет')}</p>
-    <small>Выпуск объединяет материалы по дате обнаружения. Первый сбор охватывает до семи дней. Для видео используются только заголовки и доступные описания. Знак ≈ означает приблизительную дату.</small>`)
-}
+const show=panels({modal,esc,ext,date,time,statusRows,entry,toast})
+function showSources(){return show('sources',data,demo)}
 function showArchive(){
-  modal('Архив выпусков',data.archive.map(a=>`<button class="archive-row" data-day="${a.day}">${long(a.day)} <span>${topics(a.count)}</span>${icon('next')}</button>`).join('')+(demo?'':'<p><a href="/?demo=1">Открыть примеры выпусков ↗</a></p>'))
+  modal('Архив выпусков',data.archive.map(a=>`<button class="archive-row" data-day="${a.day}">${long(a.day)}${a.sample?' · подборка':''} <span>${topics(a.count)}</span>${icon('next')}</button>`).join('')+(demo?'':'<p><a href="/?demo=1">Открыть примеры выпусков ↗</a></p>'))
 }
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
@@ -126,7 +135,7 @@ async function load(day){
   if(!result.ok)throw Error(result.status===404?'Выпуск не найден':'Нет связи с сервером')
   const body=await result.json()
   if(demo){
-    const archive=body.map(i=>({day:i.day,count:i.cards.length}))
+    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,sample:i.sample}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
     if(!body.report)throw Error('Первый выпуск ещё не собран')
@@ -148,17 +157,23 @@ async function navigate(day){
 }
 function button(){
   $('#refresh').disabled=busy
+  $('#refresh').setAttribute('aria-busy',String(busy))
   $('#refresh').innerHTML=icon('refresh')+'<span>'+(busy?'Проверяем…':'Обновить')+'</span>'
 }
 async function refresh(){
   if(demo||busy)return
   busy=true;button()
   try{
+    const step=msg=>{ $('#refresh').innerHTML=icon('refresh')+'<span>Проверяем…</span>'; toast(msg);clearTimeout(timer) }
+    step('Поиск видео и каналов…')
+    const scan=await fetch('/api/scan',{method:'POST',headers:{'X-Digest':'run'}}).catch(()=>null)
+    const latest=scan?.ok?await scan.json():null
+    step('Сбор публикаций и выжимки…')
     const res=await fetch('/api/run',{method:'POST',headers:{'X-Digest':'run'}})
     const r=await res.json()
-    if(!res.ok){toast(r.error);return}
+    if(!res.ok){if(latest)await navigate(null);toast(r.error);return}
     await navigate(null)
-    toast(r.complete?'Проверка завершена':'Выпуск обновлён. Часть данных недоступна.')
+    toast((latest?'Проверено каналов · '+latest.verified+'. ':'Поиск каналов пропущен. ')+(r.complete?'Проверка завершена':'Часть данных недоступна.'))
   }catch{toast('Сбор прерван. Последний выпуск сохранён.')}
   finally{busy=false;button()}
 }
@@ -176,10 +191,16 @@ document.addEventListener('click',e=>{
   if(day)navigate(day)
   if(filter){selected=filter;drawFeed();$('#filters [aria-pressed=true]').focus({preventScroll:true})}
   if(index!==undefined)modal('Первоисточники',data.cards[index].links.map(entry).join(''))
-  if(open==='sources')showSources()
+  if(open&&data)show(open,data,demo)
+  if(el.dataset.sim)show('lab',data,demo,el.dataset.sim)
+  if(el.dataset.copy!==undefined){
+    const c=data.cards[el.dataset.copy]
+    const draft=['Проверить · '+c.title,'Сообщения игроков, требуется воспроизведение.',c.summary,...c.links.map(l=>[l.source,l.author,l.version, l.url].filter(Boolean).join(' · '))].join('\n')
+    navigator.clipboard?.writeText(draft).then(()=>toast('Черновик скопирован')).catch(()=>toast('Не удалось скопировать текст'))
+  }
 })
 button()
-try{await load(params.get('day'))}catch(e){
+try{await load(params.get('day'));if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}
   if(saved&&!demo){

@@ -1,307 +1,4271 @@
 [
   {
     "day": "2026-12-16",
+    "archive": [
+      {
+        "day": "2026-12-16",
+        "count": 35
+      }
+    ],
+    "latest": "2026-12-16",
+    "scout": {
+      "channels": [
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/9hK7VQ4",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1568,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://discord.gg/6fTEgpjmVr",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "from": "BethoStudio",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "BethoStudio",
+          "members": 1029,
+          "expires": null,
+          "guild": "1239001179204222976",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/4A35cCYy",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "from": "KruMobile",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/uhWWUvdx",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/nikshopchick",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿NIKSHOPCHICK🥷🏿",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/gruppa_skeletony",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "S K E L E T O N Y",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobile_game_yt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "state": "error",
+          "detail": "Нет публичной карточки канала"
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1878,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        }
+      ],
+      "history": [
+        {
+          "checked": "2026-12-16T15:25:14.961Z",
+          "checks": [
+            {
+              "source": "YouTube · Butcher Hero",
+              "state": "ok",
+              "detail": "",
+              "found": 14,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · Butcher Hero discord telegram",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · ButcherHero гайд",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube RSS",
+              "state": "ok",
+              "found": 57,
+              "detail": ""
+            },
+            {
+              "source": "Gemini · видео",
+              "state": "error",
+              "detail": "Не подключён ключ Gemini",
+              "found": 0
+            },
+            {
+              "source": "Описания YouTube",
+              "state": "error",
+              "found": 0,
+              "detail": "Без доступа к описанию · 4"
+            },
+            {
+              "source": "butcher-hero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com · ссылки",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.ru · ссылки",
+              "state": "error",
+              "detail": "Время ожидания истекло",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Rutube",
+              "state": "ok",
+              "detail": "",
+              "found": 81,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "Steam Reviews",
+              "state": "error",
+              "detail": "Не удалось получить данные",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Google News",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Индекс X и Reddit",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            }
+          ],
+          "refs": [],
+          "found": 16,
+          "verified": 7,
+          "id": "worker",
+          "count": 27
+        }
+      ]
+    },
+    "history": [],
     "cards": [
       {
-        "title": "Копить самоцветы или купить Crystal Jar до патча?",
-        "summary": "В ноябрьской ветке Reddit одни игроки советовали придержать самоцветы, другие ожидали отдельную валюту. 16 декабря игрок с 6 200 самоцветами вернулся к вопросу о покупке. Check-App предлагает сначала взять Crystal Jar, чтобы копить души големов между событиями.",
+        "title": "Игроки спорят, можно ли продвигаться без покупок",
+        "summary": "В сентябрьской ветке Steam обсуждали поддержку игры. В декабре SG добавил, что рост сложности подталкивает к покупкам. В App Store один игрок связывает это с долгим ожиданием врагов на втором острове, а другой хвалит возможность играть без обязательной рекламы.",
         "label": "opinion",
         "kind": "discussion",
+        "topic": "payments",
         "links": [
           {
-            "source": "Reddit",
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913094495",
+            "title": "Pay to win",
+            "author": "Wagzzzzzzsz",
+            "date": "2026-12-14T18:19:45.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908785416",
+            "title": "Донатная помойка",
+            "author": "|_LEONARDO_|",
+            "date": "2026-12-13T17:09:44.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "Steam",
+            "url": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/#c563676102144460781",
+            "title": "Same devs that abandoned previous game",
+            "author": "SG",
+            "date": "2026-12-13T12:53:27.000Z",
             "kind": "discussion",
-            "title": "Announcement of update 2.2",
-            "date": "2026-12-16",
-            "author": "r/ButcherHero_HooknChew",
-            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1y53huv/announcement_of_update_22/",
-            "coverage": "full"
+            "coverage": "full",
+            "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/",
+            "reply": true,
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14906836296",
+            "title": "Донатная беговая шляпа",
+            "author": "p777pp",
+            "date": "2026-12-13T06:45:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905523108",
+            "title": "Enjoyable",
+            "author": "Golfgolf5775368",
+            "date": "2026-12-12T22:15:08.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 65,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Как накопить кристаллы между событиями",
+        "summary": "Check-App подсчитал, как дорожает покупка дополнительных големов по ходу события. Авторы Butcher Hero Wiki предлагают копить души в Crystal Jar между событиями и обменять их на кристаллы, когда появится нужная награда. J.L- Game Videos показывает другой способ пополнять запас самоцветов — зачистку карты с Gem Ring 12-го уровня.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "crystal-jar",
+        "links": [
+          {
+            "source": "BH Wiki",
+            "url": "https://butcher-hero.wiki/guides/crystal-jar/",
+            "title": "Butcher Hero Crystal Jar — Free Mythic Amulets",
+            "author": "Butcher Hero Wiki",
+            "date": "2026-12-15T00:00:00.000Z",
+            "kind": "guide",
+            "coverage": "excerpt",
+            "updated": true
           },
           {
             "source": "Check-App",
-            "author": "Check-App",
             "url": "https://www.check-app.de/2026/12/14/butcher-hero-crystal-jar-gem-ring-und-mythische-items-so-bekommst-du-dauerhaft-kostenlose-gems/",
+            "title": "Butcher Hero: Crystal Jar, Gem Ring und mythische Items – so bekommst du dauerhaft kostenlose Gems",
+            "author": "Check-App",
+            "date": "2026-12-14T10:37:57.000Z",
             "kind": "guide",
             "coverage": "article",
-            "date": "2026-12-14T10:37:57.000Z",
-            "title": "Butcher Hero: Crystal Jar, Gem Ring und mythische Items – so bekommst du dauerhaft kostenlose Gems"
+            "approx": false
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=G6KWLLZGiSg",
+            "title": "Butcher Hero: HooknChew RPG | FREE GEMS WITH 12 LVL GEM RING 💎",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-11T19:39:03.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=n1GgKdlgbFM",
+            "title": "Crystal Jar, Gem Ring, and Mythic Items Guide!! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-10T09:10:44.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
           }
-        ]
+        ],
+        "rank": 64,
+        "previous": [],
+        "reviewed": true
       },
       {
-        "title": "Три кольца за одно событие",
-        "summary": "ViRoMax заявляет о трёх кольцах за одно событие. По заголовку нельзя установить, сколько попыток и ресурсов для этого понадобилось.",
-        "label": "title",
+        "title": "Два игрока не смогли выбраться из тайников",
+        "summary": "Один игрок застрял у сундука во льду за кристаллом здоровья. Другой описывает проход за четвёртым сундуком, из которого не смог выйти. Оба отзыва относятся к версии 2.1.3. Совпадают ли локации, пока неясно.",
+        "label": "report",
+        "kind": "review",
+        "topic": "blocked-chest",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14914188661",
+            "title": "I got stuck",
+            "author": "deezzz nutsa boudhshs",
+            "date": "2026-12-15T00:53:11.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907965283",
+            "title": "Bugs",
+            "author": "._.aleeeee",
+            "date": "2026-12-13T13:18:38.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 60,
+        "previous": []
+      },
+      {
+        "title": "Как ViRoMax получил три кольца за одно событие",
+        "summary": "На первой волне големов ViRoMax использует подкову, затем рассчитывает, сколько големов и кристаллов нужно для трёх колец. После второй зачистки он докупает кристаллоиды, получает все три кольца и улучшает их до максимума. Перед финальным боссом на 20-й волне меняет снаряжение.",
+        "label": "analysis",
         "kind": "video",
+        "topic": "post-3ms6wd19rvjwp",
         "links": [
           {
             "source": "YouTube",
-            "author": "ViRoMax",
             "url": "https://www.youtube.com/watch?v=Zp8r2e47IJk",
+            "title": "Butcher hero: 3 rings at once in one event.",
+            "author": "ViRoMax",
+            "date": "2026-12-16T09:00:08.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "approx": false,
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и цели на ивент"
+              },
+              {
+                "seconds": 40,
+                "time": "00:40",
+                "title": "Подготовка: ресурсы, банка и подкова"
+              },
+              {
+                "seconds": 126,
+                "time": "02:06",
+                "title": "Первая волна големов и использование подковы"
+              },
+              {
+                "seconds": 241,
+                "time": "04:01",
+                "title": "Расчёт кристаллов и големов на три кольца"
+              },
+              {
+                "seconds": 385,
+                "time": "06:25",
+                "title": "Вторая зачистка и план на остаток времени"
+              },
+              {
+                "seconds": 500,
+                "time": "08:20",
+                "title": "Финальный этап: докупка кристаллоидов"
+              },
+              {
+                "seconds": 596,
+                "time": "09:56",
+                "title": "Получение трёх колец и прокачка до максимума"
+              },
+              {
+                "seconds": 668,
+                "time": "11:08",
+                "title": "Зачистка волн с боссами"
+              },
+              {
+                "seconds": 806,
+                "time": "13:26",
+                "title": "Смена снаряжения на последних волнах"
+              },
+              {
+                "seconds": 870,
+                "time": "14:30",
+                "title": "Финальная 20-я волна и победа над боссом"
+              },
+              {
+                "seconds": 970,
+                "time": "16:10",
+                "title": "Открытие жеодов и итоги ивента"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          }
+        ],
+        "rank": 55,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "После первых 15 минут на карте нечем заняться",
+        "summary": "В отзывах о версии 2.1.3 игроки пишут, что враги исчезают за короткую сессию, а возвращаются через много часов. PCGamerguy описывает нехватку целей уже через 15–20 минут. Escojamaica предлагает сократить ожидание до одной–пяти минут.",
+        "label": "opinion",
+        "kind": "review",
+        "topic": "respawn",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913538683",
+            "title": "Game play",
+            "author": "Escojamaica",
+            "date": "2026-12-14T20:53:19.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913314904",
+            "title": "Why it’s 1 star",
+            "author": "PCGamerguy",
+            "date": "2026-12-14T19:34:07.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14912391499",
+            "title": "Holy Cooldowns, Batman",
+            "author": "LowBassMan85",
+            "date": "2026-12-14T14:44:50.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910757300",
+            "title": "Gggggg",
+            "author": "GRoVaRiaN",
+            "date": "2026-12-14T05:04:15.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910162632",
+            "title": "Meh",
+            "author": "Review dates?",
+            "date": "2026-12-14T01:04:04.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909698905",
+            "title": "Wait times for enemy respawn Too Long!!",
+            "author": "Iam_NotTheFather",
+            "date": "2026-12-13T22:11:26.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909445513",
+            "title": "Зачем заставляете ждать по сутки пока карта обновится?",
+            "author": "Журналист96",
+            "date": "2026-12-13T20:39:18.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909042506",
+            "title": "Complete Waste of Time !!!",
+            "author": "Ruatan",
+            "date": "2026-12-13T18:27:17.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908958086",
+            "title": "Timers are trash",
+            "author": "XSlimyslugX",
+            "date": "2026-12-13T18:01:24.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908906210",
+            "title": "Booooo",
+            "author": "Bard6767",
+            "date": "2026-12-13T17:45:44.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908853592",
+            "title": "Долгий респавн",
+            "author": "МХRMKV",
+            "date": "2026-12-13T17:29:53.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907820522",
+            "title": "Worse than the ad",
+            "author": "Nin-jina-",
+            "date": "2026-12-13T12:37:20.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907538331",
+            "title": "Idk",
+            "author": "wertyad",
+            "date": "2026-12-13T11:10:00.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905816493",
+            "title": "Expensive",
+            "author": "Blbjs2",
+            "date": "2026-12-13T00:03:54.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905792442",
+            "title": "Way too slow",
+            "author": "Jerma945",
+            "date": "2026-12-12T23:55:07.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905428204",
+            "title": "Has potential, but…",
+            "author": "castle vegeta",
+            "date": "2026-12-12T21:39:22.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903558775",
+            "title": "Плохо",
+            "author": "Mvk924",
+            "date": "2026-12-12T12:10:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903205557",
+            "title": "Испортилась игра",
+            "author": "ph1ro",
+            "date": "2026-12-12T10:17:19.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903045946",
+            "title": "Был отзыв что 17 часов ждать моба это много. Хочу вам сказать что 13 часов и 50 мин не меньше!!",
+            "author": "Капибарович",
+            "date": "2026-12-12T09:19:06.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14902826554",
+            "title": "Spawn times",
+            "author": "Bgfhoppoih",
+            "date": "2026-12-12T07:54:05.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14902095149",
+            "title": "Fun……ish",
+            "author": "Kerrick13",
+            "date": "2026-12-12T02:50:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14900799264",
+            "title": "Hey can you make the cooldown like 1 minute only because",
+            "author": "yeeeet cod",
+            "date": "2026-12-11T19:02:04.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14900556182",
+            "title": "Waste of time",
+            "author": "john;:/-",
+            "date": "2026-12-11T17:40:31.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 54,
+        "previous": []
+      },
+      {
+        "title": "Как успеть вылечиться раньше дракона в Shroomvale",
+        "summary": "Check-App советует держать дракона у лечебного бассейна. По наблюдениям автора, ускоренное лечение героя начинается примерно на четвёртой секунде паузы, а регенерация дракона — на пятой. Остаётся около секунды на возвращение в бой. Game Hydro разбирает этот манёвр на видео.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "dragon",
+        "links": [
+          {
+            "source": "Check-App",
+            "url": "https://www.check-app.de/2026/12/15/butcher-hero-shroomvale-drache-besiegen-mit-der-4-5-sekunden-taktik-zur-legendaeren-waffe/",
+            "title": "Butcher Hero: Shroomvale-Drache besiegen – mit der 4-5-Sekunden-Taktik zur legendären Waffe",
+            "author": "Check-App",
+            "date": "2026-12-15T09:54:50.000Z",
+            "kind": "guide",
+            "coverage": "article",
+            "approx": false
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=h3WvQ-ZhNfc",
+            "title": "Beating the Shroomvale Dragon 🐉(Perfect Healing Pool Kiting Timing) - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-11T10:56:37.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          }
+        ],
+        "rank": 53,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Сколько систем прогрессии появилось с весны",
+        "summary": "Ведущие two & a half gamers сравнили игру с апрельской версией. Базовый цикл остался прежним, но поверх него появились дерево навыков, аватары и аксессуары. Оценка ежедневной аудитории в заголовке принадлежит авторам канала.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-95bmjs1mgupae",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Ct0Ck3t6xlY",
+            "title": "🔪 Butcher Hero: Layer After Layer of Progression, Zero Interstitials, ~400K DAU",
+            "author": "two & a half gamers",
+            "date": "2026-12-14T06:30:19.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          }
+        ],
+        "rank": 52,
+        "previous": []
+      },
+      {
+        "title": "Маршрут поиска сундуков",
+        "summary": "Ранее ViRoMax разбил маршрут на 17 островов и отдельно отметил Башню боссов. J.L- Game Videos показал все скрытые сундуки на 17-м острове в Butcher Hero: Hook'n'Chew RPG.",
+        "label": "publication",
+        "kind": "video",
+        "topic": "chests",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=okaowi7y2F0",
+            "title": "Butcher Hero: Collecting All 57 Chests",
+            "author": "ViRoMax",
+            "date": "2026-12-14T09:00:17.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "approx": false,
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление"
+              },
+              {
+                "seconds": 50,
+                "time": "00:50",
+                "title": "1 остров"
+              },
+              {
+                "seconds": 62,
+                "time": "01:02",
+                "title": "2 остров"
+              },
+              {
+                "seconds": 77,
+                "time": "01:17",
+                "title": "3 остров"
+              },
+              {
+                "seconds": 92,
+                "time": "01:32",
+                "title": "4 остров"
+              },
+              {
+                "seconds": 111,
+                "time": "01:51",
+                "title": "5 остров"
+              },
+              {
+                "seconds": 131,
+                "time": "02:11",
+                "title": "6 остров"
+              },
+              {
+                "seconds": 191,
+                "time": "03:11",
+                "title": "7 остров"
+              },
+              {
+                "seconds": 237,
+                "time": "03:57",
+                "title": "8 остров"
+              },
+              {
+                "seconds": 291,
+                "time": "04:51",
+                "title": "9 остров"
+              },
+              {
+                "seconds": 340,
+                "time": "05:40",
+                "title": "10 остров"
+              },
+              {
+                "seconds": 391,
+                "time": "06:31",
+                "title": "11 остров"
+              },
+              {
+                "seconds": 440,
+                "time": "07:20",
+                "title": "12 остров"
+              },
+              {
+                "seconds": 495,
+                "time": "08:15",
+                "title": "13 остров"
+              },
+              {
+                "seconds": 528,
+                "time": "08:48",
+                "title": "14 остров"
+              },
+              {
+                "seconds": 569,
+                "time": "09:29",
+                "title": "15 остров"
+              },
+              {
+                "seconds": 608,
+                "time": "10:08",
+                "title": "16 остров"
+              },
+              {
+                "seconds": 645,
+                "time": "10:45",
+                "title": "17 остров"
+              },
+              {
+                "seconds": 679,
+                "time": "11:19",
+                "title": "Башня боссов"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+            "title": "Butcher Hero #15 🗝️ HOW TO GET all 57 SECRET CHESTS! What happens when you open them ALL?",
+            "author": "BethoStudio",
+            "date": "2026-12-13T20:01:21.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=zVAAczKQgX4",
+            "title": "Butcher Hero: Hook'n'Chew RPG | ISLAND 17 – ALL HIDDEN CHESTS ! 🗝️🔥",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-10T16:30:04.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 51,
+        "previous": [
+          "ViRoMax разбил маршрут на 17 островов и отдельно отметил Башню боссов. У BethoStudio в центре внимания награда за все 57 сундуков первого биома. После завершения испытания с мимиком автор получил душу хаоса, связанную с Искрой хаоса."
+        ]
+      },
+      {
+        "title": "Как подобрать оружие под босса Башни",
+        "summary": "Game Hydro разбирает бои с лавовым крабом, королём слизней и викингами. В отдельном гайде на Rutube автор берёт токсичный молот против краба, ножи с вампиризмом против гидры и топоры против викингов. Для боя с личом он сочетает молот со щитом Эгиды.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "tower",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=1uBYh_0Eo6w",
+            "title": "Boss Tower Guide Part 1: Primal Lava Crab, SlimeKing , and Vikings! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-15T14:15:16.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          },
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/735dffd70c0d5152cec136752e0322cb/",
+            "title": "Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика",
+            "author": "Лаборатория Чипа",
+            "date": "2026-12-13T16:47:39.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и суть гайда"
+              },
+              {
+                "seconds": 58,
+                "time": "00:58",
+                "title": "Краб: разбор способностей и билд с токсичным молотом (10 этаж)"
+              },
+              {
+                "seconds": 564,
+                "time": "09:24",
+                "title": "Гидра: тактика через ножи и вампиризм"
+              },
+              {
+                "seconds": 1161,
+                "time": "19:21",
+                "title": "Совет по фарму рейдов и прокачка амулета"
+              },
+              {
+                "seconds": 1365,
+                "time": "22:45",
+                "title": "Викинги: сборка через топоры и бой на 10 этаже"
+              },
+              {
+                "seconds": 1748,
+                "time": "29:08",
+                "title": "Берсерк: механика ярости и почему нужен токсичный молот"
+              },
+              {
+                "seconds": 2148,
+                "time": "35:48",
+                "title": "Король вампиров: тактика против аколитов и урон в лоб"
+              },
+              {
+                "seconds": 2534,
+                "time": "42:14",
+                "title": "Лич: связка токсичного молота и щита эгиды"
+              },
+              {
+                "seconds": 2766,
+                "time": "46:06",
+                "title": "Итоги, трата душ и подготовка к 12 локации"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          },
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/5839ede5d352f8221723cb49388a4d8c/",
+            "title": "ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ Butcher Hero 2.0: Древо Душ, Башня Боссов и Секреты!",
+            "author": "Сота за Городом",
+            "date": "2026-12-12T19:58:45.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 50,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Семь сборок под разные задачи",
+        "summary": "Game Hydro показывает, как подбирает снаряжение для фарма, прохождения десятого острова и разрушения кристаллов. Отдельно автор выделяет сборки с молотом и топором.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-3jfg5w1h68hoo",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=MU3iNDJ5ivU",
+            "title": "Top 7 BEST Builds!! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-15T11:40:06.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          }
+        ],
+        "rank": 49,
+        "previous": []
+      },
+      {
+        "title": "На что потратить 75 тысяч кристаллов",
+        "summary": "DoomBot вынес вопрос о крупном запасе кристаллов в название ролика. Какие покупки он рекомендует, по заголовку неизвестно.",
+        "label": "title",
+        "kind": "video",
+        "topic": "post-g9e6os1j2htuw",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=TPvRway2UZo",
+            "title": "Butcher hero 75.000 КРИСТАЛЛОВ ЧТО С НИМИ ДЕЛАТЬ?",
+            "author": "DoomBot",
+            "date": "2026-12-13T20:50:02.000Z",
             "kind": "video",
             "coverage": "title",
-            "date": "2026-12-16T09:00:08.000Z",
-            "title": "Butcher hero: 3 rings at once in one event."
+            "approx": false
           }
-        ]
+        ],
+        "rank": 48,
+        "previous": []
       },
       {
-        "title": "Игроки застревают у спрятанных сундуков",
-        "summary": "Один игрок описывает сундук во льду за кристаллом здоровья, другой зашёл за четвёртый сундук и не смог выйти. Оба указали версию 2.1.3. Неясно, совпадают ли места и причина сбоя.",
+        "title": "Зачем возвращаться за здоровьем на первые острова",
+        "summary": "Check-App советует использовать шлем Slime Spawn в боях со слабыми противниками. По расчётам автора, частые победы дают больше шансов получить бонус к здоровью.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "health",
+        "links": [
+          {
+            "source": "Check-App",
+            "url": "https://www.check-app.de/2026/12/10/butcher-hero-lebenspunkte-und-regeneration-farmen-so-bekommst-du-dauerhaft-mehr-hp/",
+            "title": "Butcher Hero: Lebenspunkte und Regeneration farmen – so bekommst du dauerhaft mehr HP",
+            "author": "Check-App",
+            "date": "2026-12-10T09:36:51.000Z",
+            "kind": "guide",
+            "coverage": "article",
+            "approx": false
+          }
+        ],
+        "rank": 47,
+        "previous": []
+      },
+      {
+        "title": "Стоит ли брать Crystal Pass до открытия кузницы",
+        "summary": "Butcher Hero Wiki сравнивает временные бонусы пропуска с постоянными улучшениями Древа душ. Авторы советуют дождаться открытия кузницы, чтобы успеть воспользоваться дополнительными ячейками для жеод.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "post-18nyfjvu794qb",
+        "links": [
+          {
+            "source": "BH Wiki",
+            "url": "https://butcher-hero.wiki/guides/crystal-pass/",
+            "title": "Butcher Hero Crystal Pass — Is It Worth It?",
+            "author": "Butcher Hero Wiki",
+            "date": "2026-12-10T00:00:00.000Z",
+            "kind": "guide",
+            "coverage": "excerpt",
+            "updated": true
+          }
+        ],
+        "rank": 46,
+        "previous": []
+      },
+      {
+        "title": "Как покупки в Древе душ развивают амулет",
+        "summary": "Авторы Butcher Hero Wiki объясняют, почему после победы над Легендарным драконом лучше тратить души. Покупки в дереве дают амулету опыт и открывают новые страницы улучшений.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "post-1u77lel1y8kp2h",
+        "links": [
+          {
+            "source": "BH Wiki",
+            "url": "https://butcher-hero.wiki/guides/amulet/",
+            "title": "Butcher Hero Amulet Guide",
+            "author": "Butcher Hero Wiki",
+            "date": "2026-12-10T00:00:00.000Z",
+            "kind": "guide",
+            "coverage": "excerpt",
+            "updated": true
+          }
+        ],
+        "rank": 45,
+        "previous": []
+      },
+      {
+        "title": "Первые впечатления от графики и движения разделились",
+        "summary": "Ray poor хвалит визуальный стиль и движение героя, а Leon Scalleta критикует графику и иконку игры. Tanner217 выделяет другую причину возвращаться — короткие вечерние сессии и сюжет.",
+        "label": "opinion",
+        "kind": "review",
+        "topic": "first-impressions",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913644201",
+            "title": "Honestly really pleasantly surprised!",
+            "author": "Tanner217",
+            "date": "2026-12-14T21:32:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910394425",
+            "title": "Overall great game!",
+            "author": "Ray poor",
+            "date": "2026-12-14T02:32:58.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14901377934",
+            "title": "Trash",
+            "author": "Leon Scalleta",
+            "date": "2026-12-11T22:30:53.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 44,
+        "previous": []
+      },
+      {
+        "title": "Окно оценки появилось во время боя с боссом",
+        "summary": "Автор отзыва пишет, что отвлёкся на запрос оценки игры и проиграл бой. По одному сообщению нельзя понять, в какой момент запускается окно.",
         "label": "report",
         "kind": "review",
+        "topic": "post-pccjxdg7j2yn",
         "links": [
           {
             "source": "App Store",
-            "author": "deezzz nutsa boudhshs",
-            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14914188661",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14912031986",
+            "title": "Annoying",
+            "author": "Ferdous zaman",
+            "date": "2026-12-14T13:02:12.000Z",
             "kind": "review",
             "coverage": "full",
-            "date": "2026-12-15T00:53:11.000Z",
-            "title": "I got stuck",
-            "version": "2.1.3"
-          },
-          {
-            "source": "App Store",
-            "author": "._.aleeeee",
-            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907965283",
-            "kind": "review",
-            "coverage": "full",
-            "date": "2026-12-13T13:18:38.000Z",
-            "title": "Bugs",
-            "version": "2.1.3"
+            "version": "2.1.3",
+            "approx": false
           }
-        ]
+        ],
+        "rank": 43,
+        "previous": []
       },
       {
-        "title": "Почему игроки связывают медленный прогресс с покупками",
-        "summary": "В сентябрьской теме Steam автор сомневался в поддержке игры из-за опыта с другим проектом. В декабре SG добавил аргумент о давлении платных механик. В отзыве App Store похожую мысль связывают с ожиданием врагов на втором острове.",
-        "label": "opinion",
-        "kind": "discussion",
+        "title": "На десятом острове возникли вопросы к воротам и кузнице",
+        "summary": "Один игрок не смог открыть ворота Полярного форпоста. Другой дошёл до десятого острова, но так и не увидел кузницу. Оба описывают версию 2.1.3, условия разблокировки в отзывах не указаны.",
+        "label": "report",
+        "kind": "review",
+        "topic": "post-d25lvv1su71a1",
         "links": [
           {
-            "source": "Steam",
-            "author": "SG",
-            "url": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/#c563676102144460781",
-            "kind": "discussion",
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908836015",
+            "title": "Важно!!!",
+            "author": "J7492O82EB4W",
+            "date": "2026-12-13T17:24:39.000Z",
+            "kind": "review",
             "coverage": "full",
-            "date": "2026-12-13T12:53:27.000Z",
-            "title": "Same devs that abandoned previous game",
-            "reply": true,
-            "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/"
+            "version": "2.1.3",
+            "approx": false
           },
           {
             "source": "App Store",
-            "author": "Wagzzzzzzsz",
-            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913094495",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14899525312",
+            "title": "Прошу починить баг",
+            "author": "Coolforeverman",
+            "date": "2026-12-11T12:37:16.000Z",
             "kind": "review",
             "coverage": "full",
-            "date": "2026-12-14T18:19:45.000Z",
-            "title": "Pay to win",
-            "version": "2.1.3"
+            "version": "2.1.3",
+            "approx": false
           }
-        ]
+        ],
+        "rank": 42,
+        "previous": []
+      },
+      {
+        "title": "Игрок не получил самоцветы за задания",
+        "summary": "VaiDeMine пишет, что установки игр из списка предложений не засчитывались. По отзыву не удалось выяснить, на каком шаге прерывается начисление.",
+        "label": "report",
+        "kind": "review",
+        "topic": "post-v25hfa1t132m2",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14906089370",
+            "title": "Broken Gem Quests",
+            "author": "VaiDeMine",
+            "date": "2026-12-13T01:42:53.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 41,
+        "previous": []
+      },
+      {
+        "title": "В рекламе игрок видел больше карты",
+        "summary": "В отзыве сравнивают горизонтальную ориентацию в интерактивной рекламе с вертикальной в самой игре. Автору не хватает обзора по бокам.",
+        "label": "opinion",
+        "kind": "review",
+        "topic": "post-1w1t70a1qbmrcm",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14904448102",
+            "title": "The ad version if the game is MUCH better",
+            "author": "hevrbdbdudh",
+            "date": "2026-12-12T16:15:40.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 40,
+        "previous": []
+      },
+      {
+        "title": "Игрок сомневается в эффекте купленных усилений",
+        "summary": "Автор видит рост показателей после покупки усилений за кристаллы, но не замечает в бою ожидаемого эффекта вампиризма, уклонения и критических ударов. Замеров в отзыве нет.",
+        "label": "report",
+        "kind": "review",
+        "topic": "post-1aur7fxyethjp",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14896628078",
+            "title": "Задумайтесь",
+            "author": "tarakanoid",
+            "date": "2026-12-10T18:22:23.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 39,
+        "previous": []
+      },
+      {
+        "title": "Как искать слабые места титанов в Башне боссов",
+        "summary": "InterestPlay разбирает боссов по отдельности. Автор предлагает подбирать тактику под слабости каждого титана и отмечает, на что обращать внимание во время боя.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1x6wy2v1kigknj",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=4nVU1muzsjI",
+            "title": "ВЕЖА БОСІВ: тактики бою, які допоможуть перемогти кожного! | Butcher Hero: Hook'n'Chew RPG",
+            "author": "InterestPlay",
+            "date": "2026-12-16T00:11:25.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCIBGgUM752H9UZoT8Y7F61A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Два удара и шаг назад у фонтана",
+        "summary": "В бою с драконом на 11-й локации Vexori_Shorts держится у фонтана и отступает после каждых двух ударов. По наблюдению автора, за это время дракон успевает ударить только один раз.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1r80vmg4fogx6",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=8VI89GczAus",
+            "title": "How to Beat Location 11 Dragon (Fountain Trick + Stats) | Butcher Hero",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-14T14:00:06.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Победа над первым роботом в квесте шахтера",
+        "summary": "Автор Vexori_Shorts добавил видео, в котором он побеждает первого робота в квесте шахтера Butcher Hero и делится своим снаряжением и статистикой, использованными в бою.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-e6sohs1gctmn0",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=NTdjXGfTS4w",
+            "title": "How to Beat the First Robot in Miner's Quest (Stats & Gear) | Butcher Hero",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-14T09:23:55.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Что автор проверил в обновлении 2.1",
+        "summary": "Автор разбирает облачные сохранения, новые перки событий и быстрый сброс снаряжения. В бою с боссом он получает первый талисман, а затем показывает наборы в магазине и второй слот аксессуара.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "cloud",
+        "links": [
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/b27affd71b223066dfb4bb530e44194c/",
+            "title": "Butcher hero: Обновление 2.1. Экспресс обзор",
+            "author": "Енот и Память",
+            "date": "2026-12-14T03:04:00.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление: почему обновление вышло не у всех"
+              },
+              {
+                "seconds": 32,
+                "time": "00:32",
+                "title": "Визуальные изменения локаций"
+              },
+              {
+                "seconds": 129,
+                "time": "02:09",
+                "title": "Почта и бесплатные гемы"
+              },
+              {
+                "seconds": 144,
+                "time": "02:24",
+                "title": "Облачные сохранения и исправление багов"
+              },
+              {
+                "seconds": 185,
+                "time": "03:05",
+                "title": "Новые боссы и перки ивента"
+              },
+              {
+                "seconds": 230,
+                "time": "03:50",
+                "title": "Аксессуары и мифическое оружие"
+              },
+              {
+                "seconds": 269,
+                "time": "04:29",
+                "title": "Аватарки и новые настройки графики"
+              },
+              {
+                "seconds": 310,
+                "time": "05:10",
+                "title": "Прокачка дерева душ и быстрый сброс экипировки"
+              },
+              {
+                "seconds": 364,
+                "time": "06:04",
+                "title": "Награды ивента и шансы на зачарование"
+              },
+              {
+                "seconds": 508,
+                "time": "08:28",
+                "title": "Битва с боссом и первый талисман (аксессуар)"
+              },
+              {
+                "seconds": 614,
+                "time": "10:14",
+                "title": "Быстрый сброс кристаллов и окно профиля"
+              },
+              {
+                "seconds": 671,
+                "time": "11:11",
+                "title": "Наборы в магазине и второй слот аксессуара"
+              },
+              {
+                "seconds": 734,
+                "time": "12:14",
+                "title": "Инсайд: анонс обновления 3.0 и магия"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Какие ветки открыть на седьмом уровне амулета",
+        "summary": "Автор разбирает левую ветку для повышения эффективности кристаллов и нижнюю для боя с викингами и берсерком. Отдельно показывает, как накопил 130 тысяч душ и открыл навык за зелёные души.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1gag64u1ys9eis",
+        "links": [
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/23bfc14a75049644ab69289684bfd4e6/",
+            "title": "Butcher hero: Обзор 7го амулета. Советы, гайд.",
+            "author": "Web Тайм",
+            "date": "2026-12-13T17:12:00.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и обзор 7-го уровня амулета"
+              },
+              {
+                "seconds": 44,
+                "time": "00:44",
+                "title": "Прокачка центрального навыка и левой ветки (эффективность кристаллов)"
+              },
+              {
+                "seconds": 66,
+                "time": "01:06",
+                "title": "Кузнечное дело и стоимость зачарования"
+              },
+              {
+                "seconds": 141,
+                "time": "02:21",
+                "title": "Нижняя ветка: станы викингов и снижение ярости берсерка"
+              },
+              {
+                "seconds": 222,
+                "time": "03:42",
+                "title": "Легендарный дроп с берсерка и лича"
+              },
+              {
+                "seconds": 276,
+                "time": "04:36",
+                "title": "Верхняя ветка: защита от рубящих атак и легендарная броня с вампира"
+              },
+              {
+                "seconds": 354,
+                "time": "05:54",
+                "title": "Навык «Метка уклонения» и прокачка здоровья"
+              },
+              {
+                "seconds": 413,
+                "time": "06:53",
+                "title": "Дополнительная добыча обычных душ"
+              },
+              {
+                "seconds": 433,
+                "time": "07:13",
+                "title": "Имбовые навыки за донатные души (дроп в башне)"
+              },
+              {
+                "seconds": 500,
+                "time": "08:20",
+                "title": "Сброс перезарядки оружия при получении ярости"
+              },
+              {
+                "seconds": 576,
+                "time": "09:36",
+                "title": "Фарм 130к душ и открытие навыка за зелёные души"
+              },
+              {
+                "seconds": 637,
+                "time": "10:37",
+                "title": "Общий вид древа навыков и просьба к разработчикам"
+              },
+              {
+                "seconds": 681,
+                "time": "11:21",
+                "title": "Подготовка к фарму легендарного снаряжения для новой локации"
+              },
+              {
+                "seconds": 733,
+                "time": "12:13",
+                "title": "Гайд для новичков: обзор 2, 3 и 4 вкладок древа навыков"
+              },
+              {
+                "seconds": 815,
+                "time": "13:35",
+                "title": "Итоги и планы на 8-й уровень амулета"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Сундуки в локации 12",
+        "summary": "Vexori_Shorts показал местоположение всех сундуков в локации 12. Видео содержит информацию о скрытых наградах и добыче.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1bihcqqc0kba6",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=QEqgx5cQ4gE",
+            "title": "100% Chests Found in Location 12 — Butcher Hero Guide",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-13T08:47:57.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Пять бесплатных сундуков в день",
+        "summary": "По словам J.L- Game Videos, каждый день можно забирать пять бесплатных сундуков. Автор предлагает использовать предметы из них для улучшения снаряжения.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1spkhiqy4epqu",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ycBJFb0UREg",
+            "title": "Butcher Hero: Hook'n'Chew RPG | 5 FREE CHESTS EVERY DAY! 🎁🔥",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-13T08:14:21.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Разрушение демонического кристалла",
+        "summary": "Vexori_Shorts показал, как разрушить демонический кристалл уровня 2 в локации 9 и какие награды можно получить.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-m8eeq01s8m8oq",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=9ODiA0N9FCw",
+            "title": "How to Break Demonic Crystal Lv. 2 in Butcher Hero (Ember Isles)",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-12T12:30:13.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Как ViRoMax прошёл всадника на «Потерянном корабле»",
+        "summary": "После недели прокачки здоровья и регенерации ViRoMax пробует держать дистанцию и побеждает фиолетового всадника. В бою с боссом он использует фонтан. Для квестовых противников сначала берёт топоры, затем ножи и на финальном этапе молотки.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-4p5qu215jnpw0",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=-EHzedfRXwE",
+            "title": "Butcher hero: Путь новичка с нуля №13. Потерянный корабль",
+            "author": "ViRoMax",
+            "date": "2026-12-12T09:00:06.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и планы на 13-ю локацию"
+              },
+              {
+                "seconds": 42,
+                "time": "00:42",
+                "title": "Итоги недели фарма, прокачка ХП и регенерации"
+              },
+              {
+                "seconds": 135,
+                "time": "02:15",
+                "title": "Бой с синим всадником"
+              },
+              {
+                "seconds": 277,
+                "time": "04:37",
+                "title": "Попытки пробить фиолетовых всадников через кайт"
+              },
+              {
+                "seconds": 526,
+                "time": "08:46",
+                "title": "Победа над фиолетовым всадником"
+              },
+              {
+                "seconds": 622,
+                "time": "10:22",
+                "title": "Попытка победить босса локации через фонтан"
+              },
+              {
+                "seconds": 858,
+                "time": "14:18",
+                "title": "Зачистка квестовых мобов на топорах"
+              },
+              {
+                "seconds": 961,
+                "time": "16:01",
+                "title": "Переход на ножи и прохождение квестовых мобов"
+              },
+              {
+                "seconds": 1132,
+                "time": "18:52",
+                "title": "Финальная стадия квеста на молотках"
+              },
+              {
+                "seconds": 1305,
+                "time": "21:45",
+                "title": "Попытки победить основного босса квеста"
+              },
+              {
+                "seconds": 1660,
+                "time": "27:40",
+                "title": "Итоги выпуска и планы на закрытие локации"
+              }
+            ],
+            "channelId": "UCk7hFZrrU670YOZt6atFHZA",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Древо душ уровня 3",
+        "summary": "Vexori_Shorts показал все улучшения и характеристики Древа душ уровня 3 для игроков, которые еще не разблокировали его.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-fvm5yn1qj36mj",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=xwazy1njopY",
+            "title": "Soul Tree Level 3 in Butcher Hero — Full Showcase of All Upgrades #butcherhero #soultree #gaming",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-12T07:30:40.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Четыре способа победить Спайка",
+        "summary": "Vexori_Shorts сравнивает четыре способа победить Спайка по скорости и эффективности. Один из вариантов опирается на лечение у точки возрождения. Победителя автор в описании не называет.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1qjqk5um39c5c",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=dnb1ev8Py_Q",
+            "title": "4 Ways to Beat Spike Boss in Butcher Hero — Glitch or 4 Weapons?",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-12T04:39:37.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Игроку удалось остановить атаки босса события",
+        "summary": "Vexori_Shorts сообщает, что нашёл способ полностью остановить атаки босса в ежедневном событии. Босса, против которого этот приём особенно полезен, в день записи не было в ротации. Нужна проверка на других боссах.",
+        "label": "report",
+        "kind": "video",
+        "topic": "post-1n4wqgkr8ptdu",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Ssl0LV4w76s",
+            "title": "How to Stop the Daily Event Boss From Attacking in Butcher Hero! 😱",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-11T03:19:33.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Обновления Древа Душ 2-го уровня",
+        "summary": "Vexori_Shorts показал все обновления Древа Душ 2-го уровня и их статистику. Видео демонстрирует все бонусы и улучшения перед разблокировкой второго уровня Древа Душ.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1rq3zqp1yvc56v",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=38NN7WVLR6g",
+            "title": "Butcher Hero: All Level 2 Soul Tree Upgrades (Full Showcase) #butcherhero #soultree #butcherherogame",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-10T21:58:07.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Почему у игроков разные меню кузницы",
+        "summary": "Автор сравнивает два варианта кузницы. В одном есть окно заточки и большое дерево навыков за кружки, в другом — компактное меню за кристаллы. Разницу автор объясняет A/B-тестом, подтверждения студии в описании нет.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-z21t10yo8zfa",
+        "links": [
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/307cd4d5032c8f7e8dfac57e35e2697e/",
+            "title": "Butcher hero: Гайд по кузнецу. Обзор",
+            "author": "Апгрейдим Сборки",
+            "date": "2026-12-10T21:22:50.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и главные вопросы о кузнице"
+              },
+              {
+                "seconds": 35,
+                "time": "00:35",
+                "title": "Как открыть кузницу и где её найти"
+              },
+              {
+                "seconds": 72,
+                "time": "01:12",
+                "title": "Почему у игроков разный интерфейс (A/B-тест)"
+              },
+              {
+                "seconds": 168,
+                "time": "02:48",
+                "title": "Первая версия кузнеца: окно заточки снаряжения"
+              },
+              {
+                "seconds": 225,
+                "time": "03:45",
+                "title": "Большое древо навыков за кружки: что внутри"
+              },
+              {
+                "seconds": 383,
+                "time": "06:23",
+                "title": "Вторая версия кузнеца: компактное меню за кристаллы"
+              },
+              {
+                "seconds": 479,
+                "time": "07:59",
+                "title": "Сравнение двух систем: какая версия выгоднее"
+              },
+              {
+                "seconds": 520,
+                "time": "08:40",
+                "title": "Итоги и советы по прокачке в первую очередь"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Скрытые сундуки в Butcher Hero",
+        "summary": "Автор tuna65 опубликовал видео о местах скрытых сундуков в игре, в частности, 57/57 gizli sandık yerleri.",
+        "label": "title",
+        "kind": "video",
+        "topic": "post-1r31yvr48ldw3",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=-E-7xnVbGHY",
+            "title": "Butcher hero 57/57 gizli sandık yerleri",
+            "author": "tuna65",
+            "date": "2026-12-10T15:39:25.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Что даёт вторая эволюция Crimson Thunder",
+        "summary": "J.L- Game Videos открыл способность Crimson Lightning. По данным из описания ролика, урон по кристаллу вырос с 400 до 500%, а шанс срабатывания — с 12 до 15%. Автор отмечает, что новая молния бьёт вдвое сильнее обычной.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-5xt4dyvu2v90",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=6E5RRP5VbQg",
+            "title": "Butcher Hero: Hook'n'Chew RPG | Crimson Thunder 2 Evolution! Crimson Lightning UNLOCKED! 🔥",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-09T20:13:35.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "С чего начать прокачку после обновления 2.1.5",
+        "summary": "В начале гайда автор разбирает здоровье, регенерацию и вампиризм. В бою он предлагает отводить врага к фонтану и рассчитывать лечение по правилу пяти секунд. В конце даёт критерии перехода на новый остров или в лигу.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-ibuakpus7hbj",
+        "links": [
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/d6397f7b6896d38862cfff9c67a2c8c9/",
+            "title": "Butcher hero: Гайд для новичков 2.0. Советы, прокачка",
+            "author": "Мастерская Биоса",
+            "date": "2026-12-09T18:40:32.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и что изменилось в обновлении 2.1.5"
+              },
+              {
+                "seconds": 77,
+                "time": "01:17",
+                "title": "Какие характеристики качать первыми (ХП, реген, вампиризм)"
+              },
+              {
+                "seconds": 185,
+                "time": "03:05",
+                "title": "Идеальный стартовый обвес для быстрого фарма"
+              },
+              {
+                "seconds": 401,
+                "time": "06:41",
+                "title": "Как работает механика уязвимости врагов"
+              },
+              {
+                "seconds": 508,
+                "time": "08:28",
+                "title": "Тактика кайта и отхила у фонтана (правило 5 секунд)"
+              },
+              {
+                "seconds": 666,
+                "time": "11:06",
+                "title": "Как проходить ивент после нерфа Эгиды и молота"
+              },
+              {
+                "seconds": 792,
+                "time": "13:12",
+                "title": "Чек-лист: когда переходить на новый остров или в лигу"
+              },
+              {
+                "seconds": 881,
+                "time": "14:41",
+                "title": "Что прокачивать в амулете в первую очередь"
+              },
+              {
+                "seconds": 1010,
+                "time": "16:50",
+                "title": "Краткое резюме и итоги гайда"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "topic": "lead-epr95l1t9cwdd",
+        "kind": "video",
+        "label": "title",
+        "title": "Butcher hero 8. bölgenin sandıkları❤️😃🤩🧡",
+        "summary": "",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Uu5e188sX5k",
+            "title": "Butcher hero 8. bölgenin sandıkları❤️😃🤩🧡",
+            "author": "tuna65",
+            "date": "2026-12-16T08:37:39.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "chapters": [],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 0,
+        "previous": []
+      },
+      {
+        "topic": "lead-24lzoe5z97uk",
+        "kind": "video",
+        "label": "title",
+        "title": "Butcher hero 7. bölgenin sandıkları🤩🙂🧡",
+        "summary": "",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=80t8JtGfKNw",
+            "title": "Butcher hero 7. bölgenin sandıkları🤩🙂🧡",
+            "author": "tuna65",
+            "date": "2026-12-13T18:54:32.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "chapters": [],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 0,
+        "previous": []
+      },
+      {
+        "topic": "lead-1kysh64s9lw8m",
+        "kind": "video",
+        "label": "title",
+        "title": "Butcher hero 5. bölgenin sandıkları😃❤️😲",
+        "summary": "",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=2OmOcdFxuH8",
+            "title": "Butcher hero 5. bölgenin sandıkları😃❤️😲",
+            "author": "tuna65",
+            "date": "2026-12-13T18:49:34.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "chapters": [],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 0,
+        "previous": []
+      },
+      {
+        "topic": "lead-ilvzkt13owmp7",
+        "kind": "video",
+        "label": "title",
+        "title": "Butcher hero 6. bölgenin sandıkları😁😲🤩",
+        "summary": "",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Gsf1JbrNuMQ",
+            "title": "Butcher hero 6. bölgenin sandıkları😁😲🤩",
+            "author": "tuna65",
+            "date": "2026-12-12T19:28:40.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "chapters": [],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 0,
+        "previous": []
       }
     ],
     "report": {
+      "checked": "2026-12-16T15:31:23.664Z",
       "checks": [
         {
-          "source": "Reddit",
-          "found": 1,
-          "state": "ok"
-        },
-        {
           "source": "Check-App",
+          "state": "ok",
+          "detail": "",
           "found": 1,
-          "state": "ok"
-        },
-        {
-          "source": "YouTube",
-          "found": 1,
-          "state": "ok"
-        },
-        {
-          "source": "App Store",
-          "found": 3,
-          "state": "ok"
+          "lastOk": "2026-12-16T15:31:23.664Z"
         },
         {
           "source": "Steam",
+          "state": "ok",
+          "detail": "",
+          "found": 0,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "BH Wiki",
+          "state": "ok",
+          "detail": "",
           "found": 1,
-          "state": "ok"
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "App Store",
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0,
+          "lastOk": "2026-12-16T13:31:25.628Z"
+        },
+        {
+          "source": "Google News",
+          "state": "error",
+          "detail": "HTTP 503",
+          "found": 0
+        },
+        {
+          "source": "YouTube",
+          "state": "ok",
+          "detail": "",
+          "found": 29,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "Reddit",
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0
+        },
+        {
+          "source": "X",
+          "state": "error",
+          "detail": "Прямой поиск отключён без ключа X API",
+          "found": 0
+        },
+        {
+          "source": "Rutube",
+          "state": "ok",
+          "detail": "Сохранено поиском · 2026-12-16",
+          "found": 8,
+          "lastOk": "2026-12-16T15:31:23.664Z"
         }
       ],
-      "complete": true,
-      "checked": "2026-12-16T13:00:00Z",
+      "comparisons": [
+        {
+          "source": "YouTube",
+          "url": "https://www.youtube.com/watch?v=G6UlubSwo4o",
+          "title": "This Game is SO Similar to Butcher Hero! (Skull Hero Gameplay)",
+          "author": "Vexori_Shorts",
+          "date": "2026-12-10T23:34:03.000Z",
+          "kind": "video",
+          "coverage": "description",
+          "chapters": [],
+          "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+          "discoveredAt": "2026-12-16T15:25:14.961Z",
+          "game": "Skull Hero"
+        }
+      ],
       "ai": {
-        "state": "ok"
-      }
+        "state": "ok",
+        "processed": 0,
+        "detail": ""
+      },
+      "added": 1,
+      "pending": 0,
+      "complete": false
     }
   },
   {
     "day": "2026-12-15",
-    "cards": [
+    "archive": [
       {
-        "title": "У дракона в Shroomvale нашли секундное окно для лечения",
-        "summary": "Check-App советует держаться у лечебного бассейна. По наблюдению автора, герой начинает быстрее лечиться примерно на четвёртой секунде, а дракон восстанавливается на пятой. Это оценка по бою.",
-        "label": "analysis",
-        "kind": "guide",
-        "links": [
-          {
-            "source": "Check-App",
-            "author": "Check-App",
-            "url": "https://www.check-app.de/2026/12/15/butcher-hero-shroomvale-drache-besiegen-mit-der-4-5-sekunden-taktik-zur-legendaeren-waffe/",
-            "kind": "guide",
-            "coverage": "article",
-            "date": "2026-12-15T09:54:50.000Z",
-            "title": "Butcher Hero: Shroomvale-Drache besiegen – mit der 4-5-Sekunden-Taktik zur legendären Waffe"
-          }
-        ]
-      },
-      {
-        "title": "Первые три боя в Башне боссов",
-        "summary": "В первой части гайда Game Hydro разбирает лавового краба, короля слизней и викингов. Конкретных сборок автор в описании не приводит.",
-        "label": "analysis",
-        "kind": "video",
-        "links": [
-          {
-            "source": "YouTube",
-            "author": "Game Hydro",
-            "url": "https://www.youtube.com/watch?v=1uBYh_0Eo6w",
-            "kind": "video",
-            "coverage": "description",
-            "date": "2026-12-15T14:15:16.000Z",
-            "title": "Boss Tower Guide Part 1: Primal Lava Crab, SlimeKing , and Vikings! - Butcher Hero: Hook ‘n Chew RPG"
-          }
-        ]
-      },
-      {
-        "title": "Семь сборок под разные задачи",
-        "summary": "Game Hydro разделяет наборы снаряжения по задачам. Среди примеров есть фарм ресурсов, прохождение десятого острова и разрушение кристаллов.",
-        "label": "analysis",
-        "kind": "video",
-        "links": [
-          {
-            "source": "YouTube",
-            "author": "Game Hydro",
-            "url": "https://www.youtube.com/watch?v=MU3iNDJ5ivU",
-            "kind": "video",
-            "coverage": "description",
-            "date": "2026-12-15T11:40:06.000Z",
-            "title": "Top 7 BEST Builds!! - Butcher Hero: Hook ‘n Chew RPG"
-          }
-        ]
+        "day": "2026-12-16",
+        "count": 35
       }
     ],
-    "report": {
-      "checks": [
+    "latest": "2026-12-16",
+    "scout": {
+      "channels": [
         {
-          "source": "Check-App",
-          "found": 1,
-          "state": "ok"
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
         },
         {
-          "source": "YouTube",
-          "found": 2,
-          "state": "ok"
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/9hK7VQ4",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1568,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://discord.gg/6fTEgpjmVr",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "from": "BethoStudio",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "BethoStudio",
+          "members": 1029,
+          "expires": null,
+          "guild": "1239001179204222976",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/4A35cCYy",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "from": "KruMobile",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/uhWWUvdx",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/nikshopchick",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿NIKSHOPCHICK🥷🏿",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/gruppa_skeletony",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "S K E L E T O N Y",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobile_game_yt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "state": "error",
+          "detail": "Нет публичной карточки канала"
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1878,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
         }
       ],
-      "complete": true,
-      "checked": "2026-12-15T13:00:00Z",
-      "ai": {
-        "state": "ok"
-      }
-    }
-  },
-  {
-    "day": "2026-12-14",
+      "history": [
+        {
+          "checked": "2026-12-16T15:25:14.961Z",
+          "checks": [
+            {
+              "source": "YouTube · Butcher Hero",
+              "state": "ok",
+              "detail": "",
+              "found": 14,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · Butcher Hero discord telegram",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · ButcherHero гайд",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube RSS",
+              "state": "ok",
+              "found": 57,
+              "detail": ""
+            },
+            {
+              "source": "Gemini · видео",
+              "state": "error",
+              "detail": "Не подключён ключ Gemini",
+              "found": 0
+            },
+            {
+              "source": "Описания YouTube",
+              "state": "error",
+              "found": 0,
+              "detail": "Без доступа к описанию · 4"
+            },
+            {
+              "source": "butcher-hero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com · ссылки",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.ru · ссылки",
+              "state": "error",
+              "detail": "Время ожидания истекло",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Rutube",
+              "state": "ok",
+              "detail": "",
+              "found": 81,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "Steam Reviews",
+              "state": "error",
+              "detail": "Не удалось получить данные",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Google News",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Индекс X и Reddit",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            }
+          ],
+          "refs": [],
+          "found": 16,
+          "verified": 7,
+          "id": "worker",
+          "count": 27
+        }
+      ]
+    },
+    "history": [],
     "cards": [
       {
-        "title": "Длинные таймеры прерывают первую сессию",
-        "summary": "Один игрок сообщает, что уже через 15–20 минут на карте почти нечем заняться. Другой предлагает сократить ожидание до одной–пяти минут. Это пожелание игроков.",
-        "label": "opinion",
+        "title": "Как накопить кристаллы между событиями",
+        "summary": "Check-App подсчитал, как дорожает покупка дополнительных големов по ходу события. Авторы Butcher Hero Wiki предлагают копить души в Crystal Jar между событиями и обменять их на кристаллы, когда появится нужная награда. J.L- Game Videos показывает другой способ пополнять запас самоцветов — зачистку карты с Gem Ring 12-го уровня.",
+        "label": "analysis",
+        "kind": "guide",
+        "topic": "crystal-jar",
+        "links": [
+          {
+            "source": "BH Wiki",
+            "url": "https://butcher-hero.wiki/guides/crystal-jar/",
+            "title": "Butcher Hero Crystal Jar — Free Mythic Amulets",
+            "author": "Butcher Hero Wiki",
+            "date": "2026-12-15T00:00:00.000Z",
+            "kind": "guide",
+            "coverage": "excerpt",
+            "updated": true
+          },
+          {
+            "source": "Check-App",
+            "url": "https://www.check-app.de/2026/12/14/butcher-hero-crystal-jar-gem-ring-und-mythische-items-so-bekommst-du-dauerhaft-kostenlose-gems/",
+            "title": "Butcher Hero: Crystal Jar, Gem Ring und mythische Items – so bekommst du dauerhaft kostenlose Gems",
+            "author": "Check-App",
+            "date": "2026-12-14T10:37:57.000Z",
+            "kind": "guide",
+            "coverage": "article",
+            "approx": false
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=G6KWLLZGiSg",
+            "title": "Butcher Hero: HooknChew RPG | FREE GEMS WITH 12 LVL GEM RING 💎",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-11T19:39:03.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=n1GgKdlgbFM",
+            "title": "Crystal Jar, Gem Ring, and Mythic Items Guide!! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-10T09:10:44.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          }
+        ],
+        "rank": 64,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Два игрока не смогли выбраться из тайников",
+        "summary": "Один игрок застрял у сундука во льду за кристаллом здоровья. Другой описывает проход за четвёртым сундуком, из которого не смог выйти. Оба отзыва относятся к версии 2.1.3. Совпадают ли локации, пока неясно.",
+        "label": "report",
         "kind": "review",
+        "topic": "blocked-chest",
         "links": [
           {
             "source": "App Store",
-            "author": "PCGamerguy",
-            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913314904",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14914188661",
+            "title": "I got stuck",
+            "author": "deezzz nutsa boudhshs",
+            "date": "2026-12-15T00:53:11.000Z",
             "kind": "review",
             "coverage": "full",
-            "date": "2026-12-14T19:34:07.000Z",
-            "title": "Why it’s 1 star",
-            "version": "2.1.3"
+            "version": "2.1.3",
+            "approx": false
           },
           {
             "source": "App Store",
-            "author": "Escojamaica",
-            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913538683",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907965283",
+            "title": "Bugs",
+            "author": "._.aleeeee",
+            "date": "2026-12-13T13:18:38.000Z",
             "kind": "review",
             "coverage": "full",
-            "date": "2026-12-14T20:53:19.000Z",
-            "title": "Game play",
-            "version": "2.1.3"
+            "version": "2.1.3",
+            "approx": false
           }
-        ]
+        ],
+        "rank": 60,
+        "previous": []
       },
       {
-        "title": "Что изменилось за полгода после первого разбора",
-        "summary": "Ведущие two & a half gamers сравнили игру с апрельской версией. Они выделяют несколько параллельных систем развития — дерево навыков, аватары и аксессуары. Приведённые ими цифры аудитории независимо не проверялись.",
-        "label": "analysis",
-        "kind": "video",
+        "title": "После первых 15 минут на карте нечем заняться",
+        "summary": "В отзывах о версии 2.1.3 игроки пишут, что враги исчезают за короткую сессию, а возвращаются через много часов. PCGamerguy описывает нехватку целей уже через 15–20 минут. Escojamaica предлагает сократить ожидание до одной–пяти минут.",
+        "label": "opinion",
+        "kind": "review",
+        "topic": "respawn",
         "links": [
           {
-            "source": "YouTube",
-            "author": "two & a half gamers",
-            "url": "https://www.youtube.com/watch?v=Ct0Ck3t6xlY",
-            "kind": "video",
-            "coverage": "description",
-            "date": "2026-12-14T06:30:19.000Z",
-            "title": "🔪 Butcher Hero: Layer After Layer of Progression, Zero Interstitials, ~400K DAU"
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913538683",
+            "title": "Game play",
+            "author": "Escojamaica",
+            "date": "2026-12-14T20:53:19.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913314904",
+            "title": "Why it’s 1 star",
+            "author": "PCGamerguy",
+            "date": "2026-12-14T19:34:07.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14912391499",
+            "title": "Holy Cooldowns, Batman",
+            "author": "LowBassMan85",
+            "date": "2026-12-14T14:44:50.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910757300",
+            "title": "Gggggg",
+            "author": "GRoVaRiaN",
+            "date": "2026-12-14T05:04:15.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910162632",
+            "title": "Meh",
+            "author": "Review dates?",
+            "date": "2026-12-14T01:04:04.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909698905",
+            "title": "Wait times for enemy respawn Too Long!!",
+            "author": "Iam_NotTheFather",
+            "date": "2026-12-13T22:11:26.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909445513",
+            "title": "Зачем заставляете ждать по сутки пока карта обновится?",
+            "author": "Журналист96",
+            "date": "2026-12-13T20:39:18.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14909042506",
+            "title": "Complete Waste of Time !!!",
+            "author": "Ruatan",
+            "date": "2026-12-13T18:27:17.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908958086",
+            "title": "Timers are trash",
+            "author": "XSlimyslugX",
+            "date": "2026-12-13T18:01:24.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908906210",
+            "title": "Booooo",
+            "author": "Bard6767",
+            "date": "2026-12-13T17:45:44.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908853592",
+            "title": "Долгий респавн",
+            "author": "МХRMKV",
+            "date": "2026-12-13T17:29:53.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907820522",
+            "title": "Worse than the ad",
+            "author": "Nin-jina-",
+            "date": "2026-12-13T12:37:20.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907538331",
+            "title": "Idk",
+            "author": "wertyad",
+            "date": "2026-12-13T11:10:00.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905816493",
+            "title": "Expensive",
+            "author": "Blbjs2",
+            "date": "2026-12-13T00:03:54.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905792442",
+            "title": "Way too slow",
+            "author": "Jerma945",
+            "date": "2026-12-12T23:55:07.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905428204",
+            "title": "Has potential, but…",
+            "author": "castle vegeta",
+            "date": "2026-12-12T21:39:22.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903558775",
+            "title": "Плохо",
+            "author": "Mvk924",
+            "date": "2026-12-12T12:10:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903205557",
+            "title": "Испортилась игра",
+            "author": "ph1ro",
+            "date": "2026-12-12T10:17:19.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14903045946",
+            "title": "Был отзыв что 17 часов ждать моба это много. Хочу вам сказать что 13 часов и 50 мин не меньше!!",
+            "author": "Капибарович",
+            "date": "2026-12-12T09:19:06.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14902826554",
+            "title": "Spawn times",
+            "author": "Bgfhoppoih",
+            "date": "2026-12-12T07:54:05.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14902095149",
+            "title": "Fun……ish",
+            "author": "Kerrick13",
+            "date": "2026-12-12T02:50:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14900799264",
+            "title": "Hey can you make the cooldown like 1 minute only because",
+            "author": "yeeeet cod",
+            "date": "2026-12-11T19:02:04.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14900556182",
+            "title": "Waste of time",
+            "author": "john;:/-",
+            "date": "2026-12-11T17:40:31.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
           }
-        ]
+        ],
+        "rank": 54,
+        "previous": []
       },
       {
-        "title": "Зачем возвращаться на первые острова за здоровьем",
-        "summary": "Check-App советует использовать шлем Slime Spawn для фарма здоровья на слабых противниках. По наблюдениям автора, частые победы компенсируют небольшой бонус за одного врага.",
+        "title": "Как успеть вылечиться раньше дракона в Shroomvale",
+        "summary": "Check-App советует держать дракона у лечебного бассейна. По наблюдениям автора, ускоренное лечение героя начинается примерно на четвёртой секунде паузы, а регенерация дракона — на пятой. Остаётся около секунды на возвращение в бой. Game Hydro разбирает этот манёвр на видео.",
         "label": "analysis",
         "kind": "guide",
+        "topic": "dragon",
         "links": [
           {
             "source": "Check-App",
+            "url": "https://www.check-app.de/2026/12/15/butcher-hero-shroomvale-drache-besiegen-mit-der-4-5-sekunden-taktik-zur-legendaeren-waffe/",
+            "title": "Butcher Hero: Shroomvale-Drache besiegen – mit der 4-5-Sekunden-Taktik zur legendären Waffe",
             "author": "Check-App",
-            "url": "https://www.check-app.de/2026/12/10/butcher-hero-lebenspunkte-und-regeneration-farmen-so-bekommst-du-dauerhaft-mehr-hp/",
+            "date": "2026-12-15T09:54:50.000Z",
             "kind": "guide",
             "coverage": "article",
-            "date": "2026-12-10T09:36:51.000Z",
-            "title": "Butcher Hero: Lebenspunkte und Regeneration farmen – so bekommst du dauerhaft mehr HP"
+            "approx": false
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=h3WvQ-ZhNfc",
+            "title": "Beating the Shroomvale Dragon 🐉(Perfect Healing Pool Kiting Timing) - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-11T10:56:37.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
           }
-        ]
+        ],
+        "rank": 53,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Как подобрать оружие под босса Башни",
+        "summary": "Game Hydro разбирает бои с лавовым крабом, королём слизней и викингами. В отдельном гайде на Rutube автор берёт токсичный молот против краба, ножи с вампиризмом против гидры и топоры против викингов. Для боя с личом он сочетает молот со щитом Эгиды.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "tower",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=1uBYh_0Eo6w",
+            "title": "Boss Tower Guide Part 1: Primal Lava Crab, SlimeKing , and Vikings! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-15T14:15:16.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          },
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/735dffd70c0d5152cec136752e0322cb/",
+            "title": "Butcher hero: Гайд для новичков по башне боссов от А до Я. Обзор, тактика",
+            "author": "Лаборатория Чипа",
+            "date": "2026-12-13T16:47:39.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление и суть гайда"
+              },
+              {
+                "seconds": 58,
+                "time": "00:58",
+                "title": "Краб: разбор способностей и билд с токсичным молотом (10 этаж)"
+              },
+              {
+                "seconds": 564,
+                "time": "09:24",
+                "title": "Гидра: тактика через ножи и вампиризм"
+              },
+              {
+                "seconds": 1161,
+                "time": "19:21",
+                "title": "Совет по фарму рейдов и прокачка амулета"
+              },
+              {
+                "seconds": 1365,
+                "time": "22:45",
+                "title": "Викинги: сборка через топоры и бой на 10 этаже"
+              },
+              {
+                "seconds": 1748,
+                "time": "29:08",
+                "title": "Берсерк: механика ярости и почему нужен токсичный молот"
+              },
+              {
+                "seconds": 2148,
+                "time": "35:48",
+                "title": "Король вампиров: тактика против аколитов и урон в лоб"
+              },
+              {
+                "seconds": 2534,
+                "time": "42:14",
+                "title": "Лич: связка токсичного молота и щита эгиды"
+              },
+              {
+                "seconds": 2766,
+                "time": "46:06",
+                "title": "Итоги, трата душ и подготовка к 12 локации"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          },
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/5839ede5d352f8221723cb49388a4d8c/",
+            "title": "ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ Butcher Hero 2.0: Древо Душ, Башня Боссов и Секреты!",
+            "author": "Сота за Городом",
+            "date": "2026-12-12T19:58:45.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 50,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Семь сборок под разные задачи",
+        "summary": "Game Hydro показывает, как подбирает снаряжение для фарма, прохождения десятого острова и разрушения кристаллов. Отдельно автор выделяет сборки с молотом и топором.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-3jfg5w1h68hoo",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=MU3iNDJ5ivU",
+            "title": "Top 7 BEST Builds!! - Butcher Hero: Hook ‘n Chew RPG",
+            "author": "Game Hydro",
+            "date": "2026-12-15T11:40:06.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          }
+        ],
+        "rank": 49,
+        "previous": []
+      },
+      {
+        "title": "Первые впечатления от графики и движения разделились",
+        "summary": "Ray poor хвалит визуальный стиль и движение героя, а Leon Scalleta критикует графику и иконку игры. Tanner217 выделяет другую причину возвращаться — короткие вечерние сессии и сюжет.",
+        "label": "opinion",
+        "kind": "review",
+        "topic": "first-impressions",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913644201",
+            "title": "Honestly really pleasantly surprised!",
+            "author": "Tanner217",
+            "date": "2026-12-14T21:32:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14910394425",
+            "title": "Overall great game!",
+            "author": "Ray poor",
+            "date": "2026-12-14T02:32:58.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14901377934",
+            "title": "Trash",
+            "author": "Leon Scalleta",
+            "date": "2026-12-11T22:30:53.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 44,
+        "previous": []
       }
     ],
     "report": {
+      "checked": "2026-12-16T15:31:23.664Z",
       "checks": [
         {
+          "source": "Check-App",
+          "state": "ok",
+          "detail": "",
+          "found": 1,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "Steam",
+          "state": "ok",
+          "detail": "",
+          "found": 0,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "BH Wiki",
+          "state": "ok",
+          "detail": "",
+          "found": 1,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
           "source": "App Store",
-          "found": 2,
-          "state": "ok"
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0,
+          "lastOk": "2026-12-16T13:31:25.628Z"
+        },
+        {
+          "source": "Google News",
+          "state": "error",
+          "detail": "HTTP 503",
+          "found": 0
         },
         {
           "source": "YouTube",
-          "found": 1,
-          "state": "ok"
+          "state": "ok",
+          "detail": "",
+          "found": 29,
+          "lastOk": "2026-12-16T15:31:23.664Z"
         },
         {
-          "source": "Check-App",
-          "found": 1,
-          "state": "ok"
+          "source": "Reddit",
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0
+        },
+        {
+          "source": "X",
+          "state": "error",
+          "detail": "Прямой поиск отключён без ключа X API",
+          "found": 0
+        },
+        {
+          "source": "Rutube",
+          "state": "ok",
+          "detail": "Сохранено поиском · 2026-12-16",
+          "found": 8,
+          "lastOk": "2026-12-16T15:31:23.664Z"
         }
       ],
-      "complete": true,
-      "checked": "2026-12-14T13:00:00Z",
+      "comparisons": [
+        {
+          "source": "YouTube",
+          "url": "https://www.youtube.com/watch?v=G6UlubSwo4o",
+          "title": "This Game is SO Similar to Butcher Hero! (Skull Hero Gameplay)",
+          "author": "Vexori_Shorts",
+          "date": "2026-12-10T23:34:03.000Z",
+          "kind": "video",
+          "coverage": "description",
+          "chapters": [],
+          "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+          "discoveredAt": "2026-12-16T15:25:14.961Z",
+          "game": "Skull Hero"
+        }
+      ],
       "ai": {
-        "state": "ok"
+        "state": "ok",
+        "processed": 0,
+        "detail": ""
+      },
+      "added": 1,
+      "pending": 0,
+      "complete": false
+    },
+    "sample": true
+  },
+  {
+    "day": "2026-12-14",
+    "archive": [
+      {
+        "day": "2026-12-16",
+        "count": 35
       }
-    }
+    ],
+    "latest": "2026-12-16",
+    "scout": {
+      "channels": [
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/9hK7VQ4",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T15:19:49.560Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:19:49.560Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1568,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://discord.gg/6fTEgpjmVr",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "from": "BethoStudio",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "BethoStudio",
+          "members": 1029,
+          "expires": null,
+          "guild": "1239001179204222976",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/4A35cCYy",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "from": "KruMobile",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T15:06:39.397Z",
+          "firstVia": "https://www.youtube.com/watch?v=WMOViHPus6s",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:20:24.676Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://discord.gg/uhWWUvdx",
+          "platform": "Discord",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:20:24.676Z",
+          "state": "error",
+          "detail": "HTTP 429"
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/nikshopchick",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "🥷🏿NIKSHOPCHICK🥷🏿",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/gruppa_skeletony",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "S K E L E T O N Y",
+          "members": 3,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobile_game_yt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "state": "error",
+          "detail": "Нет публичной карточки канала"
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T15:25:14.961Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T15:25:14.961Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1878,
+          "state": "ok",
+          "lastOk": "2026-12-16T15:25:14.961Z",
+          "detail": "",
+          "relevant": false
+        }
+      ],
+      "history": [
+        {
+          "checked": "2026-12-16T15:25:14.961Z",
+          "checks": [
+            {
+              "source": "YouTube · Butcher Hero",
+              "state": "ok",
+              "detail": "",
+              "found": 14,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · Butcher Hero discord telegram",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube · ButcherHero гайд",
+              "state": "ok",
+              "detail": "",
+              "found": 17,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "YouTube RSS",
+              "state": "ok",
+              "found": 57,
+              "detail": ""
+            },
+            {
+              "source": "Gemini · видео",
+              "state": "error",
+              "detail": "Не подключён ключ Gemini",
+              "found": 0
+            },
+            {
+              "source": "Описания YouTube",
+              "state": "error",
+              "found": 0,
+              "detail": "Без доступа к описанию · 4"
+            },
+            {
+              "source": "butcher-hero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.com · ссылки",
+              "state": "ok",
+              "detail": "",
+              "found": 0,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "butcherhero.ru · ссылки",
+              "state": "error",
+              "detail": "Время ожидания истекло",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Rutube",
+              "state": "ok",
+              "detail": "",
+              "found": 81,
+              "lastOk": "2026-12-16T15:25:14.961Z"
+            },
+            {
+              "source": "Steam Reviews",
+              "state": "error",
+              "detail": "Не удалось получить данные",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Google News",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            },
+            {
+              "source": "Индекс X и Reddit",
+              "state": "error",
+              "detail": "HTTP 503",
+              "found": 0,
+              "failures": 2,
+              "retryAt": "2026-12-17T03:25:14.961Z"
+            }
+          ],
+          "refs": [],
+          "found": 16,
+          "verified": 7,
+          "id": "worker",
+          "count": 27
+        }
+      ]
+    },
+    "history": [],
+    "cards": [
+      {
+        "title": "Игроки спорят, можно ли продвигаться без покупок",
+        "summary": "В сентябрьской ветке Steam обсуждали поддержку игры. В декабре SG добавил, что рост сложности подталкивает к покупкам. В App Store один игрок связывает это с долгим ожиданием врагов на втором острове, а другой хвалит возможность играть без обязательной рекламы.",
+        "label": "opinion",
+        "kind": "discussion",
+        "topic": "payments",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913094495",
+            "title": "Pay to win",
+            "author": "Wagzzzzzzsz",
+            "date": "2026-12-14T18:19:45.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14908785416",
+            "title": "Донатная помойка",
+            "author": "|_LEONARDO_|",
+            "date": "2026-12-13T17:09:44.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "Steam",
+            "url": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/#c563676102144460781",
+            "title": "Same devs that abandoned previous game",
+            "author": "SG",
+            "date": "2026-12-13T12:53:27.000Z",
+            "kind": "discussion",
+            "coverage": "full",
+            "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/",
+            "reply": true,
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/ru/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14906836296",
+            "title": "Донатная беговая шляпа",
+            "author": "p777pp",
+            "date": "2026-12-13T06:45:01.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          },
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14905523108",
+            "title": "Enjoyable",
+            "author": "Golfgolf5775368",
+            "date": "2026-12-12T22:15:08.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 65,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Сколько систем прогрессии появилось с весны",
+        "summary": "Ведущие two & a half gamers сравнили игру с апрельской версией. Базовый цикл остался прежним, но поверх него появились дерево навыков, аватары и аксессуары. Оценка ежедневной аудитории в заголовке принадлежит авторам канала.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-95bmjs1mgupae",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Ct0Ck3t6xlY",
+            "title": "🔪 Butcher Hero: Layer After Layer of Progression, Zero Interstitials, ~400K DAU",
+            "author": "two & a half gamers",
+            "date": "2026-12-14T06:30:19.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false
+          }
+        ],
+        "rank": 52,
+        "previous": []
+      },
+      {
+        "title": "Маршрут поиска сундуков",
+        "summary": "Ранее ViRoMax разбил маршрут на 17 островов и отдельно отметил Башню боссов. J.L- Game Videos показал все скрытые сундуки на 17-м острове в Butcher Hero: Hook'n'Chew RPG.",
+        "label": "publication",
+        "kind": "video",
+        "topic": "chests",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=okaowi7y2F0",
+            "title": "Butcher Hero: Collecting All 57 Chests",
+            "author": "ViRoMax",
+            "date": "2026-12-14T09:00:17.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "approx": false,
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление"
+              },
+              {
+                "seconds": 50,
+                "time": "00:50",
+                "title": "1 остров"
+              },
+              {
+                "seconds": 62,
+                "time": "01:02",
+                "title": "2 остров"
+              },
+              {
+                "seconds": 77,
+                "time": "01:17",
+                "title": "3 остров"
+              },
+              {
+                "seconds": 92,
+                "time": "01:32",
+                "title": "4 остров"
+              },
+              {
+                "seconds": 111,
+                "time": "01:51",
+                "title": "5 остров"
+              },
+              {
+                "seconds": 131,
+                "time": "02:11",
+                "title": "6 остров"
+              },
+              {
+                "seconds": 191,
+                "time": "03:11",
+                "title": "7 остров"
+              },
+              {
+                "seconds": 237,
+                "time": "03:57",
+                "title": "8 остров"
+              },
+              {
+                "seconds": 291,
+                "time": "04:51",
+                "title": "9 остров"
+              },
+              {
+                "seconds": 340,
+                "time": "05:40",
+                "title": "10 остров"
+              },
+              {
+                "seconds": 391,
+                "time": "06:31",
+                "title": "11 остров"
+              },
+              {
+                "seconds": 440,
+                "time": "07:20",
+                "title": "12 остров"
+              },
+              {
+                "seconds": 495,
+                "time": "08:15",
+                "title": "13 остров"
+              },
+              {
+                "seconds": 528,
+                "time": "08:48",
+                "title": "14 остров"
+              },
+              {
+                "seconds": 569,
+                "time": "09:29",
+                "title": "15 остров"
+              },
+              {
+                "seconds": 608,
+                "time": "10:08",
+                "title": "16 остров"
+              },
+              {
+                "seconds": 645,
+                "time": "10:45",
+                "title": "17 остров"
+              },
+              {
+                "seconds": 679,
+                "time": "11:19",
+                "title": "Башня боссов"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
+            "title": "Butcher Hero #15 🗝️ HOW TO GET all 57 SECRET CHESTS! What happens when you open them ALL?",
+            "author": "BethoStudio",
+            "date": "2026-12-13T20:01:21.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "approx": false,
+            "chapters": [],
+            "discoveredAt": "2026-12-16T15:06:39.397Z"
+          },
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=zVAAczKQgX4",
+            "title": "Butcher Hero: Hook'n'Chew RPG | ISLAND 17 – ALL HIDDEN CHESTS ! 🗝️🔥",
+            "author": "J.L- Game Videos",
+            "date": "2026-12-10T16:30:04.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "rank": 51,
+        "previous": [
+          "ViRoMax разбил маршрут на 17 островов и отдельно отметил Башню боссов. У BethoStudio в центре внимания награда за все 57 сундуков первого биома. После завершения испытания с мимиком автор получил душу хаоса, связанную с Искрой хаоса."
+        ]
+      },
+      {
+        "title": "На что потратить 75 тысяч кристаллов",
+        "summary": "DoomBot вынес вопрос о крупном запасе кристаллов в название ролика. Какие покупки он рекомендует, по заголовку неизвестно.",
+        "label": "title",
+        "kind": "video",
+        "topic": "post-g9e6os1j2htuw",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=TPvRway2UZo",
+            "title": "Butcher hero 75.000 КРИСТАЛЛОВ ЧТО С НИМИ ДЕЛАТЬ?",
+            "author": "DoomBot",
+            "date": "2026-12-13T20:50:02.000Z",
+            "kind": "video",
+            "coverage": "title",
+            "approx": false
+          }
+        ],
+        "rank": 48,
+        "previous": []
+      },
+      {
+        "title": "Окно оценки появилось во время боя с боссом",
+        "summary": "Автор отзыва пишет, что отвлёкся на запрос оценки игры и проиграл бой. По одному сообщению нельзя понять, в какой момент запускается окно.",
+        "label": "report",
+        "kind": "review",
+        "topic": "post-pccjxdg7j2yn",
+        "links": [
+          {
+            "source": "App Store",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14912031986",
+            "title": "Annoying",
+            "author": "Ferdous zaman",
+            "date": "2026-12-14T13:02:12.000Z",
+            "kind": "review",
+            "coverage": "full",
+            "version": "2.1.3",
+            "approx": false
+          }
+        ],
+        "rank": 43,
+        "previous": []
+      },
+      {
+        "title": "Два удара и шаг назад у фонтана",
+        "summary": "В бою с драконом на 11-й локации Vexori_Shorts держится у фонтана и отступает после каждых двух ударов. По наблюдению автора, за это время дракон успевает ударить только один раз.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-1r80vmg4fogx6",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=8VI89GczAus",
+            "title": "How to Beat Location 11 Dragon (Fountain Trick + Stats) | Butcher Hero",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-14T14:00:06.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      },
+      {
+        "title": "Победа над первым роботом в квесте шахтера",
+        "summary": "Автор Vexori_Shorts добавил видео, в котором он побеждает первого робота в квесте шахтера Butcher Hero и делится своим снаряжением и статистикой, использованными в бою.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "post-e6sohs1gctmn0",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=NTdjXGfTS4w",
+            "title": "How to Beat the First Robot in Miner's Quest (Stats & Gear) | Butcher Hero",
+            "author": "Vexori_Shorts",
+            "date": "2026-12-14T09:23:55.000Z",
+            "kind": "video",
+            "coverage": "description",
+            "chapters": [],
+            "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+            "discoveredAt": "2026-12-16T15:25:14.961Z"
+          }
+        ],
+        "rank": 11,
+        "previous": []
+      },
+      {
+        "title": "Что автор проверил в обновлении 2.1",
+        "summary": "Автор разбирает облачные сохранения, новые перки событий и быстрый сброс снаряжения. В бою с боссом он получает первый талисман, а затем показывает наборы в магазине и второй слот аксессуара.",
+        "label": "analysis",
+        "kind": "video",
+        "topic": "cloud",
+        "links": [
+          {
+            "source": "Rutube",
+            "url": "https://rutube.ru/video/b27affd71b223066dfb4bb530e44194c/",
+            "title": "Butcher hero: Обновление 2.1. Экспресс обзор",
+            "author": "Енот и Память",
+            "date": "2026-12-14T03:04:00.000Z",
+            "kind": "video",
+            "coverage": "chapters",
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Вступление: почему обновление вышло не у всех"
+              },
+              {
+                "seconds": 32,
+                "time": "00:32",
+                "title": "Визуальные изменения локаций"
+              },
+              {
+                "seconds": 129,
+                "time": "02:09",
+                "title": "Почта и бесплатные гемы"
+              },
+              {
+                "seconds": 144,
+                "time": "02:24",
+                "title": "Облачные сохранения и исправление багов"
+              },
+              {
+                "seconds": 185,
+                "time": "03:05",
+                "title": "Новые боссы и перки ивента"
+              },
+              {
+                "seconds": 230,
+                "time": "03:50",
+                "title": "Аксессуары и мифическое оружие"
+              },
+              {
+                "seconds": 269,
+                "time": "04:29",
+                "title": "Аватарки и новые настройки графики"
+              },
+              {
+                "seconds": 310,
+                "time": "05:10",
+                "title": "Прокачка дерева душ и быстрый сброс экипировки"
+              },
+              {
+                "seconds": 364,
+                "time": "06:04",
+                "title": "Награды ивента и шансы на зачарование"
+              },
+              {
+                "seconds": 508,
+                "time": "08:28",
+                "title": "Битва с боссом и первый талисман (аксессуар)"
+              },
+              {
+                "seconds": 614,
+                "time": "10:14",
+                "title": "Быстрый сброс кристаллов и окно профиля"
+              },
+              {
+                "seconds": 671,
+                "time": "11:11",
+                "title": "Наборы в магазине и второй слот аксессуара"
+              },
+              {
+                "seconds": 734,
+                "time": "12:14",
+                "title": "Инсайд: анонс обновления 3.0 и магия"
+              }
+            ],
+            "discoveredAt": "2026-12-16T15:11:06.445Z"
+          }
+        ],
+        "rank": 11,
+        "previous": [],
+        "reviewed": true
+      }
+    ],
+    "report": {
+      "checked": "2026-12-16T15:31:23.664Z",
+      "checks": [
+        {
+          "source": "Check-App",
+          "state": "ok",
+          "detail": "",
+          "found": 1,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "Steam",
+          "state": "ok",
+          "detail": "",
+          "found": 0,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "BH Wiki",
+          "state": "ok",
+          "detail": "",
+          "found": 1,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "App Store",
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0,
+          "lastOk": "2026-12-16T13:31:25.628Z"
+        },
+        {
+          "source": "Google News",
+          "state": "error",
+          "detail": "HTTP 503",
+          "found": 0
+        },
+        {
+          "source": "YouTube",
+          "state": "ok",
+          "detail": "",
+          "found": 29,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        },
+        {
+          "source": "Reddit",
+          "state": "error",
+          "detail": "HTTP 403",
+          "found": 0
+        },
+        {
+          "source": "X",
+          "state": "error",
+          "detail": "Прямой поиск отключён без ключа X API",
+          "found": 0
+        },
+        {
+          "source": "Rutube",
+          "state": "ok",
+          "detail": "Сохранено поиском · 2026-12-16",
+          "found": 8,
+          "lastOk": "2026-12-16T15:31:23.664Z"
+        }
+      ],
+      "comparisons": [
+        {
+          "source": "YouTube",
+          "url": "https://www.youtube.com/watch?v=G6UlubSwo4o",
+          "title": "This Game is SO Similar to Butcher Hero! (Skull Hero Gameplay)",
+          "author": "Vexori_Shorts",
+          "date": "2026-12-10T23:34:03.000Z",
+          "kind": "video",
+          "coverage": "description",
+          "chapters": [],
+          "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
+          "discoveredAt": "2026-12-16T15:25:14.961Z",
+          "game": "Skull Hero"
+        }
+      ],
+      "ai": {
+        "state": "ok",
+        "processed": 0,
+        "detail": ""
+      },
+      "added": 1,
+      "pending": 0,
+      "complete": false
+    },
+    "sample": true
   }
 ]

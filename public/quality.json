@@ -1,0 +1,62 @@
+{
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "checked": "2026-12-16T15:11:18.451Z",
+  "results": [
+    {
+      "text": "После обновления я застрял за сундуком на острове 10. Перезапуск не помог.",
+      "expected": "report",
+      "label": "report",
+      "result": "Автор застрял за сундуком на острове 10, перезапуск не помог.",
+      "missing": [],
+      "invented": [],
+      "facts": true
+    },
+    {
+      "text": "The respawn wait is 24 hours and it makes me want to quit.",
+      "expected": "opinion",
+      "label": "opinion",
+      "result": "Время респавна составляет 24 часа, что заставляет автора хотеть бросить игру.",
+      "missing": [
+        "жд|ожидан|таймер|возрожден"
+      ],
+      "invented": [],
+      "facts": false
+    },
+    {
+      "text": "My guide compares two routes to collect all 57 chests. The first uses the tower.",
+      "expected": "analysis",
+      "label": "analysis",
+      "result": "Автор предлагает два маршрута для сбора всех 57 сундуков, один из которых использует башню.",
+      "missing": [],
+      "invented": [],
+      "facts": true
+    },
+    {
+      "text": "My cloud save reset my progress to island 3.",
+      "expected": "report",
+      "label": "report",
+      "result": "Автор Tester сообщает, что сброс облачного сохранения вернул его прогресс к третьему острову. Например, он потерял достигнутый прогресс.",
+      "missing": [],
+      "invented": [],
+      "facts": true
+    },
+    {
+      "text": "I prefer the free version. I watched 12 optional ads to upgrade my hammer.",
+      "expected": "opinion",
+      "label": "opinion",
+      "result": "Автор Tester предпочитает бесплатную версию и смотрел 12 необязательных рекламных роликов, чтобы улучшить свой молот. Например, он выбрал этот способ обновления вместо покупки.",
+      "missing": [],
+      "invented": [],
+      "facts": true
+    },
+    {
+      "text": "RT @multicast_games: Butcher Hero! Subscribe to our channel today!",
+      "expected": "skip",
+      "label": "skip",
+      "result": "",
+      "missing": [],
+      "invented": [],
+      "facts": null
+    }
+  ]
+}
