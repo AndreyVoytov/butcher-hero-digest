@@ -184,6 +184,8 @@ export function feedVideos(xml){
     const item={source:'YouTube',kind:'video',url:'https://www.youtube.com/watch?v='+id,
       channelId:tag(entry,'yt:channelId'),date:iso(tag(entry,'published')),author:plain(tag(entry,'name')),
       title:plain(tag(entry,'title')),raw,...videoText(raw)}
+    const views=entry.match(/<media:statistics\b[^>]*views="(\d+)"/)?.[1]
+    if(views)item.views=Number(views)
     return keep(item)?[item]:[]
   })
 }

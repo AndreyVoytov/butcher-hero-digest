@@ -4,87 +4,23 @@
     "archive": [
       {
         "day": "2026-12-16",
-        "count": 35
+        "count": 38
       }
     ],
     "latest": "2026-12-16",
     "scout": {
       "channels": [
         {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 363,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegameyt1",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Артур Валерьянович✨",
-          "members": 390,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/9hK7VQ4",
           "platform": "Discord",
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:19:49.560Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/androidplusi",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "from": "АндроидПлюс",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "АндроидПлюс",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/viromaxbh111",
-          "platform": "Telegram",
-          "via": "https://www.youtube.com/watch?v=DslNniDormE",
-          "from": "ViRoMax",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "ViRoMax | Butcher hero",
-          "members": 1568,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": true
         },
         {
           "url": "https://discord.gg/6fTEgpjmVr",
@@ -110,7 +46,7 @@
           "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
           "from": "InterestPlay",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
           "checked": "2026-12-16T15:20:24.676Z",
           "name": "Сервер користувача Interestplay",
@@ -135,64 +71,16 @@
           "detail": "HTTP 429"
         },
         {
-          "url": "https://t.me/random_games_official",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "from": "Домашняя ремонтная работа",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "RANDOM GAMES",
-          "members": 614,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/uhWWUvdx",
           "platform": "Discord",
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:20:24.676Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:25:14.961Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 414,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:25:14.961Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/nikshopchick",
@@ -200,7 +88,7 @@
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "🥷🏿NIKSHOPCHICK🥷🏿",
@@ -216,7 +104,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
@@ -232,7 +120,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "МУЗЫЧКА ОТ BATVINNINA",
@@ -248,7 +136,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "S K E L E T O N Y",
@@ -264,7 +152,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "state": "error",
@@ -276,7 +164,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ReDLine Shop 🤑 | Донат в игры",
@@ -285,44 +173,156 @@
           "lastOk": "2026-12-16T15:25:14.961Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1577,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-16T15:25:14.961Z",
+          "checked": "2026-12-16T18:51:06.550Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 14,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 13,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 14,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 15,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 57,
+              "found": 71,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Не подключён ключ Gemini",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -335,67 +335,503 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "error",
               "detail": "Время ожидания истекло",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 81,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "Steam Reviews",
               "state": "error",
               "detail": "Не удалось получить данные",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Google News",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Индекс X и Reddit",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             }
           ],
+          "samples": {
+            "2026-12-16": {
+              "YouTube · Butcher Hero": 13,
+              "YouTube · Butcher Hero discord telegram": 14,
+              "YouTube · Butcher Hero XP Hero": 15,
+              "Индекс X и Reddit": null
+            }
+          },
+          "reach": {
+            "1uBYh_0Eo6w": {
+              "initial": 2114,
+              "views": 2114,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "MU3iNDJ5ivU": {
+              "initial": 2315,
+              "views": 2315,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "h3WvQ-ZhNfc": {
+              "initial": 2689,
+              "views": 2689,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "n1GgKdlgbFM": {
+              "initial": 2727,
+              "views": 2727,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "6siZRHQZLsA": {
+              "initial": 21335,
+              "views": 21335,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "IrZHvXgAy2c": {
+              "initial": 13483,
+              "views": 13483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dg9K0HIq2Io": {
+              "initial": 8853,
+              "views": 8853,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hZuJ8UmOuHY": {
+              "initial": 2246,
+              "views": 2246,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "To2sE0K6N3o": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "jnLfdabB4Ek": {
+              "initial": 3277,
+              "views": 3277,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aNjMWC1LRbM": {
+              "initial": 1616,
+              "views": 1616,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "TCyT7unvWT0": {
+              "initial": 5045,
+              "views": 5045,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Zp8r2e47IJk": {
+              "initial": 2670,
+              "views": 2670,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "okaowi7y2F0": {
+              "initial": 2110,
+              "views": 2110,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-EHzedfRXwE": {
+              "initial": 3300,
+              "views": 3300,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Vgcqcrsyk2o": {
+              "initial": 9934,
+              "views": 9934,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dhdWSOE3sZ4": {
+              "initial": 11156,
+              "views": 11156,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "D7rJmwU4NSA": {
+              "initial": 3529,
+              "views": 3529,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "eTco-uyFoG4": {
+              "initial": 8906,
+              "views": 8906,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "LawwB6KDIhE": {
+              "initial": 3483,
+              "views": 3483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "bnAKuX2-RTI": {
+              "initial": 6593,
+              "views": 6593,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "QeJVJ3F3x2M": {
+              "initial": 4276,
+              "views": 4276,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZY5hBMeMdMc": {
+              "initial": 11908,
+              "views": 11908,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "9VL7J9FsH4I": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tGYrHzaJ1CE": {
+              "initial": 4341,
+              "views": 4341,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "DslNniDormE": {
+              "initial": 5362,
+              "views": 5362,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e8cpVtR4wc0": {
+              "initial": 234,
+              "views": 234,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SN1bSh5PSUg": {
+              "initial": 30,
+              "views": 30,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "elny39Jx7mg": {
+              "initial": 572,
+              "views": 572,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Wr4zUODYZr4": {
+              "initial": 674,
+              "views": 674,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-KAgNLE-Cgg": {
+              "initial": 378,
+              "views": 378,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aDbY7BsUDrY": {
+              "initial": 575,
+              "views": 575,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gt9qZCttKrY": {
+              "initial": 3642,
+              "views": 3642,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8SaP_ybdbfw": {
+              "initial": 1016,
+              "views": 1016,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "pKTWZYZBgok": {
+              "initial": 111,
+              "views": 111,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "UmYX0gNw9G4": {
+              "initial": 1144,
+              "views": 1144,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OF487xNEO7c": {
+              "initial": 61,
+              "views": 61,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "nC4_bOoZ36U": {
+              "initial": 1244,
+              "views": 1244,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tXiQHASU-Tg": {
+              "initial": 476,
+              "views": 476,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "0nYKB_4iIew": {
+              "initial": 5398,
+              "views": 5398,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "i-mo6K_ER2E": {
+              "initial": 1043,
+              "views": 1043,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "F1wbM24vF7M": {
+              "initial": 6949,
+              "views": 6949,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e0JVYZbKeKA": {
+              "initial": 2524,
+              "views": 2524,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "J7KeTOeJ2P8": {
+              "initial": 3502,
+              "views": 3502,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8kJ72mXjWcI": {
+              "initial": 3418,
+              "views": 3418,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gto_g5eaPfY": {
+              "initial": 9364,
+              "views": 9364,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZNy_58AyfH4": {
+              "initial": 2564,
+              "views": 2564,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "T-0Xo1Nes1w": {
+              "initial": 3790,
+              "views": 3790,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "I6GuW391X7c": {
+              "initial": 5501,
+              "views": 5501,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Yv9bOPNJoyU": {
+              "initial": 9911,
+              "views": 9911,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "JoQ6-ADICvs": {
+              "initial": 5438,
+              "views": 5438,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "CA9WmXnfufk": {
+              "initial": 4871,
+              "views": 4871,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "vRDj63DvxeI": {
+              "initial": 5288,
+              "views": 5288,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "wFzbiWRPvP0": {
+              "initial": 5739,
+              "views": 5739,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "PtrSJ1jpW_8": {
+              "initial": 4954,
+              "views": 4954,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hdpYdpw9jTE": {
+              "initial": 6791,
+              "views": 6791,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e4tvvnUflMM": {
+              "initial": 85,
+              "views": 85,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "4nVU1muzsjI": {
+              "initial": 331,
+              "views": 331,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_EgFTXUVqMQ": {
+              "initial": 550,
+              "views": 550,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OmI9Yu-tPEk": {
+              "initial": 1319,
+              "views": 1319,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "HHDQ4v3c0eo": {
+              "initial": 1512,
+              "views": 1512,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ethPVnHkIGc": {
+              "initial": 1085,
+              "views": 1085,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-8BBwgkFdq0": {
+              "initial": 2589,
+              "views": 2589,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_07lfxAEV34": {
+              "initial": 1090,
+              "views": 1090,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dKWYbYCF5VM": {
+              "initial": 4157,
+              "views": 4157,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SrsVIkjPoaA": {
+              "initial": 1182,
+              "views": 1182,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "RxoDjX9VQNI": {
+              "initial": 583,
+              "views": 583,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "XgmHguu6CNI": {
+              "initial": 1483,
+              "views": 1483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "X9n2Dbokx2w": {
+              "initial": 232,
+              "views": 232,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "H5y4nKwQUUA": {
+              "initial": 3017,
+              "views": 3017,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8l8j-HTdjzA": {
+              "initial": 121,
+              "views": 121,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            }
+          },
           "refs": [],
           "found": 16,
           "verified": 7,
           "id": "worker",
-          "count": 27
+          "count": 34
         }
       ]
     },
@@ -417,7 +853,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "This is game is fun can hold your attention pretty well until your at a dead stop waiting 8 hours for enemies to respawn it is very very heavy in the pay to win side of things can’…"
           },
           {
             "source": "App Store",
@@ -428,7 +865,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Очередная донатная яма,потому что бед доната вы ничего не сможете сделать,даже не советую скачивать"
           },
           {
             "source": "Steam",
@@ -440,7 +878,9 @@
             "coverage": "full",
             "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/",
             "reply": true,
-            "approx": false
+            "approx": false,
+            "excerpt": "Not to mention all the cheap cashgrab mechanics The way the game scales and thrives on making you feel left out if you dont pay anything... its terrible. 0/10 would not recommend. …",
+            "context": "Beware, they abandoned Fish Idle 2: Underwater mysteries and released a DLC that never worked."
           },
           {
             "source": "App Store",
@@ -451,7 +891,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Не рекомендую даже скачивать! Как зайдете в игру сразу поймете тут только донат!"
           },
           {
             "source": "App Store",
@@ -462,7 +903,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "From what I see, no required ads that limit gameplay duration. The game is enjoyable on its own without a pressure to purchase. There are features available for purchase if you fee…"
           }
         ],
         "rank": 65,
@@ -484,7 +926,8 @@
             "date": "2026-12-15T00:00:00.000Z",
             "kind": "guide",
             "coverage": "excerpt",
-            "updated": true
+            "updated": true,
+            "excerpt": "Crystal Jar is the Mythic accessory free-to-play players chase first in Butcher Hero (Hook’n’Chew RPG / Monster Idle RPG). It stores event golem souls, converts them into Event Cry…"
           },
           {
             "source": "Check-App",
@@ -506,7 +949,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "💎 FREE GEMS! Totally Clearing the Entire Map with a 12 LVL Gem Ring! In this gameplay, I clear the entire map using a Level 12 Gem Ring and collect FREE GEMS along the way! Watch …"
           },
           {
             "source": "YouTube",
@@ -518,7 +962,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "We teach you how to unlock the Crystal Jar and Gem Ring for free, which strategies to use with them and which item is more important, how to unlock the rest of the mythical, how to…"
           }
         ],
         "rank": 64,
@@ -541,7 +986,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I got stuck in a chest hidden in ice beyond the crystal that give hp and can’t get out I enjoy the game but now I can’t play it"
           },
           {
             "source": "App Store",
@@ -552,7 +998,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I’m stuck in the area of the fourth chest, I was playing as usual and I found out where to climb to get the fourth chest, when I opened it I go behind it, and then I can’t go out o…"
           }
         ],
         "rank": 60,
@@ -654,7 +1101,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I writing this review not for the gameplay but for the time it takes for the cooldown of enemies to attack this makes the game a bit boring and drawn out a 1-5minute cooldown would…"
           },
           {
             "source": "App Store",
@@ -665,7 +1113,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The gameplay is exactly like the ad so there’s that. The single biggest boneheaded idea that the Devs actually programmed is the literal Nothing To Do after the first 15-20 minutes…"
           },
           {
             "source": "App Store",
@@ -676,7 +1125,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The idea that I have to wait hours and in some cases, a day or more, to play the game is bizarre to me. The gameplay loop should be incentivized to bring the player back for hours …"
           },
           {
             "source": "App Store",
@@ -687,7 +1137,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I have to wait 24 hours to play. Why do I need this? I can download another game and play right now. Delete this embarrassment."
           },
           {
             "source": "App Store",
@@ -698,7 +1149,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Kill stuff and wait 22 hours to do again!?!? SO slow!!!"
           },
           {
             "source": "App Store",
@@ -709,7 +1161,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Overall great game. With how long you must wait over 18 hours for enemies to respawn just turned me off."
           },
           {
             "source": "App Store",
@@ -720,7 +1173,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Слишком жестоко с вашей стороны"
           },
           {
             "source": "App Store",
@@ -731,7 +1185,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Game is very slow and takes way too long to build up any power! Unless you want to stand and beat a rock for hours. That’s entertaining. Complete waste of time!!!"
           },
           {
             "source": "App Store",
@@ -742,7 +1197,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Timers for the mobs and trees take way to long but it’s an alright game"
           },
           {
             "source": "App Store",
@@ -753,7 +1209,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The ad is more fun than the game. The respawn times in the game are muuuch longer than in the ad. Now I have to wait 5hrs to do anything"
           },
           {
             "source": "App Store",
@@ -764,7 +1221,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Вам же уже писали что респавн в 17 часов дофига … я думал шутка))) видимо поменяли на 7 и считается нормой наверно. Заходить в игру раз в день на 10 мин это не кому не нужно многим…"
           },
           {
             "source": "App Store",
@@ -775,7 +1233,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Everything is time locked so you cannot progress/play the game when you want."
           },
           {
             "source": "App Store",
@@ -786,7 +1245,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Game is fun but the times for mobs to respawn are wayy to high, and for a busy person like me it takes literal days for me to defeat a new boss and especially go to a new biome"
           },
           {
             "source": "App Store",
@@ -797,7 +1257,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "To even get to a health level that you can take on the bosses you would either have to pony up some cash or wait several days for the 1 and 3 health enemies re spawn. You can get t…"
           },
           {
             "source": "App Store",
@@ -808,7 +1269,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "In this game you must slay npc’s and objects to gain power and health. However in this game if you kill something more than three times you have to wait a full day for that object …"
           },
           {
             "source": "App Store",
@@ -819,7 +1281,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The gameplay on the ad was perfect. The nodes came back at reasonable times. I downloaded the game, and it plays just like the ad. Only difference is once you go through the nodes,…"
           },
           {
             "source": "App Store",
@@ -830,7 +1293,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Монстра убил, жди 17 часов, если бы не это то поиграл бы"
           },
           {
             "source": "App Store",
@@ -841,7 +1305,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "До последнего обновления, было хоть какое то продвижение в игровом процессе - Открыл все территории фармил оружие, далее вышло обновление и откатило до 13 территории Сейчас играть …"
           },
           {
             "source": "App Store",
@@ -852,7 +1317,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Какой смысл играть 15 мин а потом ждать аж 14 часов почти? Пересмотрите пожалуйста время воскрешения мобов. Просто это бред на мой взгляд. Хочу поиграть в игру так как она прикольн…"
           },
           {
             "source": "App Store",
@@ -863,7 +1329,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The game is cool I like the concept however the spawn times for new enemies makes it kinda lame. Having to wait 24 hours for more entities to spawn feels extremely drug out and mak…"
           },
           {
             "source": "App Store",
@@ -874,7 +1341,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "It’s fun until you can’t do anything because you have to wait for stuff to respawn"
           },
           {
             "source": "App Store",
@@ -885,7 +1353,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Because it’s really annoying I have to wait a day to level up and it’s an offline game I need internet to attack enemies like come on at least change the cooldown or all"
           },
           {
             "source": "App Store",
@@ -896,7 +1365,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "On the first map. Everything is dead and on a 5 or more hour respawn except the bosses and i can’t get close to taking either down."
           }
         ],
         "rank": 54,
@@ -917,7 +1387,8 @@
             "date": "2026-12-15T09:54:50.000Z",
             "kind": "guide",
             "coverage": "article",
-            "approx": false
+            "approx": false,
+            "excerpt": "Fast zehn Millionen Lebenspunkte, heftige Angriffe und eine Regeneration, die mühsam erzielten Schaden innerhalb kurzer Zeit wieder zunichtemacht: Der Shroomvale-Drache auf Insel 8…"
           },
           {
             "source": "YouTube",
@@ -929,7 +1400,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "We show you how to time your healing pool kiting perfectly to beat super tough bosses, demonstrated on the Shroomvale Dragon in Butcher Hero!"
           }
         ],
         "rank": 53,
@@ -1082,7 +1554,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "¡Por fin conseguimos los 57 cofres secretos de Butcher Hero! 😱 En este episodio completamos el desafío Mímico del bioma 1, descubrimos la recompensa que esconde este objetivo y co…"
           },
           {
             "source": "YouTube",
@@ -1094,7 +1567,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
-            "discoveredAt": "2026-12-16T15:20:24.676Z"
+            "discoveredAt": "2026-12-16T15:20:24.676Z",
+            "excerpt": "All hidden chests on Island 17 in Butcher Hero: Hook'n'Chew RPG! Watch the video to discover the locations of the hidden chests and collect them all! 🗝️ ❤️ A big thank you to ever…"
           }
         ],
         "rank": 51,
@@ -1117,7 +1591,8 @@
             "date": "2026-12-15T14:15:16.000Z",
             "kind": "video",
             "coverage": "description",
-            "approx": false
+            "approx": false,
+            "excerpt": "We show you the best ways to deal with the Primal Lava Crab, Slime King, and Vikings in the Boss Tower in Butcher Hero!"
           },
           {
             "source": "Rutube",
@@ -1185,7 +1660,8 @@
             "kind": "video",
             "coverage": "description",
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:11:06.445Z"
+            "discoveredAt": "2026-12-16T15:11:06.445Z",
+            "excerpt": "В Butcher Hero: Выживание RPG вышло масштабное ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ 2.0! Разработчики полностью перелопатили игру, и забей (Nevermind), если ты запутался в патчноуте — в этом виде…"
           }
         ],
         "rank": 50,
@@ -1207,16 +1683,16 @@
             "date": "2026-12-15T11:40:06.000Z",
             "kind": "video",
             "coverage": "description",
-            "approx": false
+            "approx": false,
+            "excerpt": "I share with you my top 7 builds in Butcher Hero including farming builds, island 10 builds, crystal-breaking build, hammer, pierce, axe, dragon builds, and more! ￼"
           }
         ],
         "rank": 49,
         "previous": []
       },
       {
-        "title": "На что потратить 75 тысяч кристаллов",
-        "summary": "DoomBot вынес вопрос о крупном запасе кристаллов в название ролика. Какие покупки он рекомендует, по заголовку неизвестно.",
-        "label": "title",
+        "title": "Как эффективно тратить кристаллы в игре Butcher Hero",
+        "summary": "Игрок демонстрирует магазин ресурсов, поясняя стратегию покупки улучшений. Автор предлагает приобретать левые или средние наборы характеристик для ускорения прохождения, а также открывать 10-е наборы снаряжения для прокачки.",
         "kind": "video",
         "topic": "post-g9e6os1j2htuw",
         "links": [
@@ -1227,10 +1703,30 @@
             "author": "DoomBot",
             "date": "2026-12-13T20:50:02.000Z",
             "kind": "video",
-            "coverage": "title",
-            "approx": false
+            "coverage": "gemini",
+            "approx": false,
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Обзор магазина ресурсов"
+              },
+              {
+                "seconds": 55,
+                "time": "00:55",
+                "title": "Магазин снаряжения и экипировки"
+              },
+              {
+                "seconds": 124,
+                "time": "02:04",
+                "title": "Демонстрация игрового процесса"
+              }
+            ],
+            "authorChapters": [],
+            "model": "gemini-3.1-flash-lite"
           }
         ],
+        "label": "analysis",
         "rank": 48,
         "previous": []
       },
@@ -1313,7 +1809,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Honestly I’m pretty hooked on this game. Great one to play instead of doom scrolling before bed. I also like that it’s story driven which keeps you engaged to come back and increas…"
           },
           {
             "source": "App Store",
@@ -1324,7 +1821,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Art style, movement, game is very fun and entertaining"
           },
           {
             "source": "App Store",
@@ -1335,7 +1833,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I downloaded this game just to say this to you: out of all games that spam ads in other apps, yours has absolutely the ugliest icon, worst graphics, and the most boring gameplay. D…"
           }
         ],
         "rank": 44,
@@ -1357,7 +1856,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I was trying to kill a boss the the rating icon popped out and I died to the boss so I deleted the game"
           }
         ],
         "rank": 43,
@@ -1379,7 +1879,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Не открылись ворота в 10 зону полярный фарпост"
           },
           {
             "source": "App Store",
@@ -1390,7 +1891,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "В принципе по залипать можно, пару раз в день зашел все сделал и норм, ставлю оценку ниже потому-что я уже на 10 острове а кузница у меня так и не появилась, почините пожалуйста мо…"
           }
         ],
         "rank": 42,
@@ -1412,7 +1914,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "So I’ve enjoyed playing this game for some time, and I was excited when the free gem quests became an option so I could play games for free gems. But EVERY TIME I download a game f…"
           }
         ],
         "rank": 41,
@@ -1434,7 +1937,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I played the game in an ad and found it fun so i downloaded but when i joined the game my screen was stuck upright ( on the ad its side ways and you can see A LOT more around you) …"
           }
         ],
         "rank": 40,
@@ -1456,10 +1960,56 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Да все бестолково, тут даже если покупаешь усиление за кристаллы, они не работают. Вампиризм вроде по цифрам есть, а он так же не работает. Уклонение и Крит работает только на слаб…"
           }
         ],
         "rank": 39,
+        "previous": []
+      },
+      {
+        "title": "Как найти все скрытые сундуки в восьмой локации игры",
+        "summary": "Видео показывает точное местоположение четырёх спрятанных сундуков в восьмой игровой области. Автор проводит персонажа по скрытым путям, проходя сквозь стены и перепрыгивая через препятствия, чтобы собрать все награды.",
+        "kind": "video",
+        "topic": "lead-epr95l1t9cwdd",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Uu5e188sX5k",
+            "title": "Butcher hero 8. bölgenin sandıkları❤️😃🤩🧡",
+            "author": "tuna65",
+            "date": "2026-12-16T08:37:39.000Z",
+            "kind": "video",
+            "coverage": "gemini",
+            "chapters": [
+              {
+                "seconds": 5,
+                "time": "00:05",
+                "title": "Начало поиска первого сундука"
+              },
+              {
+                "seconds": 16,
+                "time": "00:16",
+                "title": "Маршрут ко второму сундуку через трубы"
+              },
+              {
+                "seconds": 25,
+                "time": "00:25",
+                "title": "Проход к третьему сундуку через скрытый проход в скале"
+              },
+              {
+                "seconds": 38,
+                "time": "00:38",
+                "title": "Путь к заключительному четвёртому сундуку"
+              }
+            ],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "model": "gemini-3.1-flash-lite",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "label": "analysis",
+        "rank": 11,
         "previous": []
       },
       {
@@ -1479,7 +2029,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCIBGgUM752H9UZoT8Y7F61A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Як перемогти кожного боса у Вежі босів Butcher Hero? ⚔️ У цьому відео розбираємо тактики бою, особливості та слабкості кожного титана. Поговоримо про те, на що звертати увагу під ч…"
           }
         ],
         "rank": 11,
@@ -1503,7 +2054,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "In this video, I show how to defeat the Dragon boss on Location 11 in Butcher Hero. Fight him near the fountain using the two-hit and step-back tactic: you land two hits while the …"
           }
         ],
         "rank": 11,
@@ -1527,7 +2079,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "In this video, I defeat the first robot from the Miner's Quest in Butcher Hero and show the exact stats and weapon setup you need to beat him. Watch till the end to see the full ge…"
           }
         ],
         "rank": 11,
@@ -1621,6 +2174,51 @@
         "rank": 11,
         "previous": [],
         "reviewed": true
+      },
+      {
+        "title": "Где найти все четыре сундука в седьмой области",
+        "summary": "Игрок показывает расположение четырех скрытых сундуков на локации седьмого региона. Он последовательно перемещается по палубе корабля, чтобы обнаружить каждый предмет.",
+        "kind": "video",
+        "topic": "lead-24lzoe5z97uk",
+        "links": [
+          {
+            "source": "YouTube",
+            "url": "https://www.youtube.com/watch?v=80t8JtGfKNw",
+            "title": "Butcher hero 7. bölgenin sandıkları🤩🙂🧡",
+            "author": "tuna65",
+            "date": "2026-12-13T18:54:32.000Z",
+            "kind": "video",
+            "coverage": "gemini",
+            "chapters": [
+              {
+                "seconds": 12,
+                "time": "00:12",
+                "title": "Первый сундук за рампой"
+              },
+              {
+                "seconds": 18,
+                "time": "00:18",
+                "title": "Второй сундук на носу"
+              },
+              {
+                "seconds": 23,
+                "time": "00:23",
+                "title": "Третий сундук в кормовой части"
+              },
+              {
+                "seconds": 36,
+                "time": "00:36",
+                "title": "Четвертый сундук под палубой"
+              }
+            ],
+            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
+            "model": "gemini-3.1-flash-lite",
+            "discoveredAt": "2026-12-16T15:20:24.676Z"
+          }
+        ],
+        "label": "analysis",
+        "rank": 11,
+        "previous": []
       },
       {
         "title": "Какие ветки открыть на седьмом уровне амулета",
@@ -1738,7 +2336,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "In this video, I show the exact locations of all chests in Location 12 (Island 12) in Butcher Hero. Watch till the end so you don't miss any hidden rewards and loot!"
           }
         ],
         "rank": 11,
@@ -1761,7 +2360,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
-            "discoveredAt": "2026-12-16T15:20:24.676Z"
+            "discoveredAt": "2026-12-16T15:20:24.676Z",
+            "excerpt": "🎁 5 FREE CHESTS EVERY DAY! Did you know you can collect 5 free chests every day in Butcher Hero: Hook'n'Chew RPG? Don't forget to claim your daily free rewards and collect valuabl…"
           }
         ],
         "rank": 11,
@@ -1785,7 +2385,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Showing how to break the Level 2 Demonic Crystal in Location 9 (Ember Isles) in Butcher Hero and the rewards you get from it."
           }
         ],
         "rank": 11,
@@ -1888,7 +2489,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Showing all upgrades and stats in Soul Tree Level 3 in Butcher Hero for players who haven't unlocked it yet."
           }
         ],
         "rank": 11,
@@ -1911,7 +2513,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Tested 4 different ways to beat the Spike Boss in Butcher Hero to see which method is the fastest and most effective: 4. Spawn point (Heal method) Which method works best for you? …"
           }
         ],
         "rank": 11,
@@ -1935,7 +2538,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Showing a brand-new working glitch in Butcher Hero that isn't on YouTube yet — it makes the Daily Event Boss completely stop attacking you! Today's rotation doesn't have the boss w…"
           }
         ],
         "rank": 11,
@@ -1959,7 +2563,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "Full showcase of all Level 2 Soul Tree upgrades and stats in Butcher Hero. Watch this video to see every perk and bonus before unlocking the second tier of the Soul Tree. Which Lev…"
           }
         ],
         "rank": 11,
@@ -2069,7 +2674,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "The Mythic Weapon Crimson Thunder reaches Level 2 Evolution! ⚡ NEW ABILITY UNLOCKED: CRIMSON LIGHTNING! • Gains EXP for each Lightning Strike. • Current progress: 145/201. • Damage…"
           }
         ],
         "rank": 11,
@@ -2146,52 +2752,6 @@
         "reviewed": true
       },
       {
-        "topic": "lead-epr95l1t9cwdd",
-        "kind": "video",
-        "label": "title",
-        "title": "Butcher hero 8. bölgenin sandıkları❤️😃🤩🧡",
-        "summary": "",
-        "links": [
-          {
-            "source": "YouTube",
-            "url": "https://www.youtube.com/watch?v=Uu5e188sX5k",
-            "title": "Butcher hero 8. bölgenin sandıkları❤️😃🤩🧡",
-            "author": "tuna65",
-            "date": "2026-12-16T08:37:39.000Z",
-            "kind": "video",
-            "coverage": "title",
-            "chapters": [],
-            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
-            "discoveredAt": "2026-12-16T15:20:24.676Z"
-          }
-        ],
-        "rank": 0,
-        "previous": []
-      },
-      {
-        "topic": "lead-24lzoe5z97uk",
-        "kind": "video",
-        "label": "title",
-        "title": "Butcher hero 7. bölgenin sandıkları🤩🙂🧡",
-        "summary": "",
-        "links": [
-          {
-            "source": "YouTube",
-            "url": "https://www.youtube.com/watch?v=80t8JtGfKNw",
-            "title": "Butcher hero 7. bölgenin sandıkları🤩🙂🧡",
-            "author": "tuna65",
-            "date": "2026-12-13T18:54:32.000Z",
-            "kind": "video",
-            "coverage": "title",
-            "chapters": [],
-            "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
-            "discoveredAt": "2026-12-16T15:20:24.676Z"
-          }
-        ],
-        "rank": 0,
-        "previous": []
-      },
-      {
         "topic": "lead-1kysh64s9lw8m",
         "kind": "video",
         "label": "title",
@@ -2239,28 +2799,28 @@
       }
     ],
     "report": {
-      "checked": "2026-12-16T15:31:23.664Z",
+      "checked": "2026-12-16T18:51:50.872Z",
       "checks": [
         {
           "source": "Check-App",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Steam",
           "state": "ok",
           "detail": "",
           "found": 0,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "BH Wiki",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "App Store",
@@ -2279,8 +2839,8 @@
           "source": "YouTube",
           "state": "ok",
           "detail": "",
-          "found": 29,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 46,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Reddit",
@@ -2298,8 +2858,8 @@
           "source": "Rutube",
           "state": "ok",
           "detail": "Сохранено поиском · 2026-12-16",
-          "found": 8,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 7,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         }
       ],
       "comparisons": [
@@ -2317,13 +2877,21 @@
           "game": "Skull Hero"
         }
       ],
-      "ai": {
-        "state": "ok",
-        "processed": 0,
-        "detail": ""
+      "patch": {
+        "version": "2.1.3",
+        "date": "2026-11-12T06:23:31.000Z",
+        "url": "https://apps.apple.com/us/app/id6757722046"
       },
-      "added": 1,
-      "pending": 0,
+      "ai": {
+        "state": "error",
+        "processed": 0,
+        "detail": "Исчерпана квота ИИ",
+        "videos": 2,
+        "provider": "Workers AI",
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      },
+      "added": 0,
+      "pending": 16,
       "complete": false
     }
   },
@@ -2332,87 +2900,23 @@
     "archive": [
       {
         "day": "2026-12-16",
-        "count": 35
+        "count": 38
       }
     ],
     "latest": "2026-12-16",
     "scout": {
       "channels": [
         {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 363,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegameyt1",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Артур Валерьянович✨",
-          "members": 390,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/9hK7VQ4",
           "platform": "Discord",
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:19:49.560Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/androidplusi",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "from": "АндроидПлюс",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "АндроидПлюс",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/viromaxbh111",
-          "platform": "Telegram",
-          "via": "https://www.youtube.com/watch?v=DslNniDormE",
-          "from": "ViRoMax",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "ViRoMax | Butcher hero",
-          "members": 1568,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": true
         },
         {
           "url": "https://discord.gg/6fTEgpjmVr",
@@ -2438,7 +2942,7 @@
           "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
           "from": "InterestPlay",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
           "checked": "2026-12-16T15:20:24.676Z",
           "name": "Сервер користувача Interestplay",
@@ -2463,64 +2967,16 @@
           "detail": "HTTP 429"
         },
         {
-          "url": "https://t.me/random_games_official",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "from": "Домашняя ремонтная работа",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "RANDOM GAMES",
-          "members": 614,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/uhWWUvdx",
           "platform": "Discord",
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:20:24.676Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:25:14.961Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 414,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:25:14.961Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/nikshopchick",
@@ -2528,7 +2984,7 @@
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "🥷🏿NIKSHOPCHICK🥷🏿",
@@ -2544,7 +3000,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
@@ -2560,7 +3016,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "МУЗЫЧКА ОТ BATVINNINA",
@@ -2576,7 +3032,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "S K E L E T O N Y",
@@ -2592,7 +3048,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "state": "error",
@@ -2604,7 +3060,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ReDLine Shop 🤑 | Донат в игры",
@@ -2613,44 +3069,156 @@
           "lastOk": "2026-12-16T15:25:14.961Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1577,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-16T15:25:14.961Z",
+          "checked": "2026-12-16T18:51:06.550Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 14,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 13,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 14,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 15,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 57,
+              "found": 71,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Не подключён ключ Gemini",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -2663,67 +3231,503 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "error",
               "detail": "Время ожидания истекло",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 81,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "Steam Reviews",
               "state": "error",
               "detail": "Не удалось получить данные",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Google News",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Индекс X и Reddit",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             }
           ],
+          "samples": {
+            "2026-12-16": {
+              "YouTube · Butcher Hero": 13,
+              "YouTube · Butcher Hero discord telegram": 14,
+              "YouTube · Butcher Hero XP Hero": 15,
+              "Индекс X и Reddit": null
+            }
+          },
+          "reach": {
+            "1uBYh_0Eo6w": {
+              "initial": 2114,
+              "views": 2114,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "MU3iNDJ5ivU": {
+              "initial": 2315,
+              "views": 2315,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "h3WvQ-ZhNfc": {
+              "initial": 2689,
+              "views": 2689,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "n1GgKdlgbFM": {
+              "initial": 2727,
+              "views": 2727,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "6siZRHQZLsA": {
+              "initial": 21335,
+              "views": 21335,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "IrZHvXgAy2c": {
+              "initial": 13483,
+              "views": 13483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dg9K0HIq2Io": {
+              "initial": 8853,
+              "views": 8853,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hZuJ8UmOuHY": {
+              "initial": 2246,
+              "views": 2246,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "To2sE0K6N3o": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "jnLfdabB4Ek": {
+              "initial": 3277,
+              "views": 3277,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aNjMWC1LRbM": {
+              "initial": 1616,
+              "views": 1616,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "TCyT7unvWT0": {
+              "initial": 5045,
+              "views": 5045,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Zp8r2e47IJk": {
+              "initial": 2670,
+              "views": 2670,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "okaowi7y2F0": {
+              "initial": 2110,
+              "views": 2110,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-EHzedfRXwE": {
+              "initial": 3300,
+              "views": 3300,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Vgcqcrsyk2o": {
+              "initial": 9934,
+              "views": 9934,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dhdWSOE3sZ4": {
+              "initial": 11156,
+              "views": 11156,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "D7rJmwU4NSA": {
+              "initial": 3529,
+              "views": 3529,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "eTco-uyFoG4": {
+              "initial": 8906,
+              "views": 8906,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "LawwB6KDIhE": {
+              "initial": 3483,
+              "views": 3483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "bnAKuX2-RTI": {
+              "initial": 6593,
+              "views": 6593,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "QeJVJ3F3x2M": {
+              "initial": 4276,
+              "views": 4276,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZY5hBMeMdMc": {
+              "initial": 11908,
+              "views": 11908,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "9VL7J9FsH4I": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tGYrHzaJ1CE": {
+              "initial": 4341,
+              "views": 4341,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "DslNniDormE": {
+              "initial": 5362,
+              "views": 5362,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e8cpVtR4wc0": {
+              "initial": 234,
+              "views": 234,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SN1bSh5PSUg": {
+              "initial": 30,
+              "views": 30,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "elny39Jx7mg": {
+              "initial": 572,
+              "views": 572,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Wr4zUODYZr4": {
+              "initial": 674,
+              "views": 674,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-KAgNLE-Cgg": {
+              "initial": 378,
+              "views": 378,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aDbY7BsUDrY": {
+              "initial": 575,
+              "views": 575,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gt9qZCttKrY": {
+              "initial": 3642,
+              "views": 3642,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8SaP_ybdbfw": {
+              "initial": 1016,
+              "views": 1016,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "pKTWZYZBgok": {
+              "initial": 111,
+              "views": 111,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "UmYX0gNw9G4": {
+              "initial": 1144,
+              "views": 1144,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OF487xNEO7c": {
+              "initial": 61,
+              "views": 61,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "nC4_bOoZ36U": {
+              "initial": 1244,
+              "views": 1244,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tXiQHASU-Tg": {
+              "initial": 476,
+              "views": 476,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "0nYKB_4iIew": {
+              "initial": 5398,
+              "views": 5398,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "i-mo6K_ER2E": {
+              "initial": 1043,
+              "views": 1043,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "F1wbM24vF7M": {
+              "initial": 6949,
+              "views": 6949,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e0JVYZbKeKA": {
+              "initial": 2524,
+              "views": 2524,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "J7KeTOeJ2P8": {
+              "initial": 3502,
+              "views": 3502,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8kJ72mXjWcI": {
+              "initial": 3418,
+              "views": 3418,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gto_g5eaPfY": {
+              "initial": 9364,
+              "views": 9364,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZNy_58AyfH4": {
+              "initial": 2564,
+              "views": 2564,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "T-0Xo1Nes1w": {
+              "initial": 3790,
+              "views": 3790,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "I6GuW391X7c": {
+              "initial": 5501,
+              "views": 5501,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Yv9bOPNJoyU": {
+              "initial": 9911,
+              "views": 9911,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "JoQ6-ADICvs": {
+              "initial": 5438,
+              "views": 5438,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "CA9WmXnfufk": {
+              "initial": 4871,
+              "views": 4871,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "vRDj63DvxeI": {
+              "initial": 5288,
+              "views": 5288,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "wFzbiWRPvP0": {
+              "initial": 5739,
+              "views": 5739,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "PtrSJ1jpW_8": {
+              "initial": 4954,
+              "views": 4954,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hdpYdpw9jTE": {
+              "initial": 6791,
+              "views": 6791,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e4tvvnUflMM": {
+              "initial": 85,
+              "views": 85,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "4nVU1muzsjI": {
+              "initial": 331,
+              "views": 331,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_EgFTXUVqMQ": {
+              "initial": 550,
+              "views": 550,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OmI9Yu-tPEk": {
+              "initial": 1319,
+              "views": 1319,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "HHDQ4v3c0eo": {
+              "initial": 1512,
+              "views": 1512,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ethPVnHkIGc": {
+              "initial": 1085,
+              "views": 1085,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-8BBwgkFdq0": {
+              "initial": 2589,
+              "views": 2589,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_07lfxAEV34": {
+              "initial": 1090,
+              "views": 1090,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dKWYbYCF5VM": {
+              "initial": 4157,
+              "views": 4157,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SrsVIkjPoaA": {
+              "initial": 1182,
+              "views": 1182,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "RxoDjX9VQNI": {
+              "initial": 583,
+              "views": 583,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "XgmHguu6CNI": {
+              "initial": 1483,
+              "views": 1483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "X9n2Dbokx2w": {
+              "initial": 232,
+              "views": 232,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "H5y4nKwQUUA": {
+              "initial": 3017,
+              "views": 3017,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8l8j-HTdjzA": {
+              "initial": 121,
+              "views": 121,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            }
+          },
           "refs": [],
           "found": 16,
           "verified": 7,
           "id": "worker",
-          "count": 27
+          "count": 34
         }
       ]
     },
@@ -2744,7 +3748,8 @@
             "date": "2026-12-15T00:00:00.000Z",
             "kind": "guide",
             "coverage": "excerpt",
-            "updated": true
+            "updated": true,
+            "excerpt": "Crystal Jar is the Mythic accessory free-to-play players chase first in Butcher Hero (Hook’n’Chew RPG / Monster Idle RPG). It stores event golem souls, converts them into Event Cry…"
           },
           {
             "source": "Check-App",
@@ -2766,7 +3771,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "💎 FREE GEMS! Totally Clearing the Entire Map with a 12 LVL Gem Ring! In this gameplay, I clear the entire map using a Level 12 Gem Ring and collect FREE GEMS along the way! Watch …"
           },
           {
             "source": "YouTube",
@@ -2778,7 +3784,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "We teach you how to unlock the Crystal Jar and Gem Ring for free, which strategies to use with them and which item is more important, how to unlock the rest of the mythical, how to…"
           }
         ],
         "rank": 64,
@@ -2801,7 +3808,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I got stuck in a chest hidden in ice beyond the crystal that give hp and can’t get out I enjoy the game but now I can’t play it"
           },
           {
             "source": "App Store",
@@ -2812,7 +3820,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I’m stuck in the area of the fourth chest, I was playing as usual and I found out where to climb to get the fourth chest, when I opened it I go behind it, and then I can’t go out o…"
           }
         ],
         "rank": 60,
@@ -2834,7 +3843,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I writing this review not for the gameplay but for the time it takes for the cooldown of enemies to attack this makes the game a bit boring and drawn out a 1-5minute cooldown would…"
           },
           {
             "source": "App Store",
@@ -2845,7 +3855,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The gameplay is exactly like the ad so there’s that. The single biggest boneheaded idea that the Devs actually programmed is the literal Nothing To Do after the first 15-20 minutes…"
           },
           {
             "source": "App Store",
@@ -2856,7 +3867,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The idea that I have to wait hours and in some cases, a day or more, to play the game is bizarre to me. The gameplay loop should be incentivized to bring the player back for hours …"
           },
           {
             "source": "App Store",
@@ -2867,7 +3879,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I have to wait 24 hours to play. Why do I need this? I can download another game and play right now. Delete this embarrassment."
           },
           {
             "source": "App Store",
@@ -2878,7 +3891,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Kill stuff and wait 22 hours to do again!?!? SO slow!!!"
           },
           {
             "source": "App Store",
@@ -2889,7 +3903,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Overall great game. With how long you must wait over 18 hours for enemies to respawn just turned me off."
           },
           {
             "source": "App Store",
@@ -2900,7 +3915,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Слишком жестоко с вашей стороны"
           },
           {
             "source": "App Store",
@@ -2911,7 +3927,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Game is very slow and takes way too long to build up any power! Unless you want to stand and beat a rock for hours. That’s entertaining. Complete waste of time!!!"
           },
           {
             "source": "App Store",
@@ -2922,7 +3939,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Timers for the mobs and trees take way to long but it’s an alright game"
           },
           {
             "source": "App Store",
@@ -2933,7 +3951,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The ad is more fun than the game. The respawn times in the game are muuuch longer than in the ad. Now I have to wait 5hrs to do anything"
           },
           {
             "source": "App Store",
@@ -2944,7 +3963,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Вам же уже писали что респавн в 17 часов дофига … я думал шутка))) видимо поменяли на 7 и считается нормой наверно. Заходить в игру раз в день на 10 мин это не кому не нужно многим…"
           },
           {
             "source": "App Store",
@@ -2955,7 +3975,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Everything is time locked so you cannot progress/play the game when you want."
           },
           {
             "source": "App Store",
@@ -2966,7 +3987,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Game is fun but the times for mobs to respawn are wayy to high, and for a busy person like me it takes literal days for me to defeat a new boss and especially go to a new biome"
           },
           {
             "source": "App Store",
@@ -2977,7 +3999,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "To even get to a health level that you can take on the bosses you would either have to pony up some cash or wait several days for the 1 and 3 health enemies re spawn. You can get t…"
           },
           {
             "source": "App Store",
@@ -2988,7 +4011,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "In this game you must slay npc’s and objects to gain power and health. However in this game if you kill something more than three times you have to wait a full day for that object …"
           },
           {
             "source": "App Store",
@@ -2999,7 +4023,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The gameplay on the ad was perfect. The nodes came back at reasonable times. I downloaded the game, and it plays just like the ad. Only difference is once you go through the nodes,…"
           },
           {
             "source": "App Store",
@@ -3010,7 +4035,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Монстра убил, жди 17 часов, если бы не это то поиграл бы"
           },
           {
             "source": "App Store",
@@ -3021,7 +4047,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "До последнего обновления, было хоть какое то продвижение в игровом процессе - Открыл все территории фармил оружие, далее вышло обновление и откатило до 13 территории Сейчас играть …"
           },
           {
             "source": "App Store",
@@ -3032,7 +4059,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Какой смысл играть 15 мин а потом ждать аж 14 часов почти? Пересмотрите пожалуйста время воскрешения мобов. Просто это бред на мой взгляд. Хочу поиграть в игру так как она прикольн…"
           },
           {
             "source": "App Store",
@@ -3043,7 +4071,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "The game is cool I like the concept however the spawn times for new enemies makes it kinda lame. Having to wait 24 hours for more entities to spawn feels extremely drug out and mak…"
           },
           {
             "source": "App Store",
@@ -3054,7 +4083,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "It’s fun until you can’t do anything because you have to wait for stuff to respawn"
           },
           {
             "source": "App Store",
@@ -3065,7 +4095,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Because it’s really annoying I have to wait a day to level up and it’s an offline game I need internet to attack enemies like come on at least change the cooldown or all"
           },
           {
             "source": "App Store",
@@ -3076,7 +4107,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "On the first map. Everything is dead and on a 5 or more hour respawn except the bosses and i can’t get close to taking either down."
           }
         ],
         "rank": 54,
@@ -3097,7 +4129,8 @@
             "date": "2026-12-15T09:54:50.000Z",
             "kind": "guide",
             "coverage": "article",
-            "approx": false
+            "approx": false,
+            "excerpt": "Fast zehn Millionen Lebenspunkte, heftige Angriffe und eine Regeneration, die mühsam erzielten Schaden innerhalb kurzer Zeit wieder zunichtemacht: Der Shroomvale-Drache auf Insel 8…"
           },
           {
             "source": "YouTube",
@@ -3109,7 +4142,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "We show you how to time your healing pool kiting perfectly to beat super tough bosses, demonstrated on the Shroomvale Dragon in Butcher Hero!"
           }
         ],
         "rank": 53,
@@ -3131,7 +4165,8 @@
             "date": "2026-12-15T14:15:16.000Z",
             "kind": "video",
             "coverage": "description",
-            "approx": false
+            "approx": false,
+            "excerpt": "We show you the best ways to deal with the Primal Lava Crab, Slime King, and Vikings in the Boss Tower in Butcher Hero!"
           },
           {
             "source": "Rutube",
@@ -3199,7 +4234,8 @@
             "kind": "video",
             "coverage": "description",
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:11:06.445Z"
+            "discoveredAt": "2026-12-16T15:11:06.445Z",
+            "excerpt": "В Butcher Hero: Выживание RPG вышло масштабное ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ 2.0! Разработчики полностью перелопатили игру, и забей (Nevermind), если ты запутался в патчноуте — в этом виде…"
           }
         ],
         "rank": 50,
@@ -3221,7 +4257,8 @@
             "date": "2026-12-15T11:40:06.000Z",
             "kind": "video",
             "coverage": "description",
-            "approx": false
+            "approx": false,
+            "excerpt": "I share with you my top 7 builds in Butcher Hero including farming builds, island 10 builds, crystal-breaking build, hammer, pierce, axe, dragon builds, and more! ￼"
           }
         ],
         "rank": 49,
@@ -3243,7 +4280,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Honestly I’m pretty hooked on this game. Great one to play instead of doom scrolling before bed. I also like that it’s story driven which keeps you engaged to come back and increas…"
           },
           {
             "source": "App Store",
@@ -3254,7 +4292,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Art style, movement, game is very fun and entertaining"
           },
           {
             "source": "App Store",
@@ -3265,7 +4304,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I downloaded this game just to say this to you: out of all games that spam ads in other apps, yours has absolutely the ugliest icon, worst graphics, and the most boring gameplay. D…"
           }
         ],
         "rank": 44,
@@ -3273,28 +4313,28 @@
       }
     ],
     "report": {
-      "checked": "2026-12-16T15:31:23.664Z",
+      "checked": "2026-12-16T18:51:50.872Z",
       "checks": [
         {
           "source": "Check-App",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Steam",
           "state": "ok",
           "detail": "",
           "found": 0,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "BH Wiki",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "App Store",
@@ -3313,8 +4353,8 @@
           "source": "YouTube",
           "state": "ok",
           "detail": "",
-          "found": 29,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 46,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Reddit",
@@ -3332,8 +4372,8 @@
           "source": "Rutube",
           "state": "ok",
           "detail": "Сохранено поиском · 2026-12-16",
-          "found": 8,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 7,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         }
       ],
       "comparisons": [
@@ -3351,13 +4391,21 @@
           "game": "Skull Hero"
         }
       ],
-      "ai": {
-        "state": "ok",
-        "processed": 0,
-        "detail": ""
+      "patch": {
+        "version": "2.1.3",
+        "date": "2026-11-12T06:23:31.000Z",
+        "url": "https://apps.apple.com/us/app/id6757722046"
       },
-      "added": 1,
-      "pending": 0,
+      "ai": {
+        "state": "error",
+        "processed": 0,
+        "detail": "Исчерпана квота ИИ",
+        "videos": 2,
+        "provider": "Workers AI",
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      },
+      "added": 0,
+      "pending": 16,
       "complete": false
     },
     "sample": true
@@ -3367,87 +4415,23 @@
     "archive": [
       {
         "day": "2026-12-16",
-        "count": 35
+        "count": 38
       }
     ],
     "latest": "2026-12-16",
     "scout": {
       "channels": [
         {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 363,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegameyt1",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "Артур Валерьянович✨",
-          "members": 390,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/9hK7VQ4",
           "platform": "Discord",
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:19:49.560Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/androidplusi",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "from": "АндроидПлюс",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
-          "checked": "2026-12-16T15:19:49.560Z",
-          "name": "АндроидПлюс",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:19:49.560Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/viromaxbh111",
-          "platform": "Telegram",
-          "via": "https://www.youtube.com/watch?v=DslNniDormE",
-          "from": "ViRoMax",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "ViRoMax | Butcher hero",
-          "members": 1568,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": true
         },
         {
           "url": "https://discord.gg/6fTEgpjmVr",
@@ -3473,7 +4457,7 @@
           "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
           "from": "InterestPlay",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
           "checked": "2026-12-16T15:20:24.676Z",
           "name": "Сервер користувача Interestplay",
@@ -3498,64 +4482,16 @@
           "detail": "HTTP 429"
         },
         {
-          "url": "https://t.me/random_games_official",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "from": "Домашняя ремонтная работа",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "RANDOM GAMES",
-          "members": 614,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:20:24.676Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:20:24.676Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/uhWWUvdx",
           "platform": "Discord",
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:20:24.676Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-16T15:25:14.961Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 414,
-          "state": "ok",
-          "lastOk": "2026-12-16T15:25:14.961Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/nikshopchick",
@@ -3563,7 +4499,7 @@
           "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "🥷🏿NIKSHOPCHICK🥷🏿",
@@ -3579,7 +4515,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
@@ -3595,7 +4531,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "МУЗЫЧКА ОТ BATVINNINA",
@@ -3611,7 +4547,7 @@
           "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "from": "NIKITOS▶PLAY",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "S K E L E T O N Y",
@@ -3627,7 +4563,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "state": "error",
@@ -3639,7 +4575,7 @@
           "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "from": "Mobile Games",
           "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-16T15:25:14.961Z",
+          "last": "2026-12-16T18:51:06.550Z",
           "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
           "checked": "2026-12-16T15:25:14.961Z",
           "name": "ReDLine Shop 🤑 | Донат в игры",
@@ -3648,44 +4584,156 @@
           "lastOk": "2026-12-16T15:25:14.961Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://t.me/viromaxbh111",
+          "platform": "Telegram",
+          "via": "https://www.youtube.com/watch?v=DslNniDormE",
+          "from": "ViRoMax",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "ViRoMax | Butcher hero",
+          "members": 1577,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": true
+        },
+        {
+          "url": "https://t.me/random_games_official",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "from": "Домашняя ремонтная работа",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/eb8f8e4a158eea1d6f0723ec9df78787/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "RANDOM GAMES",
+          "members": 614,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 414,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 363,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegameyt1",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "Артур Валерьянович✨",
+          "members": 390,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/androidplusi",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "from": "АндроидПлюс",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-16T18:51:06.550Z",
+          "firstVia": "https://rutube.ru/video/ff89cb024cec8fdfff0fa764f78f14e7/",
+          "checked": "2026-12-16T18:51:06.550Z",
+          "name": "АндроидПлюс",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-16T18:51:06.550Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-16T15:25:14.961Z",
+          "checked": "2026-12-16T18:51:06.550Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 14,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 13,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 14,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
-              "found": 17,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "found": 15,
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 57,
+              "found": 71,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Не подключён ключ Gemini",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -3698,67 +4746,503 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "error",
               "detail": "Время ожидания истекло",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 81,
-              "lastOk": "2026-12-16T15:25:14.961Z"
+              "lastOk": "2026-12-16T18:51:06.550Z"
             },
             {
               "source": "Steam Reviews",
               "state": "error",
               "detail": "Не удалось получить данные",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Google News",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             },
             {
               "source": "Индекс X и Reddit",
               "state": "error",
               "detail": "HTTP 503",
               "found": 0,
-              "failures": 2,
-              "retryAt": "2026-12-17T03:25:14.961Z"
+              "failures": 3,
+              "retryAt": "2026-12-17T18:51:06.550Z"
             }
           ],
+          "samples": {
+            "2026-12-16": {
+              "YouTube · Butcher Hero": 13,
+              "YouTube · Butcher Hero discord telegram": 14,
+              "YouTube · Butcher Hero XP Hero": 15,
+              "Индекс X и Reddit": null
+            }
+          },
+          "reach": {
+            "1uBYh_0Eo6w": {
+              "initial": 2114,
+              "views": 2114,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "MU3iNDJ5ivU": {
+              "initial": 2315,
+              "views": 2315,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "h3WvQ-ZhNfc": {
+              "initial": 2689,
+              "views": 2689,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "n1GgKdlgbFM": {
+              "initial": 2727,
+              "views": 2727,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "6siZRHQZLsA": {
+              "initial": 21335,
+              "views": 21335,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "IrZHvXgAy2c": {
+              "initial": 13483,
+              "views": 13483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dg9K0HIq2Io": {
+              "initial": 8853,
+              "views": 8853,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hZuJ8UmOuHY": {
+              "initial": 2246,
+              "views": 2246,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "To2sE0K6N3o": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "jnLfdabB4Ek": {
+              "initial": 3277,
+              "views": 3277,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aNjMWC1LRbM": {
+              "initial": 1616,
+              "views": 1616,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "TCyT7unvWT0": {
+              "initial": 5045,
+              "views": 5045,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Zp8r2e47IJk": {
+              "initial": 2670,
+              "views": 2670,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "okaowi7y2F0": {
+              "initial": 2110,
+              "views": 2110,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-EHzedfRXwE": {
+              "initial": 3300,
+              "views": 3300,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Vgcqcrsyk2o": {
+              "initial": 9934,
+              "views": 9934,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dhdWSOE3sZ4": {
+              "initial": 11156,
+              "views": 11156,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "D7rJmwU4NSA": {
+              "initial": 3529,
+              "views": 3529,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "eTco-uyFoG4": {
+              "initial": 8906,
+              "views": 8906,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "LawwB6KDIhE": {
+              "initial": 3483,
+              "views": 3483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "bnAKuX2-RTI": {
+              "initial": 6593,
+              "views": 6593,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "QeJVJ3F3x2M": {
+              "initial": 4276,
+              "views": 4276,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZY5hBMeMdMc": {
+              "initial": 11908,
+              "views": 11908,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "9VL7J9FsH4I": {
+              "initial": 7957,
+              "views": 7957,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tGYrHzaJ1CE": {
+              "initial": 4341,
+              "views": 4341,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "DslNniDormE": {
+              "initial": 5362,
+              "views": 5362,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e8cpVtR4wc0": {
+              "initial": 234,
+              "views": 234,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SN1bSh5PSUg": {
+              "initial": 30,
+              "views": 30,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "elny39Jx7mg": {
+              "initial": 572,
+              "views": 572,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Wr4zUODYZr4": {
+              "initial": 674,
+              "views": 674,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-KAgNLE-Cgg": {
+              "initial": 378,
+              "views": 378,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "aDbY7BsUDrY": {
+              "initial": 575,
+              "views": 575,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gt9qZCttKrY": {
+              "initial": 3642,
+              "views": 3642,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8SaP_ybdbfw": {
+              "initial": 1016,
+              "views": 1016,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "pKTWZYZBgok": {
+              "initial": 111,
+              "views": 111,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "UmYX0gNw9G4": {
+              "initial": 1144,
+              "views": 1144,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OF487xNEO7c": {
+              "initial": 61,
+              "views": 61,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "nC4_bOoZ36U": {
+              "initial": 1244,
+              "views": 1244,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "tXiQHASU-Tg": {
+              "initial": 476,
+              "views": 476,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "0nYKB_4iIew": {
+              "initial": 5398,
+              "views": 5398,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "i-mo6K_ER2E": {
+              "initial": 1043,
+              "views": 1043,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "F1wbM24vF7M": {
+              "initial": 6949,
+              "views": 6949,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e0JVYZbKeKA": {
+              "initial": 2524,
+              "views": 2524,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "J7KeTOeJ2P8": {
+              "initial": 3502,
+              "views": 3502,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8kJ72mXjWcI": {
+              "initial": 3418,
+              "views": 3418,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "gto_g5eaPfY": {
+              "initial": 9364,
+              "views": 9364,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ZNy_58AyfH4": {
+              "initial": 2564,
+              "views": 2564,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "T-0Xo1Nes1w": {
+              "initial": 3790,
+              "views": 3790,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "I6GuW391X7c": {
+              "initial": 5501,
+              "views": 5501,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "Yv9bOPNJoyU": {
+              "initial": 9911,
+              "views": 9911,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "JoQ6-ADICvs": {
+              "initial": 5438,
+              "views": 5438,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "CA9WmXnfufk": {
+              "initial": 4871,
+              "views": 4871,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "vRDj63DvxeI": {
+              "initial": 5288,
+              "views": 5288,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "wFzbiWRPvP0": {
+              "initial": 5739,
+              "views": 5739,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "PtrSJ1jpW_8": {
+              "initial": 4954,
+              "views": 4954,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "hdpYdpw9jTE": {
+              "initial": 6791,
+              "views": 6791,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "e4tvvnUflMM": {
+              "initial": 85,
+              "views": 85,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "4nVU1muzsjI": {
+              "initial": 331,
+              "views": 331,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_EgFTXUVqMQ": {
+              "initial": 550,
+              "views": 550,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "OmI9Yu-tPEk": {
+              "initial": 1319,
+              "views": 1319,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "HHDQ4v3c0eo": {
+              "initial": 1512,
+              "views": 1512,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "ethPVnHkIGc": {
+              "initial": 1085,
+              "views": 1085,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "-8BBwgkFdq0": {
+              "initial": 2589,
+              "views": 2589,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "_07lfxAEV34": {
+              "initial": 1090,
+              "views": 1090,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "dKWYbYCF5VM": {
+              "initial": 4157,
+              "views": 4157,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "SrsVIkjPoaA": {
+              "initial": 1182,
+              "views": 1182,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "RxoDjX9VQNI": {
+              "initial": 583,
+              "views": 583,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "XgmHguu6CNI": {
+              "initial": 1483,
+              "views": 1483,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "X9n2Dbokx2w": {
+              "initial": 232,
+              "views": 232,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "H5y4nKwQUUA": {
+              "initial": 3017,
+              "views": 3017,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            },
+            "8l8j-HTdjzA": {
+              "initial": 121,
+              "views": 121,
+              "first": "2026-12-16T18:51:06.550Z",
+              "checked": "2026-12-16T18:51:06.550Z"
+            }
+          },
           "refs": [],
           "found": 16,
           "verified": 7,
           "id": "worker",
-          "count": 27
+          "count": 34
         }
       ]
     },
@@ -3780,7 +5264,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "This is game is fun can hold your attention pretty well until your at a dead stop waiting 8 hours for enemies to respawn it is very very heavy in the pay to win side of things can’…"
           },
           {
             "source": "App Store",
@@ -3791,7 +5276,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Очередная донатная яма,потому что бед доната вы ничего не сможете сделать,даже не советую скачивать"
           },
           {
             "source": "Steam",
@@ -3803,7 +5289,9 @@
             "coverage": "full",
             "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/",
             "reply": true,
-            "approx": false
+            "approx": false,
+            "excerpt": "Not to mention all the cheap cashgrab mechanics The way the game scales and thrives on making you feel left out if you dont pay anything... its terrible. 0/10 would not recommend. …",
+            "context": "Beware, they abandoned Fish Idle 2: Underwater mysteries and released a DLC that never worked."
           },
           {
             "source": "App Store",
@@ -3814,7 +5302,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "Не рекомендую даже скачивать! Как зайдете в игру сразу поймете тут только донат!"
           },
           {
             "source": "App Store",
@@ -3825,7 +5314,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "From what I see, no required ads that limit gameplay duration. The game is enjoyable on its own without a pressure to purchase. There are features available for purchase if you fee…"
           }
         ],
         "rank": 65,
@@ -3978,7 +5468,8 @@
             "coverage": "description",
             "approx": false,
             "chapters": [],
-            "discoveredAt": "2026-12-16T15:06:39.397Z"
+            "discoveredAt": "2026-12-16T15:06:39.397Z",
+            "excerpt": "¡Por fin conseguimos los 57 cofres secretos de Butcher Hero! 😱 En este episodio completamos el desafío Mímico del bioma 1, descubrimos la recompensa que esconde este objetivo y co…"
           },
           {
             "source": "YouTube",
@@ -3990,7 +5481,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCv2-v3DwqEFgOjwhh0NSmBQ",
-            "discoveredAt": "2026-12-16T15:20:24.676Z"
+            "discoveredAt": "2026-12-16T15:20:24.676Z",
+            "excerpt": "All hidden chests on Island 17 in Butcher Hero: Hook'n'Chew RPG! Watch the video to discover the locations of the hidden chests and collect them all! 🗝️ ❤️ A big thank you to ever…"
           }
         ],
         "rank": 51,
@@ -3999,9 +5491,8 @@
         ]
       },
       {
-        "title": "На что потратить 75 тысяч кристаллов",
-        "summary": "DoomBot вынес вопрос о крупном запасе кристаллов в название ролика. Какие покупки он рекомендует, по заголовку неизвестно.",
-        "label": "title",
+        "title": "Как эффективно тратить кристаллы в игре Butcher Hero",
+        "summary": "Игрок демонстрирует магазин ресурсов, поясняя стратегию покупки улучшений. Автор предлагает приобретать левые или средние наборы характеристик для ускорения прохождения, а также открывать 10-е наборы снаряжения для прокачки.",
         "kind": "video",
         "topic": "post-g9e6os1j2htuw",
         "links": [
@@ -4012,10 +5503,30 @@
             "author": "DoomBot",
             "date": "2026-12-13T20:50:02.000Z",
             "kind": "video",
-            "coverage": "title",
-            "approx": false
+            "coverage": "gemini",
+            "approx": false,
+            "chapters": [
+              {
+                "seconds": 0,
+                "time": "00:00",
+                "title": "Обзор магазина ресурсов"
+              },
+              {
+                "seconds": 55,
+                "time": "00:55",
+                "title": "Магазин снаряжения и экипировки"
+              },
+              {
+                "seconds": 124,
+                "time": "02:04",
+                "title": "Демонстрация игрового процесса"
+              }
+            ],
+            "authorChapters": [],
+            "model": "gemini-3.1-flash-lite"
           }
         ],
+        "label": "analysis",
         "rank": 48,
         "previous": []
       },
@@ -4035,7 +5546,8 @@
             "kind": "review",
             "coverage": "full",
             "version": "2.1.3",
-            "approx": false
+            "approx": false,
+            "excerpt": "I was trying to kill a boss the the rating icon popped out and I died to the boss so I deleted the game"
           }
         ],
         "rank": 43,
@@ -4058,7 +5570,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "In this video, I show how to defeat the Dragon boss on Location 11 in Butcher Hero. Fight him near the fountain using the two-hit and step-back tactic: you land two hits while the …"
           }
         ],
         "rank": 11,
@@ -4082,7 +5595,8 @@
             "coverage": "description",
             "chapters": [],
             "channelId": "UCmURMoaLSUIgSUgUd8t2H6A",
-            "discoveredAt": "2026-12-16T15:25:14.961Z"
+            "discoveredAt": "2026-12-16T15:25:14.961Z",
+            "excerpt": "In this video, I defeat the first robot from the Miner's Quest in Butcher Hero and show the exact stats and weapon setup you need to beat him. Watch till the end to see the full ge…"
           }
         ],
         "rank": 11,
@@ -4179,28 +5693,28 @@
       }
     ],
     "report": {
-      "checked": "2026-12-16T15:31:23.664Z",
+      "checked": "2026-12-16T18:51:50.872Z",
       "checks": [
         {
           "source": "Check-App",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Steam",
           "state": "ok",
           "detail": "",
           "found": 0,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "BH Wiki",
           "state": "ok",
           "detail": "",
           "found": 1,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "App Store",
@@ -4219,8 +5733,8 @@
           "source": "YouTube",
           "state": "ok",
           "detail": "",
-          "found": 29,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 46,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         },
         {
           "source": "Reddit",
@@ -4238,8 +5752,8 @@
           "source": "Rutube",
           "state": "ok",
           "detail": "Сохранено поиском · 2026-12-16",
-          "found": 8,
-          "lastOk": "2026-12-16T15:31:23.664Z"
+          "found": 7,
+          "lastOk": "2026-12-16T18:51:50.872Z"
         }
       ],
       "comparisons": [
@@ -4257,13 +5771,21 @@
           "game": "Skull Hero"
         }
       ],
-      "ai": {
-        "state": "ok",
-        "processed": 0,
-        "detail": ""
+      "patch": {
+        "version": "2.1.3",
+        "date": "2026-11-12T06:23:31.000Z",
+        "url": "https://apps.apple.com/us/app/id6757722046"
       },
-      "added": 1,
-      "pending": 0,
+      "ai": {
+        "state": "error",
+        "processed": 0,
+        "detail": "Исчерпана квота ИИ",
+        "videos": 2,
+        "provider": "Workers AI",
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      },
+      "added": 0,
+      "pending": 16,
       "complete": false
     },
     "sample": true

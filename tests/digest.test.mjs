@@ -223,9 +223,11 @@ test('Gemini получает только URL публичного видео �
   const env={GEMINI_API_KEY:'test'}
   const item=await understand(video,env,async(url,request)=>{
     assert(!url.includes('test'))
-    assert.equal(JSON.parse(request.body).contents[0].parts[0].fileData.fileUri,video.url)
-    const data={available:true,summary:'Автор проверяет одну сборку на первой волне и меняет снаряжение перед последним боссом.',moments:[{seconds:0,title:'Начало'},{seconds:241,title:'Подготовка'}]}
-    return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(data)}]}}]})
+    assert.equal(JSON.parse(request.body).input[1].uri,video.url)
+    assert.equal(JSON.parse(request.body).store,false)
+    assert.equal(JSON.parse(request.body).model,'gemini-3.1-flash-lite')
+    const data={available:true,title:'Подготовка к встрече с боссом',summary:'Автор проверяет одну сборку на первой волне и меняет снаряжение перед последним боссом.',moments:[{seconds:0,title:'Начало'},{seconds:241,title:'Подготовка'}]}
+    return Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify(data)}]}]})
   })
   assert.equal(item.coverage,'gemini')
   assert.equal(item.chapters[1].time,'04:01')
@@ -233,6 +235,60 @@ test('Gemini получает только URL публичного видео �
   await assert.rejects(understand(video,env,async()=>new Response(null,{status:429})),/429/)
   await assert.rejects(understand(video,env,async()=>Response.json({})))
   assert.equal((await videoPass({},[video],now)).check.state,'error')
+})
+test('Готовый видеоразбор заменяет заголовок при полной текстовой квоте и не вызывает модель повторно',async()=>{
+  const env=sqlite()
+  await run(env,{...options,load:load(video)})
+  const item={...video,coverage:'gemini',aiTitle:'Сбор кристаллов на острове',text:'Автор собирает кристаллы и покупает подкову.',chapters:[{seconds:5,time:'00:05',title:'Ресурсы'}]}
+  await persist(env.DB,{channels:[],checks:[],items:[item],checked:when},'worker',now)
+  env.DB.prepare('INSERT INTO budget VALUES(?,?)').bind(dayOf(now),30).run()
+  const again={...options,load:load(),ai:async()=>assert.fail('Unexpected AI request')}
+  const report=await run(env,again)
+  assert.equal(report.pending,0)
+  assert.equal(report.ai.videos,1)
+  const {cards}=await read(env.DB)
+  assert.equal(cards.length,1)
+  assert.equal(cards[0].title,item.aiTitle)
+  assert.equal(cards[0].summary,item.text)
+  assert.equal(cards[0].links[0].coverage,'gemini')
+  assert.equal((await run(env,again)).ai.videos,0)
+})
+test('Главы автора сохраняются, а проверенную выжимку ИИ не перезаписывает',async()=>{
+  for(const reviewed of [false,true]){
+    const env=sqlite()
+    const original={...video,...videoText(intro)}
+    await run(env,{...options,load:load(original)})
+    if(reviewed)env.DB.prepare("UPDATE cards SET body=json_set(body,'$.reviewed',1)").bind().run()
+    const item={...video,coverage:'gemini',aiTitle:'Улучшение кольца',text:'Зритель видит прокачку кольца.',chapters:[{seconds:300,time:'05:00',title:'Момент'}]}
+    await run(env,{...options,load:load(item)})
+    const {cards}=await read(env.DB)
+    assert.equal(cards.length,1)
+    const l=cards[0].links[0]
+    assert.equal(cards[0].summary,reviewed?original.text:item.text)
+    assert.equal((reviewed?l.chapters:l.authorChapters)[1].seconds,241)
+  }
+})
+test('Ошибочная настройка провайдера сохраняет очередь',async()=>{
+  const env={...sqlite(),AI_PROVIDER:'invalid-name'}
+  const result=await run(env,options)
+  assert.equal(result.pending,1)
+  assert.match(result.ai.detail,/настройки/)
+})
+test('После редактирования отзыва архив хранит обе версии и не повторяет изменение',async()=>{
+  const env=sqlite()
+  const one={...review,kind:'review',coverage:'full'}
+  const two={...one,date:new Date(now+86400000).toISOString(),text:'В Butcher Hero после обновления я не могу получить эту награду.'}
+  await run(env,{...options,load:load(one)})
+  const next={...options,load:load(two),now:now+86400000}
+  await run(env,next)
+  const [edited]=(await read(env.DB)).cards
+  assert.equal(edited.links[0].revision.excerpt,one.text)
+  assert.equal((await run(env,next)).ai.processed,0)
+  const res=await worker.fetch(new Request('https://demo.test/api/archive'),env)
+  const page=await res.json()
+  assert.equal(page.cards.length,2)
+  assert.equal(page.cards[1].links[0].excerpt,one.text)
+  assert.equal((await worker.fetch(new Request('https://demo.test/api/archive?before=invalid'),env)).status,400)
 })
 test('Симулятор хранит очередь только в памяти. Дубли не проходят повторный запуск',()=>{
   const cards=[{links:[video,review]}]

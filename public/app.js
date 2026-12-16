@@ -1,8 +1,10 @@
+import {makeReader} from './reader.js'
 import {panels} from './panels.js'
 const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
-let demo=params.has('demo'), selected='all', data, busy=false, timer
+let demo=params.has('demo'), data, busy=false, timer
 const icons={
+ bookmark:'M6 3h12v18l-6-4-6 4z',dots:'M5 12h.4m6.6 0h.4m6.6 0h.4',compact:'M4 5h16M4 12h16M4 19h16',expand:'M4 4h16v6H4zM4 15h16M4 20h11',
  refresh:'M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',
  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 3v4m10-4v4M3 10h18',
  arrow:'M6 18 18 6M7 6h11v11', down:'m6 9 6 6 6-6', next:'m9 6 6 6-6 6', close:'M6 6l12 12M6 18 18 6',
@@ -18,14 +20,13 @@ const icons={
  link:'M10 13a4.5 4.5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.5 4.5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2'
 }
 const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[name]}"/></svg>`
-const kinds={all:'Все',discussion:'Обсуждения',video:'Видео',guide:'Гайды',review:'Отзывы',article:'Статьи'}
 const tags={discussion:'Обсуждение',video:'Видео',guide:'Гайд',review:'Отзыв',article:'Статья'}
 const labels={opinion:'Мнение',report:'Возможная ошибка',analysis:'Разбор автора',publication:'Публикация',title:'Только заголовок'}
 const coverage={chapters:'По главам автора',gemini:'По видео · Gemini',transcript:'По субтитрам',title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const plural=(n,forms)=>n+' '+forms[new Intl.PluralRules('ru').select(n)]
 const topics=n=>plural(n,{one:'тема',few:'темы',many:'тем'})
-const refs=n=>plural(n,{one:'источник',few:'источника',many:'источников'})
+const refs=n=>plural(n,{one:'публикация',few:'публикации',many:'публикаций'})
 const date=(s,format={day:'numeric',month:'short'})=>new Date(s).toLocaleString('ru-RU',{...format,timeZone:'Asia/Tbilisi'}).replace(' г.','')
 const long=s=>date(s,{day:'numeric',month:'long',year:'numeric'})
 const time=s=>date(s,{hour:'2-digit',minute:'2-digit'})
@@ -38,46 +39,51 @@ const sources={
 }
 const badge=name=>{const [cls,content]=sources[name]||['other',icon('link',15)];return `<span aria-hidden="true" class="brand ${cls}">${content}</span>`}
 function moments(l){
+  if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
   if(!l.chapters?.length)return ''
   const list=l.chapters.map(m=>l.source==='YouTube'?ext(l.url+'&t='+Number(m.seconds)+'s',esc(m.time))+' '+esc(m.title):esc(m.time+' '+m.title))
-  return '<details class="moments"><summary>'+(l.coverage==='gemini'?'Моменты':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
+  return '<details class="moments"><summary>'+(l.coverage==='gemini'?'Примерные отметки ИИ':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
 }
 function entry(l){
   return `<div class="source-link"><div>${badge(l.source)}<b>${esc(l.source)}</b>
     ${l.author!==l.source?' · '+esc(l.author):''} · ${l.approx?'≈ ':''}${long(l.date)}</div>
     ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${coverage[l.coverage]||''}${l.version?' · v'+esc(l.version):''}</small>
+    ${l.context?'<small>Исходное сообщение</small><blockquote>'+esc(l.context)+'</blockquote>':''}
+    ${l.revision?'<small>Предыдущий текст · '+date(l.revision.date)+'</small><blockquote>'+esc(l.revision.excerpt)+'</blockquote><small>Новая редакция</small>':''}
+    ${l.excerpt||l.citation?'<blockquote>'+esc(l.citation||l.excerpt)+'</blockquote>':''}
+    ${l.used===true?'<small>Передано модели при последней обработке</small>':''}
     ${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
 }
-function card(c,index){
+function linkedSummary(c){
+  const sentences=c.summary.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
+  return sentences.map((sentence,index)=>{
+    const links=c.links.filter(l=>l.citation&&l.sentence===index+1)
+    return esc(sentence)+links.map(l=>' <sup>'+ext(l.url,'['+(c.links.indexOf(l)+1)+']')+'</sup>').join('')
+  }).join(' ')
+}
+function card(c,index,{tools,meta,evidence,snippets,scopeLine,short,read,active}){
   const l=c.links[0], multi=c.links.length>1
   const titleOnly=c.label==='title'||l.coverage==='title'&&!multi
   const sourceList=[...new Set(c.links.map(i=>i.source))]
   const kind=tags[c.kind]||'Материал'
-  return `<article class="panel story">
+  return `<article id="story-${index}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
     <div class="meta"><span class="tag ${c.kind}">${icon(c.kind,15)}${kind}</span>
       <span class="label ${c.label}">${titleOnly?'Только заголовок':labels[c.label]}</span>
-      <time datetime="${esc(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>
+      <time datetime="${esc(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}
     </div>
-    <h2>${esc(c.title)}</h2><p>${esc(c.summary)}</p>
+    ${meta||scopeLine?'<div class="badges">'+meta+scopeLine+'</div>':''}
+    ${short?'<details class="short"><summary>'+esc(c.title)+icon('down',16)+'</summary>':'<h2>'+esc(c.title)+'</h2>'}
+    <p>${linkedSummary(c)}</p>
     ${c.previous?.length?`<details><summary>Ранее в выпуске</summary>${c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')}</details>`:''}
+    ${evidence}${snippets}
     <div class="story-foot">
       <div class="by">${sourceList.map(badge).join('')}<span>${esc(sourceList.join(' · '))}${sourceList.length===1&&l.author!==l.source?' <i>·</i> '+esc(l.author):''}${multi&&sourceList.length===1&&c.links.some(s=>s.author!==l.author)?' и др.':''}</span></div>
-      ${multi||l.reply&&l.thread&&l.thread!==l.url?`<button class="more" data-index="${index}">${multi?refs(c.links.length):'Ветка и ответ'}${icon('next',15)}</button>`:ext(l.url,l.kind==='video'?'К видео':'Оригинал','more')}
+      ${multi||l.reply&&l.thread&&l.thread!==l.url?`<button class="more" data-act="proof" data-n="${index}">${multi?refs(c.links.length):'Ветка и ответ'}${icon('next',15)}</button>`:ext(l.url,l.kind==='video'?'К видео':'Оригинал','more')}
     </div>
     ${!multi?moments(l):''}
     ${!multi&&['chapters','gemini','transcript','description','excerpt'].includes(l.coverage)?'<div class="scope">'+coverage[l.coverage]+(l.updated?' · Дата обновления':'')+'</div>':''}
+    ${short?'</details>':''}
   </article>`
-}
-function drawFeed(){
-  const list=data.cards.filter(c=>c.label!=='title')
-  const filters=Object.keys(kinds).map(key=>[key,list.filter(c=>key==='all'||c.links.some(l=>l.kind===key)).length])
-  $('#filters').innerHTML=filters.filter(([key,n])=>n||key==='all').map(([key,n])=>
-    `<button data-filter="${key}" aria-pressed="${selected===key}">${kinds[key]}${key==='all'?'<b>'+n+'</b>':''}</button>`).join('')
-  const only=!!data.cards.length&&!list.length
-  const empty=only?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
-  const previous=data.archive.find(d=>d.count&&d.day!==data.day)
-  $('#feed').innerHTML=list.map((c,i)=>selected==='all'||c.links.some(l=>l.kind===selected)?card(c,data.cards.indexOf(c)):'').join('')||
-    `<div class="panel empty"><h2>${empty}</h2>${!data.report?.complete?'<p>Часть данных недоступна. Проверьте состояние источников.</p>':''}${previous?'<button class="more" data-day="'+previous.day+'">Выпуск за '+long(previous.day)+'</button>':'<a href="/?demo=1">Открыть демо</a>'}</div>`
 }
 function statusRows(full=false){
   return data.report.checks.slice().sort((a,b)=>Number(b.state==='ok')-Number(a.state==='ok')).map(s=>{
@@ -86,7 +92,8 @@ function statusRows(full=false){
       ${full?`<small>${esc(s.detail||('Найдено за период: '+s.found))}${!ok&&s.lastOk?' · Последний успех '+long(s.lastOk):''}</small>`:''}</div>`
   }).join('')
 }
-function render(){
+const drawFeed=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast})
+function render(demos,initial){
   const {report:r,day,cards,archive}=data
   const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
   const visible=cards.filter(c=>c.label!=='title')
@@ -97,7 +104,7 @@ function render(){
   $('#refresh').hidden=demo
   $('#date').innerHTML=icon('calendar',16)+long(day)+icon('down',14)
   $('#total').textContent=topics(visible.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
-  $('#sidebar').innerHTML=`<section class="panel status"><h2>Источники<span>${n} из ${count}</span></h2>
+  $('#sidebar').innerHTML=`<button class="patch-card panel" data-act="patch">${icon('signal',21)}<span>Реакция на патч<small>${r.patch?'App Store · '+esc(r.patch.version):'Сравнить периоды'}</small></span>${icon('next',16)}</button><section class="panel status"><h2>Источники<span>${n} из ${count}</span></h2>
     <p>${demo?'Сохранённый выпуск':'Проверка'} · ${date(r.checked)}, ${time(r.checked)}</p>
     <div class="rows">${statusRows()}</div>
     <button class="details" data-open="sources">Подробнее о проверке ${icon('next',16)}</button></section>
@@ -112,7 +119,7 @@ function render(){
     $('#notice').innerHTML+='<button data-open="sources">Только заголовок · '+(cards.length-visible.length)+'</button>'
   }
   $('#notice').className=notice?'':'compact'
-  drawFeed()
+  return drawFeed(data,demos,initial)
 }
 function modal(title,html){
   $('#dialogTitle').textContent=title
@@ -129,7 +136,7 @@ function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
   clearTimeout(timer);timer=setTimeout(()=>$('.toast').hidden=true,5500)
 }
-async function load(day){
+async function load(day,initial=false){
   const url=demo?'/demo.json':'/api/digest'+(day?'?day='+encodeURIComponent(day):'')
   const result=await fetch(url)
   if(!result.ok)throw Error(result.status===404?'Выпуск не найден':'Нет связи с сервером')
@@ -142,14 +149,15 @@ async function load(day){
     data=body
     try{localStorage.setItem('digest-last',JSON.stringify(data))}catch{}
   }
-  selected='all'
-  render()
+  await render(demo?body:null,initial)
 }
 async function navigate(day){
   $('dialog').close()
   try{
     await load(day)
     const next=new URL(location.href)
+    next.searchParams.delete('topic')
+    next.searchParams.delete('panel')
     day?next.searchParams.set('day',day):next.searchParams.delete('day')
     history.replaceState(null,'',next)
     scrollTo({top:0})
@@ -187,10 +195,8 @@ $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
   if(!el)return
-  const {day,filter,index,open}=el.dataset
+  const {day,open}=el.dataset
   if(day)navigate(day)
-  if(filter){selected=filter;drawFeed();$('#filters [aria-pressed=true]').focus({preventScroll:true})}
-  if(index!==undefined)modal('Первоисточники',data.cards[index].links.map(entry).join(''))
   if(open&&data)show(open,data,demo)
   if(el.dataset.sim)show('lab',data,demo,el.dataset.sim)
   if(el.dataset.copy!==undefined){
@@ -200,7 +206,7 @@ document.addEventListener('click',e=>{
   }
 })
 button()
-try{await load(params.get('day'));if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
+try{await load(params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}
   if(saved&&!demo){

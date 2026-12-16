@@ -1,4 +1,5 @@
 import {summarize} from './ai.js'
+import {engine} from './providers.js'
 import {rules} from './config.js'
 import {dayOf} from './digest.js'
 const fixtures=[
@@ -26,5 +27,18 @@ export async function measure(env){
       results.push({text,expected,label,result,missing,invented,facts})
     }
   }
-  return {model:rules.model,checked,results}
+  return {model:engine(env).model,checked,results}
+}
+
+export async function checkProvider(env,provider,model){
+  const running=provider?{...env,AI_PROVIDER:provider,AI_MODEL:provider===env.AI_PROVIDER?env.AI_MODEL:undefined}:env
+  if(model){
+    if(provider!=='gemini'||!['gemini-4-hydrogen','gemini-3.1-flash-lite'].includes(model))throw Error('config')
+    running.AI_MODEL=model
+  }
+  const info=engine(running)
+  const [result]=await summarize(running,[[{author:'Тест',source:'Test',title:'Butcher Hero',
+    text:'After the last update my character got stuck behind a chest on island 10. Restarting did not help.',
+    kind:'review',coverage:'full'}]])
+  return {...info,ok:!!result?.summary&&!!result?.title,label:result?.label}
 }

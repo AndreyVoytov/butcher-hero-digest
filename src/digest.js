@@ -2,6 +2,8 @@ import {collect} from './sources.js'
 import {select,keys,topic,keep,hash,canonical,comparison} from './filter.js'
 import {summarize,failure} from './ai.js'
 import {cache,discovery} from './scout.js'
+import {appleRelease,excerpt,refreshEvidence} from './evidence.js'
+import {engine} from './providers.js'
 import {rules} from './config.js'
 
 const query=(db,sql,...args)=>db.prepare(sql).bind(...args)
@@ -20,7 +22,7 @@ export async function read(db,day) {
   const cards=(await all(db,'SELECT body FROM cards WHERE day=?',day)).map(r=>JSON.parse(r.body))
   const scout=await discovery(db)
   const previous=await all(db,'SELECT day,body FROM cards WHERE day<? AND day>=? ORDER BY day DESC LIMIT 220',day,dayOf(Date.parse(day)-7*dayMs))
-  return {day,archive,latest,scout,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
+  return {day,archive,latest,scout,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,label:c.label,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
 }
 
 export async function acquire(db,now,force) {
@@ -35,7 +37,7 @@ export async function acquire(db,now,force) {
   return token
 }
 export const release=(db,token)=>query(db,"DELETE FROM locks WHERE name='run' AND token=?",token).run()
-const link=i=>Object.fromEntries(['source','url','title','author','date','kind','coverage','approx','version','thread','reply','updated','chapters','channelId','model','via','discoveredAt'].map(k=>[k,i[k]]))
+const link=i=>({...excerpt(i),...Object.fromEntries(['source','url','title','author','date','kind','coverage','approx','version','thread','reply','updated','chapters','authorChapters','channelId','model','via','discoveredAt','views','used','citation','sentence','revision'].map(k=>[k,i[k]]))})
 function prioritize(items) {
   return items.sort((a,b)=>Number(b.reply||false)-Number(a.reply||false) || Number(a.kind==='review')-Number(b.kind==='review') || b.date.localeCompare(a.date))
 }
@@ -59,7 +61,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
   if(!token)return null
   try{
     const last=Object.fromEntries((await all(db,'SELECT * FROM sources')).map(s=>[s.name,s.last_ok]))
-    const results=await load(env,now,last)
+    const [results,releaseInfo]=await Promise.all([load(env,now,last),load===collect?appleRelease().catch(()=>null):null])
     const staged=await cache(db,now)
     const latestScans=staged.length?(await discovery(db)).history:[]
     for(const i of staged){
@@ -89,12 +91,33 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       const wasCovered=await query(db,"SELECT 1 AS found FROM cards WHERE day>=? AND json_extract(body,'$.label')!='title' AND instr(body,?)>0 LIMIT 1",dayOf(now-7*dayMs),JSON.stringify(r.url)).first()
       if(!wasCovered)keys(r).forEach(k=>known.delete(k))
     }
+    // A review with the same permalink can be edited after its first issue.
+    // Preserve earlier issues. Queue the new text once, together with its old excerpt.
+    const reviews=rows.filter(i=>i.kind==='review'&&known.has(keys(i)[0])&&i.text)
+    if(reviews.length){
+      const saved=await all(db,"SELECT day,body FROM cards WHERE day>=? AND day<=? AND instr(body,'\"review\"')>0 ORDER BY day DESC LIMIT 300",dayOf(now-35*dayMs),day)
+      const lastReview=new Map()
+      for(const row of saved)for(const l of JSON.parse(row.body).links){
+        if(l.kind==='review'&&!lastReview.has(l.url))lastReview.set(l.url,{...l,day:row.day})
+      }
+      for(const i of reviews){
+        const l=lastReview.get(i.url)
+        if(!l?.excerpt||l.author!==i.author||l.source!==i.source||Date.parse(i.date)<=Date.parse(l.date))continue
+        const next=excerpt(i)
+        if(!next.excerpt||next.excerpt===l.excerpt)continue
+        i.revision={date:l.date,excerpt:l.excerpt,version:l.version}
+        i.context='Предыдущий текст этого отзыва: '+l.excerpt
+        if(l.day!==day)keys(i).forEach(k=>known.delete(k))
+      }
+    }
     const docs=select([...queued,...rows],known)
     const related=docs.filter(i=>comparison(i))
     const groups=groupsFor(docs.filter(i=>i.coverage!=='title'&&!comparison(i)))
     // A late transcript or detailed chapter list can improve a card already seen.
     const evidence=new Map(rows.filter(i=>i.text&&['gemini','chapters','transcript','description'].includes(i.coverage)).map(i=>[i.url,i]))
     for(const [id,c] of prior){
+      // A later automatic analysis must not overwrite a reviewed summary or its timestamps.
+      if(c.reviewed&&c.label!=='title')continue
       const better=c.links.some(l=>{
         const r=evidence.get(l.url)
         return r&&(l.coverage==='title'||r.coverage==='gemini'&&l.coverage!=='gemini')
@@ -108,6 +131,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     }
     const accepted=[], waiting=[], writes=[]
     const push=(sql,...args)=>writes.push(query(db,sql,...args))
+    for(const c of refreshEvidence(prior.values(),rows))push('UPDATE cards SET body=? WHERE day=? AND topic=?',JSON.stringify(c),day,c.topic)
     // Title-only links stay visible in the source drawer, without spending an AI call.
     for(const item of docs.filter(i=>i.coverage==='title')){
       const id='lead-'+hash(canonical(item.url))
@@ -127,11 +151,37 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     })
     const quota=await query(db,'SELECT calls FROM budget WHERE day=?',day).first()
     let calls=quota?.calls||0
-    const aiStatus={state:'ok',processed:0,detail:''}
-    const step=queued.length&&groups.length<=4?1:3
-    for(let offset=0;offset<groups.length;offset+=step){
-      const batch=groups.slice(offset,offset+step)
+    const aiStatus={state:'ok',processed:0,detail:'',videos:0}
+    try{
+      const {name,model}=engine(env)
+      Object.assign(aiStatus,{provider:name,model})
+    }catch(e){
+      aiStatus.state='error'
+      aiStatus.detail=failure(e)
+    }
+    // A single verified video already includes Russian editorial text. Publish it even
+    // when the independent text quota is exhausted. Mixed topics still need synthesis.
+    const remaining=[]
+    for(const g of groups){
+      const v=g.docs[0],old=prior.get(g.id)
+      if(g.docs.length!==1||v.coverage!=='gemini'||!v.aiTitle||old?.links.some(l=>l.url!==v.url)){
+        remaining.push(g)
+        continue
+      }
+      const prev=old?.links[0]
+      const authorChapters=v.authorChapters?.length?v.authorChapters:prev?.coverage==='chapters'?prev.chapters:prev?.authorChapters
+      const card={title:v.aiTitle,summary:v.text,kind:'video',topic:g.id,links:[link({...v,authorChapters})],
+        label:/\bglitch\b|глитч|сбой/i.test(v.title+' '+v.text)?'report':'analysis',rank:Math.max(g.rank,old?.rank||0,11),
+        previous:old&&old.label!=='title'?[old.summary,...(old.previous||[])].slice(0,2):[]}
+      accepted.push(v)
+      push('INSERT OR REPLACE INTO cards VALUES(?,?,?)',day,g.id,JSON.stringify(card))
+      aiStatus.videos++
+    }
+    const step=queued.length&&remaining.length<=4?1:3
+    for(let offset=0;offset<remaining.length;offset+=step){
+      const batch=remaining.slice(offset,offset+step)
       try{
+        if(!aiStatus.provider)throw Error('config')
         if(calls>=rules.maxCalls)throw Error('quota')
         await query(db,'INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1',day).run()
         calls++
@@ -142,7 +192,10 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
             docs.unshift({kind:old.kind,source:'Архив',author:'Предыдущая выжимка',title:old.title,
               text:old.summary,coverage:'previous'})
           }
-          return (docs.length?docs:g.docs).slice(0,6)
+          const used=(docs.length?docs:g.docs).slice(0,6)
+          for(const i of g.docs)i.used=used.includes(i)
+          g.inputs=used
+          return used
         }))
         for(const [idx,g] of batch.entries()){
           const draft=summaries[idx]
@@ -152,8 +205,14 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
           }
           accepted.push(...g.docs)
           if(draft.skip)continue
+          for(const proof of draft.proofs||[]){
+            const material=g.inputs[proof.index]
+            material.citation=proof.quote
+            if(Number.isInteger(proof.sentence)&&proof.sentence>=1&&proof.sentence<=3)material.sentence=proof.sentence
+          }
+          delete draft.proofs
           const old=prior.get(g.id)
-          const links=[...new Map([...(old?.links||[]),...g.docs.map(link)].map(l=>[l.url,l])).values()].sort((a,b)=>b.date.localeCompare(a.date))
+          const links=[...new Map([...(old?.links||[]).map(l=>({...l,used:false,sentence:undefined})),...g.docs.map(link)].map(l=>[l.url,l])).values()].sort((a,b)=>b.date.localeCompare(a.date))
           const kind=links.find(l=>l.kind==='discussion')?'discussion':links[0].kind
           const label=g.docs.some(i=>/\bglitch\b|глитч/i.test(i.title+' '+i.text))?'report':links.every(i=>i.coverage==='title')?'title':
             ['review','discussion'].includes(kind)&&draft.label!=='report'?'opinion':draft.label
@@ -164,16 +223,18 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
           aiStatus.processed++
         }
       }catch(e){
-        console.warn('digest ai',e.name,String(e.message).slice(0,160))
+        console.warn('digest ai',e.name)
         aiStatus.state='error';aiStatus.detail=failure(e)
-        waiting.push(...groups.slice(offset).flatMap(g=>g.docs))
+        waiting.push(...remaining.slice(offset).flatMap(g=>g.docs))
         break
       }
     }
     push('DELETE FROM pending')
     for(const item of waiting.filter(i=>!known.has(keys(i)[0]))) push('INSERT OR REPLACE INTO pending VALUES(?,?)',keys(item)[0],JSON.stringify(item))
     for(const item of accepted)for(const k of keys(item))push('INSERT OR IGNORE INTO seen VALUES(?,?)',k,day)
-    const report={checked:date(now),checks,comparisons,ai:aiStatus,added:accepted.filter(i=>!known.has(keys(i)[0])).length,pending:waiting.length,
+    const patch=releaseInfo||(await query(db,"SELECT json_extract(report,'$.patch') AS patch FROM issues WHERE day<=? AND json_extract(report,'$.patch') IS NOT NULL ORDER BY day DESC LIMIT 1",day).first())?.patch
+    const patchInfo=typeof patch==='string'?JSON.parse(patch):patch
+    const report={checked:date(now),checks,comparisons,patch:patchInfo,ai:aiStatus,added:accepted.filter(i=>!known.has(keys(i)[0])).length,pending:waiting.length,
       complete:checks.every(c=>c.state==='ok') && aiStatus.state==='ok'}
     push('INSERT OR REPLACE INTO issues VALUES(?,?,?)',day,date(now),JSON.stringify(report))
     push('DELETE FROM seen WHERE day<?',dayOf(now-40*dayMs))

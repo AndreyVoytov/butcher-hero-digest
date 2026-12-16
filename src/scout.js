@@ -67,7 +67,9 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
   const archive=recent.filter(gameVideo)
   const targets=unique([...(!previous.checked?start:[]),...rotate(unique(videos),slot*4).slice(0,4),
     ...rotate(archive,slot*3).slice(0,3),...videos,...archive]).filter(i=>!rssRows.some(v=>v.url===i.url&&v.raw)).slice(0,4)
-  const gemini=await videoPass(env,unique([...videos,...archive,...items.filter(gameVideo)]),now)
+  const reviewed=new Set(archive.filter(i=>i.reviewed).map(i=>i.url))
+  const candidates=unique([...videos,...archive,...items.filter(gameVideo)]).filter(i=>!reviewed.has(i.url))
+  const gemini=await videoPass(env,candidates,now)
   checks.push(gemini.check)
   let missing=0
   await Promise.all(targets.map(async v=>{
@@ -140,7 +142,21 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
     if(item){channels.set(i.url,item);updates.push(item.url)}else channels.delete(i.url)
   }))
   const ordered=unique([...items.sort((a,b)=>a.text.length-b.text.length),...gemini.items])
-  return {checked,checks,channels:[...channels.values()],refs:refs.slice(0,30),items:ordered,found:found.size,verified:updates.length}
+  const samples={...(previous.samples||{})}
+  const day=stamp(now+4*hour).slice(0,10)
+  const stats={...(samples[day]||{})}
+  for(const c of checks.filter(c=>c.source.startsWith('YouTube · ')||c.source==='Индекс X и Reddit')){
+    if(!c.delayed)stats[c.source]=c.state==='ok'?c.found:null
+  }
+  samples[day]=stats
+  for(const d of Object.keys(samples).sort().reverse().slice(30))delete samples[d]
+  const reach={...(previous.reach||{})}
+  for(const v of rssRows.filter(v=>Number.isFinite(v.views)&&gameVideo(v))){
+    const id=v.url.slice(-11),old=reach[id]
+    reach[id]={initial:old?.initial??v.views,views:v.views,first:old?.first||checked,checked}
+  }
+  for(const id of Object.keys(reach))if(Date.parse(reach[id].checked)<now-30*24*hour)delete reach[id]
+  return {checked,checks,samples,reach,channels:[...channels.values()],refs:refs.slice(0,30),items:ordered,found:found.size,verified:updates.length}
 }
 
 const query=(db,sql,...args)=>db.prepare(sql).bind(...args)
@@ -153,7 +169,8 @@ export async function cache(db,now){
   return rows(db,'SELECT body FROM inbox WHERE stamp>=? ORDER BY stamp DESC LIMIT 220',now-7*24*hour)
 }
 export async function inventory(db){
-  const recent=(await rows(db,'SELECT body FROM cards ORDER BY day DESC LIMIT 100')).flatMap(c=>c.links)
+  const recent=(await rows(db,'SELECT body FROM cards ORDER BY day DESC LIMIT 100')).flatMap(c=>
+    c.links.map(l=>({...l,reviewed:!!c.reviewed&&c.label!=='title'})))
   return {...await discovery(db),recent}
 }
 export async function persist(db,result,id,now=Date.now()){
@@ -177,4 +194,22 @@ export async function scan(env,manual=false){
   const {channels,history,recent}=await inventory(env.DB)
   const result=await scout({env,manual,cached:channels,recent,previous:history.find(i=>i.id==='worker')})
   return persist(env.DB,result,'worker')
+}
+
+export async function analyzeKnownVideo(env,id,now=Date.now()){
+  if(!/^[\w-]{11}$/.test(id))return null
+  const url='https://www.youtube.com/watch?v='+id
+  const item=(await rows(env.DB,'SELECT body FROM inbox WHERE url=?',canonical(url)))[0]
+  const {recent,history}=await inventory(env.DB)
+  const video=item||recent.find(v=>v.url===url)
+  if(!video||!gameVideo(video)||Date.parse(video.date)<now-7*24*hour)return null
+  if(video.coverage==='gemini')return {cached:true,model:video.model,title:video.aiTitle}
+  const {check,items}=await videoPass(env,[video],now)
+  const previous=history[0]||{checked:stamp(now),checks:[],refs:[],found:0,verified:0}
+  const checks=[...previous.checks.filter(c=>c.source!==check.source),{...check,checked:stamp(now)}]
+  const writes=[query(env.DB,"INSERT OR REPLACE INTO scout VALUES('worker',?,?)",JSON.stringify({...previous,id:'worker',checks}),now)]
+  if(items.length)writes.push(query(env.DB,'INSERT OR REPLACE INTO inbox VALUES(?,?,?)',canonical(url),JSON.stringify(items[0]),Date.parse(video.date)))
+  await env.DB.batch(writes)
+  const r=items[0]
+  return {check,model:r?.model,title:r?.aiTitle,summary:r?.text,moments:r?.chapters}
 }

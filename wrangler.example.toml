@@ -4,6 +4,14 @@ compatibility_date = "2026-10-01"
 workers_dev = true
 preview_urls = false
 
+[vars]
+# cloudflare, gemini, qwen, openrouter, openai, codex, claude
+AI_PROVIDER = "cloudflare"
+# AI_MODEL = "openrouter/free"
+GEMINI_VIDEO_MODEL = "gemini-3.1-flash-lite"
+# QWEN_WORKSPACE_ID = "..."
+# ANTHROPIC_WORKSPACE_ID = "..."
+
 [assets]
 directory = "./public"
 binding = "ASSETS"

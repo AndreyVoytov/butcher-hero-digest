@@ -10,6 +10,7 @@
 <link rel="icon" href="/icon.webp">
 <link rel="preload" href="/cover.webp" as="image">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/reader.css">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -37,6 +38,14 @@
   <div id="notice" role="status" hidden></div>
   <div class="columns">
     <section aria-label="Материалы">
+      <div id="headlines"></div>
+      <div class="reading">
+        <label class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" maxlength="160" aria-label="Поиск по всем выпускам" placeholder="Поиск по всем выпускам"></label>
+        <select id="platform" aria-label="Площадка"><option>Все площадки</option></select>
+        <select id="library" aria-label="Моя лента"><option value="issue">Весь выпуск</option><option value="unread">Непрочитанные</option><option value="saved">Закладки</option><option value="hidden">Скрытые</option><option value="review">Ошибки выжимки</option></select>
+        <button id="density"></button>
+      </div>
+      <div id="results" role="status"></div>
       <div class="filters" id="filters" aria-label="Тип публикации"></div>
       <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
     </section>
