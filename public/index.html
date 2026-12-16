@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101017">
+<meta name="description" content="Ежедневный дайджест независимых гайдов, обсуждений, видео и отзывов игроков Butcher Hero.">
+<title>Butcher Hero · Дайджест сообщества</title>
+<link rel="icon" href="/icon.webp">
+<link rel="preload" href="/cover.webp" as="image">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label="Hero Pulse, главная"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#ff633c"/><path d="M6 19h6l4-10 4 18 4-11 2 3h4" stroke="#161018" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hero Pulse</a>
+    <nav aria-label="Разделы">
+      <button id="home" class="active">Лента</button>
+      <button id="archive">Архив</button>
+      <button id="sources">Источники</button>
+    </nav>
+    <div class="actions">
+      <a id="mode" href="/?demo=1">Демо</a>
+      <button class="refresh" id="refresh" aria-label="Запустить сбор"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Дайджест сообщества</div>
+    <h1>Butcher Hero</h1>
+    <div id="datebar"><button id="date">Выпуски</button><span id="total"></span></div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="columns">
+    <section aria-label="Материалы">
+      <div class="filters" id="filters" aria-label="Тип публикации"></div>
+      <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
+    </section>
+    <aside id="sidebar" aria-label="Проверка источников"></aside>
+  </div>
+  <footer>Hero Pulse · Независимый мониторинг Butcher Hero <a id="download" href="/source.zip">Исходный код ↗</a></footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button aria-label="Закрыть" id="close"></button></div><div id="content"></div></dialog>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>

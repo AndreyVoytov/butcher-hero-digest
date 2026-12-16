@@ -1,0 +1,28 @@
+{
+  "name": "butcher-hero-digest",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/demo.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply DB --remote",
+    "check:ui": "node scripts/smoke.mjs",
+    "package": "git archive --format=zip --prefix=butcher-hero-digest/ --output=public/source.zip HEAD && git bundle create public/source.bundle HEAD main"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "playwright-core": "^1.60.0",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.151.0"
+  },
+  "dependencies": {
+    "html-entities": "^2.6.0"
+  }
+}

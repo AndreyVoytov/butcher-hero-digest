@@ -1,0 +1,10 @@
+.local/
+.dev.vars*
+.env*
+.wrangler/
+node_modules/
+dist/
+*.log
+*.zip
+*.bundle
+wrangler.toml

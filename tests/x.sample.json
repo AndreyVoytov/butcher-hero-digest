@@ -1,0 +1,8 @@
+{
+ "meta":{"result_count":2},
+ "includes":{"users":[{"id":"1","username":"test_reader"},{"id":"2","username":"multicast_games"}],"tweets":[{"id":"100","author_id":"2","text":"Butcher Hero Boss Tower patch"}]},
+ "data":[
+ {"id":"123","author_id":"1","conversation_id":"100","created_at":"2026-12-16T09:00:00Z","text":"I compared two runs on floor five, the timer pauses during the transition between rooms.","referenced_tweets":[{"type":"replied_to","id":"100"}]},
+ {"id":"124","author_id":"1","conversation_id":"124","created_at":"2026-12-16T10:00:00Z","text":"RT @multicast_games Butcher Hero Boss Tower patch","referenced_tweets":[{"type":"retweeted","id":"100"}]}
+ ]
+}

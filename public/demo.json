@@ -1,0 +1,307 @@
+[
+  {
+    "day": "2026-12-16",
+    "cards": [
+      {
+        "title": "Копить самоцветы или купить Crystal Jar до патча?",
+        "summary": "В ноябрьской ветке Reddit одни игроки советовали придержать самоцветы, другие ожидали отдельную валюту. 16 декабря игрок с 6 200 самоцветами вернулся к вопросу о покупке. Check-App предлагает сначала взять Crystal Jar, чтобы копить души големов между событиями.",
+        "label": "opinion",
+        "kind": "discussion",
+        "links": [
+          {
+            "source": "Reddit",
+            "kind": "discussion",
+            "title": "Announcement of update 2.2",
+            "date": "2026-12-16",
+            "author": "r/ButcherHero_HooknChew",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1y53huv/announcement_of_update_22/",
+            "coverage": "full"
+          },
+          {
+            "source": "Check-App",
+            "author": "Check-App",
+            "url": "https://www.check-app.de/2026/12/14/butcher-hero-crystal-jar-gem-ring-und-mythische-items-so-bekommst-du-dauerhaft-kostenlose-gems/",
+            "kind": "guide",
+            "coverage": "article",
+            "date": "2026-12-14T10:37:57.000Z",
+            "title": "Butcher Hero: Crystal Jar, Gem Ring und mythische Items – so bekommst du dauerhaft kostenlose Gems"
+          }
+        ]
+      },
+      {
+        "title": "Три кольца за одно событие",
+        "summary": "ViRoMax заявляет о трёх кольцах за одно событие. По заголовку нельзя установить, сколько попыток и ресурсов для этого понадобилось.",
+        "label": "title",
+        "kind": "video",
+        "links": [
+          {
+            "source": "YouTube",
+            "author": "ViRoMax",
+            "url": "https://www.youtube.com/watch?v=Zp8r2e47IJk",
+            "kind": "video",
+            "coverage": "title",
+            "date": "2026-12-16T09:00:08.000Z",
+            "title": "Butcher hero: 3 rings at once in one event."
+          }
+        ]
+      },
+      {
+        "title": "Игроки застревают у спрятанных сундуков",
+        "summary": "Один игрок описывает сундук во льду за кристаллом здоровья, другой зашёл за четвёртый сундук и не смог выйти. Оба указали версию 2.1.3. Неясно, совпадают ли места и причина сбоя.",
+        "label": "report",
+        "kind": "review",
+        "links": [
+          {
+            "source": "App Store",
+            "author": "deezzz nutsa boudhshs",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14914188661",
+            "kind": "review",
+            "coverage": "full",
+            "date": "2026-12-15T00:53:11.000Z",
+            "title": "I got stuck",
+            "version": "2.1.3"
+          },
+          {
+            "source": "App Store",
+            "author": "._.aleeeee",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14907965283",
+            "kind": "review",
+            "coverage": "full",
+            "date": "2026-12-13T13:18:38.000Z",
+            "title": "Bugs",
+            "version": "2.1.3"
+          }
+        ]
+      },
+      {
+        "title": "Почему игроки связывают медленный прогресс с покупками",
+        "summary": "В сентябрьской теме Steam автор сомневался в поддержке игры из-за опыта с другим проектом. В декабре SG добавил аргумент о давлении платных механик. В отзыве App Store похожую мысль связывают с ожиданием врагов на втором острове.",
+        "label": "opinion",
+        "kind": "discussion",
+        "links": [
+          {
+            "source": "Steam",
+            "author": "SG",
+            "url": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/#c563676102144460781",
+            "kind": "discussion",
+            "coverage": "full",
+            "date": "2026-12-13T12:53:27.000Z",
+            "title": "Same devs that abandoned previous game",
+            "reply": true,
+            "thread": "https://steamcommunity.com/app/4744010/discussions/0/580555047785882120/"
+          },
+          {
+            "source": "App Store",
+            "author": "Wagzzzzzzsz",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913094495",
+            "kind": "review",
+            "coverage": "full",
+            "date": "2026-12-14T18:19:45.000Z",
+            "title": "Pay to win",
+            "version": "2.1.3"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "checks": [
+        {
+          "source": "Reddit",
+          "found": 1,
+          "state": "ok"
+        },
+        {
+          "source": "Check-App",
+          "found": 1,
+          "state": "ok"
+        },
+        {
+          "source": "YouTube",
+          "found": 1,
+          "state": "ok"
+        },
+        {
+          "source": "App Store",
+          "found": 3,
+          "state": "ok"
+        },
+        {
+          "source": "Steam",
+          "found": 1,
+          "state": "ok"
+        }
+      ],
+      "complete": true,
+      "checked": "2026-12-16T13:00:00Z",
+      "ai": {
+        "state": "ok"
+      }
+    }
+  },
+  {
+    "day": "2026-12-15",
+    "cards": [
+      {
+        "title": "У дракона в Shroomvale нашли секундное окно для лечения",
+        "summary": "Check-App советует держаться у лечебного бассейна. По наблюдению автора, герой начинает быстрее лечиться примерно на четвёртой секунде, а дракон восстанавливается на пятой. Это оценка по бою.",
+        "label": "analysis",
+        "kind": "guide",
+        "links": [
+          {
+            "source": "Check-App",
+            "author": "Check-App",
+            "url": "https://www.check-app.de/2026/12/15/butcher-hero-shroomvale-drache-besiegen-mit-der-4-5-sekunden-taktik-zur-legendaeren-waffe/",
+            "kind": "guide",
+            "coverage": "article",
+            "date": "2026-12-15T09:54:50.000Z",
+            "title": "Butcher Hero: Shroomvale-Drache besiegen – mit der 4-5-Sekunden-Taktik zur legendären Waffe"
+          }
+        ]
+      },
+      {
+        "title": "Первые три боя в Башне боссов",
+        "summary": "В первой части гайда Game Hydro разбирает лавового краба, короля слизней и викингов. Конкретных сборок автор в описании не приводит.",
+        "label": "analysis",
+        "kind": "video",
+        "links": [
+          {
+            "source": "YouTube",
+            "author": "Game Hydro",
+            "url": "https://www.youtube.com/watch?v=1uBYh_0Eo6w",
+            "kind": "video",
+            "coverage": "description",
+            "date": "2026-12-15T14:15:16.000Z",
+            "title": "Boss Tower Guide Part 1: Primal Lava Crab, SlimeKing , and Vikings! - Butcher Hero: Hook ‘n Chew RPG"
+          }
+        ]
+      },
+      {
+        "title": "Семь сборок под разные задачи",
+        "summary": "Game Hydro разделяет наборы снаряжения по задачам. Среди примеров есть фарм ресурсов, прохождение десятого острова и разрушение кристаллов.",
+        "label": "analysis",
+        "kind": "video",
+        "links": [
+          {
+            "source": "YouTube",
+            "author": "Game Hydro",
+            "url": "https://www.youtube.com/watch?v=MU3iNDJ5ivU",
+            "kind": "video",
+            "coverage": "description",
+            "date": "2026-12-15T11:40:06.000Z",
+            "title": "Top 7 BEST Builds!! - Butcher Hero: Hook ‘n Chew RPG"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "checks": [
+        {
+          "source": "Check-App",
+          "found": 1,
+          "state": "ok"
+        },
+        {
+          "source": "YouTube",
+          "found": 2,
+          "state": "ok"
+        }
+      ],
+      "complete": true,
+      "checked": "2026-12-15T13:00:00Z",
+      "ai": {
+        "state": "ok"
+      }
+    }
+  },
+  {
+    "day": "2026-12-14",
+    "cards": [
+      {
+        "title": "Длинные таймеры прерывают первую сессию",
+        "summary": "Один игрок сообщает, что уже через 15–20 минут на карте почти нечем заняться. Другой предлагает сократить ожидание до одной–пяти минут. Это пожелание игроков.",
+        "label": "opinion",
+        "kind": "review",
+        "links": [
+          {
+            "source": "App Store",
+            "author": "PCGamerguy",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913314904",
+            "kind": "review",
+            "coverage": "full",
+            "date": "2026-12-14T19:34:07.000Z",
+            "title": "Why it’s 1 star",
+            "version": "2.1.3"
+          },
+          {
+            "source": "App Store",
+            "author": "Escojamaica",
+            "url": "https://apps.apple.com/us/app/id6757722046?see-all=reviews&platform=iphone&reviewId=14913538683",
+            "kind": "review",
+            "coverage": "full",
+            "date": "2026-12-14T20:53:19.000Z",
+            "title": "Game play",
+            "version": "2.1.3"
+          }
+        ]
+      },
+      {
+        "title": "Что изменилось за полгода после первого разбора",
+        "summary": "Ведущие two & a half gamers сравнили игру с апрельской версией. Они выделяют несколько параллельных систем развития — дерево навыков, аватары и аксессуары. Приведённые ими цифры аудитории независимо не проверялись.",
+        "label": "analysis",
+        "kind": "video",
+        "links": [
+          {
+            "source": "YouTube",
+            "author": "two & a half gamers",
+            "url": "https://www.youtube.com/watch?v=Ct0Ck3t6xlY",
+            "kind": "video",
+            "coverage": "description",
+            "date": "2026-12-14T06:30:19.000Z",
+            "title": "🔪 Butcher Hero: Layer After Layer of Progression, Zero Interstitials, ~400K DAU"
+          }
+        ]
+      },
+      {
+        "title": "Зачем возвращаться на первые острова за здоровьем",
+        "summary": "Check-App советует использовать шлем Slime Spawn для фарма здоровья на слабых противниках. По наблюдениям автора, частые победы компенсируют небольшой бонус за одного врага.",
+        "label": "analysis",
+        "kind": "guide",
+        "links": [
+          {
+            "source": "Check-App",
+            "author": "Check-App",
+            "url": "https://www.check-app.de/2026/12/10/butcher-hero-lebenspunkte-und-regeneration-farmen-so-bekommst-du-dauerhaft-mehr-hp/",
+            "kind": "guide",
+            "coverage": "article",
+            "date": "2026-12-10T09:36:51.000Z",
+            "title": "Butcher Hero: Lebenspunkte und Regeneration farmen – so bekommst du dauerhaft mehr HP"
+          }
+        ]
+      }
+    ],
+    "report": {
+      "checks": [
+        {
+          "source": "App Store",
+          "found": 2,
+          "state": "ok"
+        },
+        {
+          "source": "YouTube",
+          "found": 1,
+          "state": "ok"
+        },
+        {
+          "source": "Check-App",
+          "found": 1,
+          "state": "ok"
+        }
+      ],
+      "complete": true,
+      "checked": "2026-12-14T13:00:00Z",
+      "ai": {
+        "state": "ok"
+      }
+    }
+  }
+]
