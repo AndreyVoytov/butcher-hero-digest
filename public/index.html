@@ -6,54 +6,66 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101017">
 <meta name="description" content="Ежедневный дайджест независимых гайдов, обсуждений, видео и отзывов игроков Butcher Hero.">
-<title>Butcher Hero · Дайджест сообщества</title>
+<title>Butcher pulse · Дайджест Butcher Hero</title>
 <link rel="icon" href="/icon.webp">
 <link rel="preload" href="/cover.webp" as="image">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/reader.css">
+<link rel="stylesheet" href="/pulse.css">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a href="/" class="logo" aria-label="Hero Pulse, главная"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#ff633c"/><path d="M6 19h6l4-10 4 18 4-11 2 3h4" stroke="#161018" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hero Pulse</a>
-    <nav aria-label="Разделы">
-      <button id="home" class="active">Лента</button>
-      <button id="archive">Архив</button>
-      <button data-open="analysis">Разбор</button>
-      <button id="sources">Источники</button>
-    </nav>
-    <div class="actions">
-      <a id="mode" href="/?demo=1">Демо</a>
-      <button class="refresh" id="refresh" aria-label="Запустить сбор"></button>
-    </div>
-  </div>
-</header>
 <main class="wrap">
-  <div class="hero">
-    <div class="eyebrow">Дайджест сообщества</div>
-    <h1>Butcher Hero</h1>
-    <div id="datebar"><button id="date">Выпуски</button><span id="total"></span></div>
-  </div>
-  <div id="notice" role="status" hidden></div>
-  <div class="columns">
-    <section aria-label="Материалы">
-      <div id="headlines"></div>
-      <div class="reading">
-        <label class="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" maxlength="160" aria-label="Поиск по всем выпускам" placeholder="Поиск по всем выпускам"></label>
-        <select id="platform" aria-label="Площадка"><option>Все площадки</option></select>
-        <select id="library" aria-label="Моя лента"><option value="issue">Весь выпуск</option><option value="unread">Непрочитанные</option><option value="saved">Закладки</option><option value="hidden">Скрытые</option><option value="review">Ошибки выжимки</option></select>
-        <button id="density"></button>
-      </div>
-      <div id="results" role="status"></div>
-      <div class="filters" id="filters" aria-label="Тип публикации"></div>
-      <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
-    </section>
-    <aside id="sidebar" aria-label="Проверка источников"></aside>
-  </div>
-  <footer>Hero Pulse · Независимый мониторинг Butcher Hero <a id="download" href="/source.zip">Исходный код ↗</a></footer>
+  <header class="hero">
+    <div class="topline">
+      <h1><a class="logo" href="/" aria-label="Butcher pulse, последняя дата"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#ff633c"/><path d="M6 19h6l4-10 4 18 4-11 2 3h4" stroke="#161018" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Butcher pulse</a></h1>
+      <span id="demoMark" hidden>Демо</span>
+      <button id="settings" aria-label="Настройки" title="Настройки" aria-haspopup="dialog"></button>
+    </div>
+    <div id="datebar" aria-label="Группировка выпуска">
+      <button id="date" aria-haspopup="dialog">Дата выпуска</button>
+      <button id="version" aria-haspopup="dialog">Версия игры</button>
+    </div>
+  </header>
+  <section aria-label="Материалы">
+    <div class="toolbar">
+      <button type="button" id="searchToggle" aria-expanded="false" aria-controls="searchbar" aria-label="Поиск" title="Поиск"></button>
+      <div id="notice" role="status" hidden></div>
+      <div class="pick" id="platform"></div>
+      <div class="pick" id="types"></div>
+    </div>
+    <div id="searchbar" hidden>
+      <label class="query"><input id="query" type="search" maxlength="160" aria-label="Поиск" placeholder="Тема, автор или вопрос к архиву"></label>
+      <button id="searchClose" aria-label="Закрыть поиск"></button>
+    </div>
+    <div id="results" role="status"></div>
+    <div id="headlines"></div>
+    <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
+  </section>
+  <footer><span>Butcher pulse · Мониторинг Butcher Hero</span><a id="download" href="/source.zip">Исходный код ↗</a></footer>
 </main>
-<dialog aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button aria-label="Закрыть" id="close"></button></div><div id="content"></div></dialog>
+<dialog id="mainDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button aria-label="Закрыть" id="close"></button></div><div id="content"></div></dialog>
+<dialog id="options" aria-labelledby="optionsTitle">
+  <div class="dialog-head"><h2 id="optionsTitle">Настройки</h2><button aria-label="Закрыть настройки" id="optionsClose"></button></div>
+  <div class="settings-body">
+    <small id="total"></small>
+    <section class="setting-group">
+      <button class="refresh" id="refresh" aria-label="Запустить сбор"></button>
+      <button id="sources">Проверка источников</button>
+      <button id="editSources">Наши источники</button>
+    </section>
+    <section class="setting-group">
+      <label>Моя лента<select id="library"><option value="issue">Весь выпуск</option><option value="unread">Непрочитанные</option><option value="saved">Закладки</option><option value="hidden">Скрытые</option><option value="review">Ошибки выжимки</option></select></label>
+      <button id="density"></button>
+      <button id="archive">Архив по датам</button>
+      <button data-open="analysis">Разбор выпуска</button>
+      <button class="patch-card" data-act="patch">Реакция на патч</button>
+      <a id="mode" href="/?demo=1">Демо</a>
+    </section>
+    <small>Автосбор каждый день в 09:00 по Тбилиси. Сверяйте выводы ИИ с оригиналами.</small>
+    <div id="sidebar"></div>
+  </div>
+</dialog>
 <div class="toast" role="status" hidden></div>
 </body>
 </html>

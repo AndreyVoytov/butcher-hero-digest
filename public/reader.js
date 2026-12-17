@@ -1,3 +1,5 @@
+import {defaults,fits,kindLabels,splitSources,versions,versionsFor} from './studio.js'
+import {pickList,editSources} from './controls.js'
 import {bundles,changes,counts,keyOf,selectLeads,patchDelta,queryPlan} from './insights.js'
 
 export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast}){
@@ -15,7 +17,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     return [reviews===items?plural(items,{one:'отзыв',few:'отзыва',many:'отзывов'}):articleCount(items),
       authors&&plural(authors,{one:'автор',few:'автора',many:'авторов'}),sites===1?c.links[0].source:plural(sites,{one:'площадка',few:'площадки',many:'площадок'})].filter(Boolean).join(' · ')
   }
-  let data,issue=[],all,fetching,filter='all',rows=[],scope='issue',search='',site='',pinned='',historyCards,rendered,loadId=0
+  let data,issue=[],all,fetching,types=[],rows=[],scope='issue',search='',sites=[],version='',pinned='',historyCards,rendered,loadId=0
   const current=()=>new URL(location.href).searchParams.get('topic')
   function link(c){
     const url=new URL('/',location.origin)
@@ -35,7 +37,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         const response=await fetch('/api/archive?before='+encodeURIComponent(before))
         if(!response.ok)throw Error()
         const page=await response.json()
-        result.push(...page.cards)
+        result.push(...page.cards,...(page.studio||[]))
         if(page.next&&before&&page.next>=before)throw Error()
         before=page.next
       }while(before)
@@ -52,12 +54,14 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
   }
   const button=(name,id,body,extra='')=>'<button type="button" data-act="'+name+'" data-n="'+id+'" '+extra+'>'+body+'</button>'
-  function highlights(){
-    const leads=selectLeads(issue.filter(visible))
-    if(!leads.length||filter!=='all'||search||site||scope!=='issue'||pinned)return ''
-    return '<section class="lead-block panel"><h2>'+icon('signal',19)+'Главное за день</h2>'+leads.map(({label,item:c},i)=>{
+  function highlights(leads){
+    if(!leads.length)return ''
+    return '<section class="lead-block panel" data-kind="summary"><h2>'+icon('sparkle',19)+'Выжимки</h2>'+leads.map(({label,item:c},i)=>{
       const index=rows.indexOf(c)
-      return '<details class="lead lead-'+i+'"><summary><span class="lead-no">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+esc(c.title)+'</b></span>'+icon('down')+'</summary><div><p>'+esc(c.summary)+'</p>'+button('proof',index,esc(info(c))+' '+icon('next',14))+' '+button('jump',index,'К карточке '+icon('down',14))+'</div></details>'
+      const links=c.links.map(l=>ext(l.url,esc(l.author||l.source))).join(' · ')
+      return '<details open class="lead lead-'+i+'"><summary><span class="lead-no">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+esc(c.title)+'</b></span>'+icon('down')+'</summary><div><p>'+esc(c.summary)+'</p>'+
+        (c.links.length===1?links:'<details><summary>Первоисточники · '+c.links.length+'</summary>'+links+'</details>')+
+        button('proof',index,esc(info(c))+' '+icon('next',14))+'</div></details>'
     }).join('')+'</section>'
   }
   function proof(c){
@@ -71,19 +75,20 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const index=rows.indexOf(c),m=state(c),[kind,change]=changes(c,data.history)
     const mark=button('save',index,icon('bookmark',18),'class="mini" aria-pressed="'+!!m.saved+'" aria-label="'+(m.saved?'Убрать закладку':'В закладки')+'"')
     const tools='<span class="mini-tools">'+mark+button('menu',index,icon('dots',20),'class="mini" aria-label="Действия с карточкой"')+'</span>'
-    const tag=(kind==='new'&&!(data.history||[]).length?'':'<span class="change '+kind+'">'+esc(change)+'</span>')
+    const tag=kind==='new'||c.kind==='studio'||kind==='argument'&&c.links.some(l=>l.reply)?'':'<span class="change '+kind+'">'+esc(change)+'</span>'
     const meta=(m.read?'<span class="read-flag">'+icon('check',14)+' Прочитано</span>':'')+tag+
       (m.error?'<span class="change rise">Проверить выжимку</span>':'')+(scope==='hidden'?button('restore',index,'Вернуть'):'')
     const multi=c.links.length>1
-    const evidence=multi?'<div class="tally">'+esc(info(c))+'</div>':''
+    const hits=version?c.links.filter(l=>versions(l).includes(version)).length:0
+    const evidence=multi?'<div class="tally">'+esc(info(c))+(hits&&hits<c.links.length?' · Версия '+esc(version)+' указана в '+hits+' из '+c.links.length:'')+'</div>':''
     const proofLinks=c.links.filter(l=>l.citation||l.excerpt).sort((a,b)=>Number(!!b.reply)-Number(!!a.reply)||Number(!!b.citation)-Number(!!a.citation))
     const selected=[]
     for(const l of proofLinks)if(!selected.some(p=>p.source===l.source))selected.push(l)
     for(const l of proofLinks)if(!selected.includes(l)&&selected.length<2)selected.push(l)
-    const snippets=selected.length?'<details class="citations"><summary>Фрагменты оригиналов · '+proofLinks.length+'</summary>'+
+    const snippets=selected.length&&c.kind!=='studio'?'<details class="citations"><summary>Фрагменты оригиналов · '+proofLinks.length+'</summary>'+
       selected.slice(0,2).map(l=>'<blockquote>'+ext(l.url,esc(l.author||l.source)+(l.reply?' · ответ':''))+'<p>'+esc(l.citation||l.excerpt)+'</p></blockquote>').join('')+
       (multi?button('proof',index,'Все публикации '+icon('next',14)):'')+'</details>':''
-    const scopeLine=(search||scope!=='issue')?'<a class="issue-date" href="'+esc(link(c))+'">Выпуск за '+date(c.day)+'</a>':''
+    const scopeLine=(search||scope!=='issue'||version)? '<a class="issue-date" href="'+esc(link(c))+'">Выпуск за '+date(c.day)+'</a>':''
     return card(c,index,{tools,meta,evidence,snippets,scopeLine,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
   }
   function series(part){
@@ -99,15 +104,64 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     if(!node){toast('Карточка не найдена в выпуске');return}
     const group=node.closest('details.series')
     if(group)group.open=true
-    const details=node.querySelector('.short')
-    if(details)details.open=true
+    node.querySelector('.fold[aria-expanded=false]')?.click()
     node.scrollIntoView({block:'start'})
     node.focus({preventScroll:true})
   }
-  const labels={all:'Все',discussion:'Обсуждения',video:'Видео',guide:'Гайды',review:'Отзывы',article:'Статьи'}
+  const sourceConfig=()=>prefs.sources||data.sourceRules||defaults()
+  const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';paint()})
+  const typePick=pickList($('#types'),'Типы',icon,esc,v=>{types=v;pinned='';paint()})
+  function caption(){
+    const global=!version&&(search||['saved','hidden','review'].includes(scope))
+    const picker=(id,active,kind,title)=>{
+      const el=$(id)
+      el.setAttribute('aria-pressed',String(active))
+      el.innerHTML=icon(kind,16)+'<span>'+esc(title)+'</span>'+icon(active?'check':'down',15)
+    }
+    picker('#date',!version,'calendar',version?'Дата выпуска':global?'Все выпуски':long(data.day))
+    picker('#version',!!version,'layers',version?'Версия '+version:'Версия игры')
+  }
+  async function chooseVersion(v,initial=false){
+    if(v){
+      await archive()
+      if(!all||!versionsFor(all).includes(v)){toast('Для этой версии нет публикаций в архиве.');return false}
+    }
+    version=v
+    if(!initial){
+      reset(true)
+      $('dialog').close()
+      const url=new URL(location.href)
+      for(const key of ['day','topic','panel','version'])url.searchParams.delete(key)
+      if(v)url.searchParams.set('version',v)
+      else url.searchParams.set('day',data.day)
+      history.replaceState(null,'',url)
+      scrollTo(0,0)
+    }
+    return true
+  }
+  $('#version').onclick=async()=>{
+    if(!data)return
+    modal('Версия игры','<p>Загружаем выпуски…</p>')
+    const list=await archive()
+    if($('#dialogTitle').textContent!=='Версия игры')return
+    const found=versionsFor(list.filter(c=>c.kind!=='studio'||types.includes('studio')))
+    modal('Версия игры','<p>По всему архиву, с любой площадки. Учитываем версию в метаданных или явное упоминание в публикации.</p>'+
+      found.map(v=>'<button class="archive-row" aria-pressed="'+(version===v)+'" data-version="'+esc(v)+'">'+icon('layers',17)+esc(v)+'<span>'+topics(list.filter(c=>c.links.some(l=>versions(l).includes(v))).length)+'</span>'+icon(v===version?'check':'next',16)+'</button>').join('')+
+      (!found.length?'<p>Пока нет материалов с указанной версией.</p>':'')+
+      (version?'<button class="archive-row" data-version="">Вернуться к дате · '+long(data.day)+'</button>':''))
+  }
+  $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,apply:(next,server=false)=>{
+    if(server)data.sourceRules=next
+    prefs.sources=server?null:next
+    save()
+    $('dialog').close()
+    paint()
+    toast(server?'Правила сборщика сохранены':next?'Список сохранён в браузере':'Используется общий список')
+  }})
   function paint(){
-    const global=search||['saved','hidden','review'].includes(scope)
-    const pool=global&&all?all:issue
+    caption()
+    const global=version||search||['saved','hidden','review'].includes(scope)
+    const pool=splitSources(global&&all?all:issue,sourceConfig())
     const plan=queryPlan(search,pool,data.report)
     const list=pool.filter(c=>{
       if(pinned===keyOf(c))return true
@@ -115,23 +169,18 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
       if(scope==='saved'&&!bookmark(c)||scope==='unread'&&state(c).read)return false
       return plan.match(c)
     })
-    const sites=Array.from(new Set(pool.flatMap(c=>c.links.map(l=>l.source)))).sort()
-    if(!sites.includes(site))site=''
-    $('#platform').innerHTML='<option value="">Все площадки</option>'+sites.map(s=>'<option>'+esc(s)+'</option>').join('')
-    $('#platform').value=site
+    const available=Array.from(new Set([...sites,...pool.flatMap(c=>c.links.map(l=>l.source))])).sort()
+    platformPick(Object.fromEntries(available.map(v=>[v,v])),sites)
+    typePick(kindLabels,types)
     $('#library').value=scope
-    const filtered=list.filter(c=>!site||c.links.some(l=>l.source===site))
-    const fits=(c,type)=>type==='all'||c.links.some(l=>l.kind===type&&(!site||l.source===site))
-    if(!filtered.some(c=>fits(c,filter)))filter='all'
-    const filters=Object.keys(labels).map(key=>[key,filtered.filter(c=>fits(c,key)).length])
-    $('#filters').innerHTML=filters.filter(([k,n])=>n||k==='all').map(([k,n])=>
-      '<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+labels[k]+(k==='all'?'<b>'+n+'</b>':'')+'</button>').join('')
-    $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробно':'Кратко')+'</span>'
-    $('#density').setAttribute('aria-label',prefs.short?'Подробно':'Кратко')
-    rows=filtered.filter(c=>fits(c,filter))
-    rendered=bundles(rows)
-    $('#headlines').innerHTML=highlights()
-    const context=search?(all?'Поиск по архиву':'В этом выпуске'):scope==='saved'?'Закладки':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
+    $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
+    $('#density').setAttribute('aria-pressed',String(prefs.short))
+    const regular=list.filter(c=>fits(c,types,sites,version)||pinned===keyOf(c))
+    const short=types.includes('summary')?selectLeads(list.filter(c=>fits(c,[],sites,version))):[]
+    rows=[...regular,...short.map(r=>r.item).filter(c=>!regular.includes(c))]
+    rendered=bundles(regular)
+    $('#headlines').innerHTML=highlights(short)
+    const context=search?(version?'Поиск по версии':all?'Поиск по архиву':'В этом выпуске'):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
     $('#results').innerHTML=context?esc(context)+' · '+topics(rows.length)+' '+button('reset',0,'Сбросить'):''
     if(search.includes('?')&&(rows.length||plan.hint)){
       const best=rows.slice().sort((a,b)=>counts(b.links).authors-counts(a.links).authors)[0]
@@ -140,31 +189,43 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         (plan.hint?'<p>'+esc(plan.hint)+'</p>':'')+(plan.patch?button('patch',0,'Сравнить периоды'):'')+
         (plan.examples||[]).map(v=>ext(v.url,esc(v.author+' · '+v.game))).join(' · ')+'</section>'
     }
-    const msg=site||search||scope!=='issue'?'Ничего не найдено':data.cards.length?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
-    $('#feed').innerHTML=rendered.map(series).join('')||'<div class="panel empty"><h2>'+msg+'</h2>'+
-      (site||search||scope!=='issue'?button('reset',0,'Показать весь выпуск'):button('archive',0,'Открыть архив'))+'</div>'
+    const limited=sites.length||search||types.length||scope!=='issue'
+    const msg=limited?'По этим фильтрам ничего не найдено':version?'По этой версии нет доступных тем':issue.length?'Все темы скрыты или исключены':data.cards.length?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
+    $('#feed').innerHTML=rows.length?rendered.map(series).join(''):'<div class="panel empty"><h2>'+msg+'</h2>'+
+      (types.includes('studio')?'<p>Проверьте список в настройках или выберите другой выпуск.</p>':'')+
+      (limited?button('reset',0,'Сбросить фильтры'):button('archive',0,'Открыть архив'))+'</div>'
   }
   let delay
   const refresh=async()=>{
     if(search||['saved','hidden','review'].includes(scope))await archive()
     paint()
   }
-  function reset(){
-    search=$('#query').value=site=pinned=''
-    filter='all'
+  function searchBar(open){
+    $('#searchbar').hidden=!open
+    $('#searchToggle').setAttribute('aria-expanded',String(open))
+    if(open)$('#query').focus({preventScroll:true})
+  }
+  function reset(keepFilters=false){
+    search=$('#query').value=pinned=''
+    if(!keepFilters){types=[];sites=[]}
     scope='issue'
     clearTimeout(delay)
+    searchBar(false)
   }
+  $('#searchToggle').onclick=()=>{
+    if(!$('#searchbar').hidden){$('#searchClose').click();return}
+    searchBar(true)
+  }
+  $('#searchClose').onclick=()=>{searchBar(false);search=$('#query').value='';paint();$('#searchToggle').focus()}
+  $('#query').onkeydown=e=>{if(e.key==='Escape')$('#searchClose').click()}
   $('#query').oninput=e=>{
     search=e.target.value.trim()
-    filter='all'
     pinned=''
     clearTimeout(delay)
     delay=setTimeout(refresh,140)
   }
-  $('#platform').onchange=e=>{site=e.target.value;pinned='';filter='all';paint()}
-  $('#library').onchange=e=>{scope=e.target.value;pinned='';refresh()}
-  $('#density').onclick=()=>{prefs.short=!prefs.short;pinned='';save();paint()}
+  $('#library').onchange=e=>{scope=e.target.value;pinned='';$('#options').close();refresh()}
+  $('#density').onclick=()=>{prefs.short=!prefs.short;pinned='';save();paint();$('#options').close()}
   function menu(c,id){
     const m=state(c)
     modal('Действия с карточкой','<p>'+esc(c.title)+'</p><div class="reader-actions">'+
@@ -183,17 +244,18 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const id=keyOf(c)
     prefs.marks[id]={...prefs.marks[id],[k]:v}
   }
-  const place=()=>store+'-scroll-'+data.day+'-'+(current()||'')
+  const place=()=>store+'-scroll-'+(version||data.day)+'-'+(current()||'')
   function remember(){
     const groups=[...document.querySelectorAll('.series[open]')].map(e=>e.querySelector('article').id)
     const open=[...document.querySelectorAll('article details[open]')].map(d=>[d.closest('article').id,[...d.closest('article').querySelectorAll('details')].indexOf(d)])
-    try{sessionStorage.setItem(place(),JSON.stringify({y:scrollY,filter,site,scope,search,groups,open}))}catch{}
+    try{sessionStorage.setItem(place(),JSON.stringify({y:scrollY,types,sites,scope,search,groups,open}))}catch{}
   }
   async function restore(){
     let position
     try{position=JSON.parse(sessionStorage.getItem(place()));sessionStorage.removeItem(place())}catch{}
     if(!position)return
-    filter=position.filter;site=position.site;scope=position.scope;search=$('#query').value=position.search
+    types=position.types||[];sites=position.sites||[];scope=position.scope;search=$('#query').value=position.search
+    if(search)searchBar(true)
     await refresh()
     for(const id of position.groups){const group=$('#'+id)?.closest('.series');if(group)group.open=true}
     for(const [id,n] of position.open){
@@ -206,7 +268,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
   window.addEventListener('pagehide',()=>{if(data)remember()})
   const inputTime=t=>new Date(t+14400000).toISOString().slice(0,16)
   async function patch(){
-    const cards=await archive()
+    const cards=(await archive()).filter(c=>c.kind!=='studio')
     const official=data.report.patch,checked=Date.parse(data.report.checked)
     const earliest=cards.map(c=>Date.parse(c.day+'T00:00:00+04:00')).reduce((a,b)=>Math.min(a,b),checked)
     const start=earliest-6*86400000
@@ -249,10 +311,10 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     if(e.target.closest('a[target="_blank"]')&&data)remember()
     const el=e.target.closest('button')
     if(!el||!data)return
-    const {act,n,filter:kind}=el.dataset
-    if(kind){
-      filter=kind;pinned='';paint()
-      $('#filters [aria-pressed=true]').focus({preventScroll:true})
+    const {act,n}=el.dataset
+    if(el.hasAttribute('data-version')){
+      if(await chooseVersion(el.dataset.version))paint()
+      return
     }
     if(!act)return
     if(act==='patch')return patch()
@@ -290,12 +352,15 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     toast(act==='save'?(bookmark(c)?'В закладках':'Закладка удалена'):act==='irrelevant'||act==='hide'?'Карточка перемещена в скрытые':act==='restore'?'Карточка возвращена':'Отметка сохранена в браузере')
   })
   return async function render(body,demos,initial){
-    data=body;reset();loadId++
+    data=body;reset(!initial);loadId++
     fetching=null;all=null
-    const dated=d=>d.cards.filter(c=>c.label!=='title').map(c=>({...c,day:d.day}))
+    version=''
+    const dated=d=>[...d.cards,...(d.studio||[])].filter(c=>c.label!=='title').map(c=>({...c,day:d.day}))
     issue=dated(data)
     historyCards=demos?.filter(d=>!d.sample).flatMap(dated)
-    if(initial&&current())pinned=data.day+'/'+current()
+    const wanted=new URL(location.href).searchParams.get('version')
+    if(initial&&wanted)await chooseVersion(wanted,true)
+    if(initial&&current()&&!version)pinned=data.day+'/'+current()
     paint()
     if(pinned)jump(current())
     if(initial)await restore()

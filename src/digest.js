@@ -1,3 +1,4 @@
+import {sourceRules,officialCards} from './studio.js'
 import {collect} from './sources.js'
 import {select,keys,topic,keep,hash,canonical,comparison} from './filter.js'
 import {summarize,failure} from './ai.js'
@@ -21,8 +22,10 @@ export async function read(db,day) {
   if(!issue)return null
   const cards=(await all(db,'SELECT body FROM cards WHERE day=?',day)).map(r=>JSON.parse(r.body))
   const scout=await discovery(db)
+  const studio=(await all(db,'SELECT body FROM studio_posts WHERE day=? ORDER BY url',day)).map(i=>JSON.parse(i.body))
+  const config=await sourceRules(db)
   const previous=await all(db,'SELECT day,body FROM cards WHERE day<? AND day>=? ORDER BY day DESC LIMIT 220',day,dayOf(Date.parse(day)-7*dayMs))
-  return {day,archive,latest,scout,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,label:c.label,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
+  return {day,archive,latest,scout,studio,sourceRules:config,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,label:c.label,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
 }
 
 export async function acquire(db,now,force) {
@@ -37,7 +40,7 @@ export async function acquire(db,now,force) {
   return token
 }
 export const release=(db,token)=>query(db,"DELETE FROM locks WHERE name='run' AND token=?",token).run()
-const link=i=>({...excerpt(i),...Object.fromEntries(['source','url','title','author','date','kind','coverage','approx','version','thread','reply','updated','chapters','authorChapters','channelId','model','via','discoveredAt','views','used','citation','sentence','revision'].map(k=>[k,i[k]]))})
+const link=i=>({...excerpt(i),...Object.fromEntries(['source','url','title','author','date','kind','handle','coverage','approx','version','thread','reply','updated','chapters','authorChapters','channelId','model','via','discoveredAt','views','used','citation','sentence','revision'].map(k=>[k,i[k]]))})
 function prioritize(items) {
   return items.sort((a,b)=>Number(b.reply||false)-Number(a.reply||false) || Number(a.kind==='review')-Number(b.kind==='review') || b.date.localeCompare(a.date))
 }
@@ -79,7 +82,10 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     }
     const known=new Set((await all(db,'SELECT key FROM seen WHERE day>=?',dayOf(now-35*dayMs))).map(s=>s.key))
     const queued=(await all(db,'SELECT item FROM pending')).map(s=>JSON.parse(s.item))
-    const rows=results.flatMap(s=>s.items)
+    const config=await sourceRules(db)
+    const raw=results.flatMap(s=>s.items)
+    const studio=officialCards([...queued,...raw],config)
+    const rows=raw.filter(i=>keep(i,config))
     const prior=new Map((await all(db,'SELECT topic,body FROM cards WHERE day=?',day)).map(c=>[c.topic,JSON.parse(c.body)]))
     for(const c of prior.values())for(const l of c.links)if(l.chapters?.length>=4){
       for(const k of keys(l).filter(k=>k.startsWith('chapters:')))known.add(k)
@@ -110,7 +116,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
         if(l.day!==day)keys(i).forEach(k=>known.delete(k))
       }
     }
-    const docs=select([...queued,...rows],known)
+    const docs=select([...queued,...rows],known,config)
     const related=docs.filter(i=>comparison(i))
     const groups=groupsFor(docs.filter(i=>i.coverage!=='title'&&!comparison(i)))
     // A late transcript or detailed chapter list can improve a card already seen.
@@ -131,6 +137,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     }
     const accepted=[], waiting=[], writes=[]
     const push=(sql,...args)=>writes.push(query(db,sql,...args))
+    for(const c of studio)push('INSERT OR IGNORE INTO studio_posts VALUES(?,?,?)',canonical(c.links[0].url),day,JSON.stringify(c))
     for(const c of refreshEvidence(prior.values(),rows))push('UPDATE cards SET body=? WHERE day=? AND topic=?',JSON.stringify(c),day,c.topic)
     // Title-only links stay visible in the source drawer, without spending an AI call.
     for(const item of docs.filter(i=>i.coverage==='title')){
@@ -147,7 +154,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     }
     const checks=results.map(({source,state,detail,items})=>{
       if(state==='ok')push('INSERT OR REPLACE INTO sources VALUES(?,?)',source,date(now))
-      return {source,state,detail,found:items.filter(i=>keep(i)).length,lastOk:state==='ok'?date(now):last[source]}
+      return {source,state,detail,found:items.filter(i=>keep(i,config)).length,lastOk:state==='ok'?date(now):last[source]}
     })
     const quota=await query(db,'SELECT calls FROM budget WHERE day=?',day).first()
     let calls=quota?.calls||0

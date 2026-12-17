@@ -1,5 +1,6 @@
 import {checkProvider,measure} from './quality.js'
 import {scan,analyzeKnownVideo} from './scout.js'
+import {saveRules} from './studio.js'
 import {archivePage} from './evidence.js'
 import {read,run} from './digest.js'
 
@@ -8,6 +9,10 @@ export default {
   async fetch(req,env) {
     const url=new URL(req.url)
     try{
+      if(url.pathname==='/api/studio'&&req.method==='PUT'){
+        const {status,...result}=await saveRules(req,env)
+        return reply(result,status)
+      }
       if(url.pathname==='/api/archive'&&req.method==='GET'){
         const before=url.searchParams.get('before')
         if(before&&!/^\d{4}-\d\d-\d\d$/.test(before))return reply({error:'Неверная дата'},400)

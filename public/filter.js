@@ -34,11 +34,13 @@ export const game = /butcher[\s_-]*hero(?:es)?\b|hook[\s'‘’_-]*n[\s'‘’_-
 const unrelated = /billy butcher|the boys|dota ?2|diablo|pudge|heroes of the storm|\bhots\b|hero siege|mark butcher|the butcher hero of|mobile legends|warcraft|overwatch/i
 const noise = /unlimited (?:free )?gems|mod apk|apk mod|free gems generator|cracked apk/i
 const stripped = s => (s||'').replace(/https?:\/\/\S+|[@#]\S+/g,'').trim()
+export function isOfficial(item,config=rules){
+  return officialUrl(item.url,config)||config.accounts.some(a=>[item.author,item.handle,item.channelId].some(v=>v&&account(v)===account(a)))
+}
 export function keep(item, config=rules) {
   const {title='',text='',author='',handle='',url,origin='',kind} = item
   const own=title+' '+text
-  if (!canonical(url) || officialUrl(url,config)) return false
-  if (config.accounts.some(a=>[author,handle].some(v=>account(v)===account(a)))) return false
+  if (!canonical(url) || isOfficial(item,config)) return false
   if (unrelated.test(title) || noise.test(own) || (!item.scoped && !game.test(own))) return false
   if (item.repost || /^\s*(?:rt\s+@|repost\s+from|перепост от)/i.test(text) || /^\s*(?:rt\s+@|repost\s+from|перепост от)/i.test(own)) return false
   const citesStudio=officialUrl(origin,config) || (own.match(/https?:\/\/\S+/g)||[]).some(v=>officialUrl(v,config))

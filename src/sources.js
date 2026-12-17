@@ -193,7 +193,7 @@ async function youtube({env,since,now,note}) {
   if(!env.YOUTUBE_KEY) {
     const rows=await parts(['Butcher Hero','Hook n Chew RPG'],async q=>
       ytPublic(await get('https://www.youtube.com/results?hl=en&gl=US&sp=CAISBAgDEAE%3D&search_query='+enc(q)),now),note)
-    const hits=[...new Map(rows.filter(i=>keep(i) && Date.parse(i.date)>=since).map(i=>[i.url,i])).values()]
+    const hits=[...new Map(rows.filter(i=>keep(i,{domains:[],accounts:[],originals:[]}) && Date.parse(i.date)>=since).map(i=>[i.url,i])).values()]
       .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)
     return Promise.all(hits.map(async item=>{
       try {

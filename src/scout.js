@@ -1,6 +1,7 @@
 import {get,ytPublic,news,reason,rssItems,feedVideos} from './sources.js'
 import {game,canonical,keep} from './filter.js'
 import {references,verifyChannel,alertItems,embedX} from './social.js'
+import {sourceRules} from './studio.js'
 import {videoPass} from './gemini.js'
 import {description,enrich} from './video.js'
 import {rutube,comments,steamReviews,googlePlay,fanSite} from './extra.js'
@@ -68,7 +69,8 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
   const targets=unique([...(!previous.checked?start:[]),...rotate(unique(videos),slot*4).slice(0,4),
     ...rotate(archive,slot*3).slice(0,3),...videos,...archive]).filter(i=>!rssRows.some(v=>v.url===i.url&&v.raw)).slice(0,4)
   const reviewed=new Set(archive.filter(i=>i.reviewed).map(i=>i.url))
-  const candidates=unique([...videos,...archive,...items.filter(gameVideo)]).filter(i=>!reviewed.has(i.url))
+  const config=env.DB?await sourceRules(env.DB):undefined
+  const candidates=unique([...videos,...archive,...items.filter(gameVideo)]).filter(i=>!reviewed.has(i.url)&&keep(i,config))
   const gemini=await videoPass(env,candidates,now)
   checks.push(gemini.check)
   let missing=0
@@ -202,7 +204,7 @@ export async function analyzeKnownVideo(env,id,now=Date.now()){
   const item=(await rows(env.DB,'SELECT body FROM inbox WHERE url=?',canonical(url)))[0]
   const {recent,history}=await inventory(env.DB)
   const video=item||recent.find(v=>v.url===url)
-  if(!video||!gameVideo(video)||Date.parse(video.date)<now-7*24*hour)return null
+  if(!video||!gameVideo(video)||!keep(video,await sourceRules(env.DB))||Date.parse(video.date)<now-7*24*hour)return null
   if(video.coverage==='gemini')return {cached:true,model:video.model,title:video.aiTitle}
   const {check,items}=await videoPass(env,[video],now)
   const previous=history[0]||{checked:stamp(now),checks:[],refs:[],found:0,verified:0}

@@ -4,6 +4,9 @@ const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
 let demo=params.has('demo'), data, busy=false, timer
 const icons={
+ search:'M20 20l-5-5M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0',
+ studio:'M3 21h18M5 21V4h10v17M15 9h4v12M8 8h3m-3 4h3m-3 4h3',
+ gear:'M10 2h4l.6 2.3 2 .9 2.1-1.1 2.5 3.5-1.6 1.8.4 2.2 2 1.3-1.3 4-2.5-.1-1.6 1.6.1 2.4-4.7 1.3-1.3-2.2-2.2-.4-1.8 1.5-3.3-2.9 1.1-2-.8-2.1L1.6 13V9l2.3-.5 1-1.8-.6-1.6 3.1-2 1.4 1.2zM15.6 12a3.6 3.6 0 1 0-7.2 0 3.6 3.6 0 0 0 7.2 0',
  bookmark:'M6 3h12v18l-6-4-6 4z',dots:'M5 12h.4m6.6 0h.4m6.6 0h.4',compact:'M4 5h16M4 12h16M4 19h16',expand:'M4 4h16v6H4zM4 15h16M4 20h11',
  refresh:'M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',
  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 3v4m10-4v4M3 10h18',
@@ -20,8 +23,8 @@ const icons={
  link:'M10 13a4.5 4.5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.5 4.5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2'
 }
 const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[name]}"/></svg>`
-const tags={discussion:'Обсуждение',video:'Видео',guide:'Гайд',review:'Отзыв',article:'Статья'}
-const labels={opinion:'Мнение',report:'Возможная ошибка',analysis:'Разбор автора',publication:'Публикация',title:'Только заголовок'}
+const tags={studio:'Наши источники',discussion:'Обсуждение',video:'Видео',guide:'Гайд',review:'Отзыв',article:'Статья'}
+const labels={studio:'Материал студии',opinion:'Мнение',report:'Возможная ошибка',analysis:'Разбор автора',publication:'Публикация',title:'Только заголовок'}
 const coverage={chapters:'По главам автора',gemini:'По видео · Gemini',transcript:'По субтитрам',title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const plural=(n,forms)=>n+' '+forms[new Intl.PluralRules('ru').select(n)]
@@ -66,23 +69,27 @@ function card(c,index,{tools,meta,evidence,snippets,scopeLine,short,read,active}
   const titleOnly=c.label==='title'||l.coverage==='title'&&!multi
   const sourceList=[...new Set(c.links.map(i=>i.source))]
   const kind=tags[c.kind]||'Материал'
-  return `<article id="story-${index}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
-    <div class="meta"><span class="tag ${c.kind}">${icon(c.kind,15)}${kind}</span>
-      <span class="label ${c.label}">${titleOnly?'Только заголовок':labels[c.label]}</span>
-      <time datetime="${esc(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}
+  const classification=titleOnly?'Только заголовок':labels[c.label]||''
+  const typeName=kind+(classification?' · '+classification:'')
+  const flag=c.kind==='studio'||c.label==='report'||titleOnly?'<span class="label '+esc(c.label)+'">'+esc(classification)+'</span>':''
+  const tip='<button class="kind-mark" aria-label="'+esc(typeName)+'">'+icon(c.kind,22)+'<span role="tooltip">'+esc(typeName)+'</span></button>'
+  return `<article id="story-${index}" data-kind="${esc(c.kind)}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
+    <div class="story-heading">${tip}
+      ${short?'<button class="fold" aria-expanded="false" aria-controls="body-'+index+'">'+esc(c.title)+icon('down',16)+'</button>':'<h2>'+esc(c.title)+'</h2>'}
+      <div class="story-actions"><time datetime="${esc(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}</div>
     </div>
-    ${meta||scopeLine?'<div class="badges">'+meta+scopeLine+'</div>':''}
-    ${short?'<details class="short"><summary>'+esc(c.title)+icon('down',16)+'</summary>':'<h2>'+esc(c.title)+'</h2>'}
-    <p>${linkedSummary(c)}</p>
+    ${flag||scopeLine||meta?'<div class="badges">'+flag+scopeLine+meta+'</div>':''}
+    <div id="body-${index}" class="story-body${short?' short':''}"${short?' hidden':''}>
+    ${c.summary?'<p>'+linkedSummary(c)+'</p>':''}
     ${c.previous?.length?`<details><summary>Ранее в выпуске</summary>${c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')}</details>`:''}
     ${evidence}${snippets}
     <div class="story-foot">
       <div class="by">${sourceList.map(badge).join('')}<span>${esc(sourceList.join(' · '))}${sourceList.length===1&&l.author!==l.source?' <i>·</i> '+esc(l.author):''}${multi&&sourceList.length===1&&c.links.some(s=>s.author!==l.author)?' и др.':''}</span></div>
       ${multi||l.reply&&l.thread&&l.thread!==l.url?`<button class="more" data-act="proof" data-n="${index}">${multi?refs(c.links.length):'Ветка и ответ'}${icon('next',15)}</button>`:ext(l.url,l.kind==='video'?'К видео':'Оригинал','more')}
     </div>
-    ${!multi?moments(l):''}
+    ${!multi&&c.kind!=='studio'?moments(l):''}
     ${!multi&&['chapters','gemini','transcript','description','excerpt'].includes(l.coverage)?'<div class="scope">'+coverage[l.coverage]+(l.updated?' · Дата обновления':'')+'</div>':''}
-    ${short?'</details>':''}
+    </div>
   </article>`
 }
 function statusRows(full=false){
@@ -102,26 +109,20 @@ function render(demos,initial){
   $('#mode').href=demo?'/':'/?demo=1'
   $('#mode').hidden=$('#download').hidden=demo&&location.port==='4173'
   $('#refresh').hidden=demo
-  $('#date').innerHTML=icon('calendar',16)+long(day)+icon('down',14)
-  $('#total').textContent=topics(visible.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
-  $('#sidebar').innerHTML=`<button class="patch-card panel" data-act="patch">${icon('signal',21)}<span>Реакция на патч<small>${r.patch?'App Store · '+esc(r.patch.version):'Сравнить периоды'}</small></span>${icon('next',16)}</button><section class="panel status"><h2>Источники<span>${n} из ${count}</span></h2>
-    <p>${demo?'Сохранённый выпуск':'Проверка'} · ${date(r.checked)}, ${time(r.checked)}</p>
-    <div class="rows">${statusRows()}</div>
-    <button class="details" data-open="sources">Подробнее о проверке ${icon('next',16)}</button></section>
-    <div class="schedule">${icon('clock',18)}<div>Каждый день в 09:00<small>Тбилиси · UTC+4</small></div></div>
-    <div class="schedule">${icon('sparkle',18)}<div>Выжимки с помощью ИИ<small>Сверяйте выводы с оригиналами</small></div></div>`
-  const notice=demo?(data.sample?'Демо · Подборка из сохранённого выпуска по датам оригиналов.':'Демо · Снимок автоматического сбора. Проверка отключена.'):
-    day!==archive[0].day?'Архивный выпуск':r.ai.state!=='ok'?r.ai.detail+'. На повторной обработке: '+r.pending+'.':''
-  $('#notice').hidden=!notice&&r.complete
-  $('#notice').innerHTML=(notice?'<span>'+esc(notice)+'</span>':'')+(!r.complete&&!demo?`<button data-open="sources">${icon('alert',16)} Проверено ${n} из ${count} источников ${icon('next',15)}</button>`:'')
-  if(visible.length!==cards.length){
-    $('#notice').hidden=false
-    $('#notice').innerHTML+='<button data-open="sources">Только заголовок · '+(cards.length-visible.length)+'</button>'
-  }
-  $('#notice').className=notice?'':'compact'
+  $('#demoMark').hidden=!demo
+  $('#demoMark').textContent=data.sample?'Демо · подборка':'Демо'
+  $('#total').textContent=long(day)+' · '+topics(visible.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
+  const down=r.checks.filter(c=>c.state!=='ok').map(c=>c.source)
+  const missing=cards.length-visible.length
+  $('#sidebar').innerHTML='<p>'+ (demo?'Снимок':'Проверка')+' · '+date(r.checked)+', '+time(r.checked)+' · '+n+' из '+count+
+    (missing?' · Только заголовок — '+missing:'')+'</p><div class="rows">'+statusRows()+'</div>'
+  const notice=demo?'':r.ai.state!=='ok'?r.ai.detail+' · очередь '+r.pending:down.length?'Не проверены полностью · '+down.join(', '):''
+  $('#notice').hidden=!notice
+  $('#notice').innerHTML=notice?'<button data-open="sources" aria-label="'+esc(notice)+'" title="'+esc(notice)+'">'+icon('alert',15)+'<span>'+esc(notice)+'</span></button>':''
   return drawFeed(data,demos,initial)
 }
 function modal(title,html){
+  $('#options').close()
   $('#dialogTitle').textContent=title
   $('#content').innerHTML=html
   $('dialog').showModal()
@@ -130,7 +131,7 @@ function modal(title,html){
 const show=panels({modal,esc,ext,date,time,statusRows,entry,toast})
 function showSources(){return show('sources',data,demo)}
 function showArchive(){
-  modal('Архив выпусков',data.archive.map(a=>`<button class="archive-row" data-day="${a.day}">${long(a.day)}${a.sample?' · подборка':''} <span>${topics(a.count)}</span>${icon('next')}</button>`).join('')+(demo?'':'<p><a href="/?demo=1">Открыть примеры выпусков ↗</a></p>'))
+  modal('Архив выпусков',data.archive.map(a=>`<button class="archive-row" aria-pressed="${a.day===data.day&&$('#date').getAttribute('aria-pressed')==='true'}" data-day="${a.day}">${long(a.day)}${a.sample?' · подборка':''} <span>${topics(a.count)}</span>${icon('next')}</button>`).join('')+(demo?'':'<p><a href="/?demo=1">Открыть примеры выпусков ↗</a></p>'))
 }
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
@@ -158,6 +159,7 @@ async function navigate(day){
     const next=new URL(location.href)
     next.searchParams.delete('topic')
     next.searchParams.delete('panel')
+    next.searchParams.delete('version')
     day?next.searchParams.set('day',day):next.searchParams.delete('day')
     history.replaceState(null,'',next)
     scrollTo({top:0})
@@ -170,6 +172,7 @@ function button(){
 }
 async function refresh(){
   if(demo||busy)return
+  $('#options').close()
   busy=true;button()
   try{
     const step=msg=>{ $('#refresh').innerHTML=icon('refresh')+'<span>Проверяем…</span>'; toast(msg);clearTimeout(timer) }
@@ -186,7 +189,14 @@ async function refresh(){
   finally{busy=false;button()}
 }
 $('#refresh').onclick=refresh
-$('#home').onclick=()=>navigate(null)
+$('#settings').innerHTML=icon('gear',21)
+$('#optionsClose').innerHTML=icon('close',22)
+$('#settings').onclick=()=>$('#options').showModal()
+$('#optionsClose').onclick=()=>$('#options').close()
+$('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
+$('#searchToggle').innerHTML=icon('search',19)
+$('#searchClose').innerHTML=icon('close',18)
+$('.logo').onclick=e=>{e.preventDefault();navigate(null)}
 $('#date').onclick=$('#archive').onclick=()=>data&&showArchive()
 $('#sources').onclick=()=>data&&showSources()
 $('#close').innerHTML=icon('close',22)
@@ -195,6 +205,12 @@ $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
   if(!el)return
+  if(el.classList.contains('fold')){
+    const body=document.getElementById(el.getAttribute('aria-controls'))
+    body.hidden=!body.hidden
+    el.setAttribute('aria-expanded',String(!body.hidden))
+    return
+  }
   const {day,open}=el.dataset
   if(day)navigate(day)
   if(open&&data)show(open,data,demo)
@@ -206,7 +222,7 @@ document.addEventListener('click',e=>{
   }
 })
 button()
-try{await load(params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
+try{await load(params.has('version')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}
   if(saved&&!demo){

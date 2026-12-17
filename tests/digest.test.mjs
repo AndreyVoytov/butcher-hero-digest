@@ -17,6 +17,7 @@ function sqlite(){
   const db=new DatabaseSync(':memory:')
   db.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('../migrations/0002.sql',import.meta.url),'utf8'))
+  db.exec(readFileSync(new URL('../migrations/0003.sql',import.meta.url),'utf8'))
   return {DB:{
     prepare(sql){return {bind(...args){const stmt=db.prepare(sql)
       return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>stmt.run(...args)}}}},
@@ -289,6 +290,33 @@ test('После редактирования отзыва архив храни
   assert.equal(page.cards.length,2)
   assert.equal(page.cards[1].links[0].excerpt,one.text)
   assert.equal((await worker.fetch(new Request('https://demo.test/api/archive?before=invalid'),env)).status,400)
+})
+test('Публикации студии изолированы от ленты, ИИ и дедупликации независимых материалов',async()=>{
+  const env=sqlite()
+  await run(env,{...options,load:load(official,{...review,origin})})
+  const b=await read(env.DB)
+  assert.equal(b.cards.length,1)
+  assert.equal(b.studio.length,1)
+  assert.equal(b.studio[0].links[0].url,origin)
+  await run(env,{...options,load:load(official),now:now+86400000})
+  assert.equal((await read(env.DB)).studio.length,0)
+  assert.equal((await read(env.DB,dayOf(now))).studio.length,1)
+})
+test('Общий список меняется только с токеном и влияет на сбор',async()=>{
+  const env={...sqlite(),RUN_TOKEN:'test'}
+  const update=(body,token)=>worker.fetch(new Request('https://demo.test/api/studio',{method:'PUT',
+    headers:{Authorization:'Bearer '+token},body:JSON.stringify(body)}),env)
+  const config={domains:['review.example'],accounts:[],originals:[]}
+  assert.equal((await update(config,'wrong')).status,403)
+  assert.equal((await update({domains:['@']},'test')).status,400)
+  assert.equal((await update(config,'test')).status,200)
+  await run(env,{...options,ai:async()=>assert.fail('official in AI')})
+  const b=await read(env.DB)
+  assert.deepEqual(b.sourceRules,config)
+  assert.equal(b.cards.length,0)
+  assert.equal(b.studio.length,1)
+  const a=await (await worker.fetch(new Request('https://demo.test/api/archive'),env)).json()
+  assert.equal(a.studio[0].links[0].url,review.url)
 })
 test('Симулятор хранит очередь только в памяти. Дубли не проходят повторный запуск',()=>{
   const cards=[{links:[video,review]}]
