@@ -34,6 +34,11 @@ export function versions(l){
   for(const m of text.matchAll(/(?:^|[^\p{L}\d])(?:v(?:er(?:sion)?)?\.?|верси[яиюей]+|патч[аеу]?|обновлени[еяию]|patch|update|butcher hero)\s*[:№-]?\s*v?(\d{1,2}\.\d{1,2}(?:\.\d{1,3}){0,2})(?!\d|\.\d)/giu))found.add(m[1])
   return [...found]
 }
+export function versionChapter(link,version){
+  if(!version||versions({...link,chapters:[],authorChapters:[]}).includes(version))return null
+  const chapters=link.authorChapters||(link.coverage!=='gemini'?link.chapters:null)||[]
+  return chapters.find(c=>versions({title:c.title}).includes(version))||null
+}
 export const versionsFor=cards=>[...new Set(cards.flatMap(c=>c.links.flatMap(versions)))].sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
 export const kindLabels={discussion:'Обсуждения',guide:'Гайды',video:'Видео',review:'Отзывы',article:'Статьи',summary:'Выжимки',studio:'Наши источники'}
 export function splitSources(cards,config){

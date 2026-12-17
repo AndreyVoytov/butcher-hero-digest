@@ -104,19 +104,18 @@ function render(demos,initial){
   const {report:r,day,cards,archive}=data
   const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
   const visible=cards.filter(c=>c.label!=='title')
-  const total=visible.reduce((s,c)=>s+c.links.length,0)
   $('#mode').innerHTML=icon('layers')+(demo?'К ленте':'Демо')
   $('#mode').href=demo?'/':'/?demo=1'
   $('#mode').hidden=$('#download').hidden=demo&&location.port==='4173'
   $('#refresh').hidden=demo
   $('#demoMark').hidden=!demo
   $('#demoMark').textContent=data.sample?'Демо · подборка':'Демо'
-  $('#total').textContent=long(day)+' · '+topics(visible.length)+' · '+plural(total,{one:'публикация',few:'публикации',many:'публикаций'})
   const down=r.checks.filter(c=>c.state!=='ok').map(c=>c.source)
   const missing=cards.length-visible.length
   $('#sidebar').innerHTML='<p>'+ (demo?'Снимок':'Проверка')+' · '+date(r.checked)+', '+time(r.checked)+' · '+n+' из '+count+
     (missing?' · Только заголовок — '+missing:'')+'</p><div class="rows">'+statusRows()+'</div>'
-  const notice=demo?'':r.ai.state!=='ok'?r.ai.detail+' · очередь '+r.pending:down.length?'Не проверены полностью · '+down.join(', '):''
+  const issueStatus=r.ai.state!=='ok'?r.ai.detail+' · очередь '+r.pending:down.length?'Не проверены полностью · '+down.join(', '):''
+  const notice=demo||!issueStatus?'':day!==archive[0].day?'На момент сбора '+date(day)+' · '+issueStatus:issueStatus
   $('#notice').hidden=!notice
   $('#notice').innerHTML=notice?'<button data-open="sources" aria-label="'+esc(notice)+'" title="'+esc(notice)+'">'+icon('alert',15)+'<span>'+esc(notice)+'</span></button>':''
   return drawFeed(data,demos,initial)

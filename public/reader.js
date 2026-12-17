@@ -1,4 +1,4 @@
-import {defaults,fits,kindLabels,splitSources,versions,versionsFor} from './studio.js'
+import {defaults,fits,kindLabels,splitSources,versions,versionsFor,versionChapter} from './studio.js'
 import {pickList,editSources} from './controls.js'
 import {bundles,changes,counts,keyOf,selectLeads,patchDelta,queryPlan} from './insights.js'
 
@@ -65,11 +65,12 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }).join('')+'</section>'
   }
   function proof(c){
+    const change=c.kind==='studio'?'Наши источники':changes(c,data.history)[1]
     const cited=c.links.filter(l=>l.used===true).length
     const note=cited&&cited<c.links.length?'Для последней выжимки отобрано '+cited+' из '+c.links.length+' материалов.':
       c.links.length>6?'В один запрос к модели входит до шести материалов. Остальные доступны для сверки.':''
     const sorted=c.links.slice().sort((a,b)=>Number(!!b.reply)-Number(!!a.reply)||Number(!!b.citation)-Number(!!a.citation))
-    return '<p>'+esc(info(c))+'</p><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p>'+(note?'<p>'+esc(note)+'</p>':'')+sorted.map(l=>(l.sentence?'<small>['+(c.links.indexOf(l)+1)+']</small>':'')+entry(l)).join('')
+    return '<p>'+esc(info(c))+'</p><small>'+esc(change)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p>'+(note?'<p>'+esc(note)+'</p>':'')+sorted.map(l=>(l.sentence?'<small>['+(c.links.indexOf(l)+1)+']</small>':'')+entry(l)).join('')
   }
   function renderCard(c){
     const index=rows.indexOf(c),m=state(c),[kind,change]=changes(c,data.history)
@@ -88,8 +89,14 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const snippets=selected.length&&c.kind!=='studio'?'<details class="citations"><summary>Фрагменты оригиналов · '+proofLinks.length+'</summary>'+
       selected.slice(0,2).map(l=>'<blockquote>'+ext(l.url,esc(l.author||l.source)+(l.reply?' · ответ':''))+'<p>'+esc(l.citation||l.excerpt)+'</p></blockquote>').join('')+
       (multi?button('proof',index,'Все публикации '+icon('next',14)):'')+'</details>':''
-    const scopeLine=(search||scope!=='issue'||version)? '<a class="issue-date" href="'+esc(link(c))+'">Выпуск за '+date(c.day)+'</a>':''
-    return card(c,index,{tools,meta,evidence,snippets,scopeLine,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
+    const chapterLinks=version?c.links.map(l=>{
+      const point=versionChapter(l,version)
+      if(!point)return ''
+      const target=l.source==='YouTube'?l.url+'&t='+point.seconds+'s':l.source==='Rutube'?l.url+'?t='+point.seconds:l.url
+      return '<span class="version-chapter">'+ext(target,esc(point.time+' · '+point.title))+'</span>'
+    }).join(''):''
+    const scopeLine=(search||scope!=='issue'||version)?'<a class="issue-date" href="'+esc(link(c))+'">Выпуск за '+date(c.day)+'</a>':''
+    return card(c,index,{tools,meta,evidence,snippets,scopeLine:scopeLine+chapterLinks,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
   }
   function series(part){
     if(!Array.isArray(part))return renderCard(part)
@@ -144,9 +151,10 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     modal('Версия игры','<p>Загружаем выпуски…</p>')
     const list=await archive()
     if($('#dialogTitle').textContent!=='Версия игры')return
-    const found=versionsFor(list.filter(c=>c.kind!=='studio'||types.includes('studio')))
+    const eligible=splitSources(list,sourceConfig()).filter(c=>c.kind!=='studio'||types.includes('studio'))
+    const found=versionsFor(eligible)
     modal('Версия игры','<p>По всему архиву, с любой площадки. Учитываем версию в метаданных или явное упоминание в публикации.</p>'+
-      found.map(v=>'<button class="archive-row" aria-pressed="'+(version===v)+'" data-version="'+esc(v)+'">'+icon('layers',17)+esc(v)+'<span>'+topics(list.filter(c=>c.links.some(l=>versions(l).includes(v))).length)+'</span>'+icon(v===version?'check':'next',16)+'</button>').join('')+
+      found.map(v=>'<button class="archive-row" aria-pressed="'+(version===v)+'" data-version="'+esc(v)+'">'+icon('layers',17)+esc(v)+'<span>'+topics(eligible.filter(c=>c.links.some(l=>versions(l).includes(v))).length)+'</span>'+icon(v===version?'check':'next',16)+'</button>').join('')+
       (!found.length?'<p>Пока нет материалов с указанной версией.</p>':'')+
       (version?'<button class="archive-row" data-version="">Вернуться к дате · '+long(data.day)+'</button>':''))
   }
@@ -178,6 +186,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const regular=list.filter(c=>fits(c,types,sites,version)||pinned===keyOf(c))
     const short=types.includes('summary')?selectLeads(list.filter(c=>fits(c,[],sites,version))):[]
     rows=[...regular,...short.map(r=>r.item).filter(c=>!regular.includes(c))]
+    $('#total').textContent=(version?'Версия '+version:global&&all?'Все выпуски':long(data.day))+' · '+topics(rows.length)+' · '+articleCount(rows.reduce((n,c)=>n+c.links.length,0))
     rendered=bundles(regular)
     $('#headlines').innerHTML=highlights(short)
     const context=search?(version?'Поиск по версии':all?'Поиск по архиву':'В этом выпуске'):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
