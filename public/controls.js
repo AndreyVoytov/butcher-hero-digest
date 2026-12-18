@@ -16,8 +16,16 @@ export function pickList(root,label,icon,esc,change){
   }
   open.onclick=()=>toggle(panel.hidden)
   clear.onclick=()=>{toggle(false);change([]);open.focus()}
-  panel.onchange=()=>change([...panel.querySelectorAll('input:checked')].map(i=>i.value))
-  panel.onclick=e=>{if(e.target.closest('[data-clear]')){change([]);toggle(false);open.focus()}}
+  let defaults=[]
+  panel.onchange=()=>{
+    const chosen=[...panel.querySelectorAll('input:checked')].map(i=>i.value)
+    change(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen)
+  }
+  panel.onclick=e=>{
+    const only=e.target.closest('[data-only]')
+    if(only)change([only.dataset.only])
+    if(e.target.closest('[data-clear]')){change([]);toggle(false);open.focus()}
+  }
   document.addEventListener('click',e=>{if(!root.contains(e.target))toggle(false)})
   root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))toggle(false)})
   root.onkeydown=e=>{
@@ -26,7 +34,9 @@ export function pickList(root,label,icon,esc,change){
   }
   let signature=''
   return (options,selected)=>{
+    defaults=Object.keys(options).filter(key=>root.id!=='types'||!['studio','summary'].includes(key))
     const active=selected.length>0
+    panel.classList.toggle('implicit',!active)
     const names=selected.map(key=>options[key]||key)
     const caption=active?(names.length===1?names[0]:label+' · '+names.length):label+': все'
     open.querySelector('span').textContent=caption
@@ -40,11 +50,12 @@ export function pickList(root,label,icon,esc,change){
       signature=next
       panel.innerHTML='<div><b>'+label+'</b><button data-clear>Сбросить</button></div>'+
         Object.entries(options).map(([key,name])=>(key==='summary'?'<small>Дополнительно</small>':'')+
-          '<label><input type="checkbox" value="'+esc(key)+'"><span>'+esc(name)+'</span></label>').join('')+
-        (root.id==='types'?'<small>Без отметок видны все основные типы.</small>':'')
+          '<section class="pick-row"><label><input type="checkbox" value="'+esc(key)+'"><span>'+esc(name)+'</span></label>'+
+          '<button data-only="'+esc(key)+'" aria-label="Только '+esc(name)+'">Только</button></section>').join('')+
+        (root.id==='types'?'<small>Сброс возвращает все основные типы.</small>':'')
     }
     panel.querySelector('[data-clear]').disabled=!active
-    for(const input of panel.querySelectorAll('input'))input.checked=selected.includes(input.value)
+    for(const input of panel.querySelectorAll('input'))input.checked=(active?selected:defaults).includes(input.value)
   }
 }
 export function editSources({config,esc,modal,apply,demo}){

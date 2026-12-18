@@ -1,4 +1,7 @@
 import {sourceRules,officialCards} from './studio.js'
+import {fetchReleases} from './releases.js'
+import {combineReleases} from '../public/period.js'
+import {appleReleases} from '../public/apple-releases.js'
 import {collect} from './sources.js'
 import {select,keys,topic,keep,hash,canonical,comparison} from './filter.js'
 import {summarize,failure} from './ai.js'
@@ -13,6 +16,10 @@ const date=t=>new Date(t).toISOString()
 const dayMs=86400000
 export const dayOf=t=>date(t+4*3600000).slice(0,10)
 
+async function savedReleases(db){
+  const row=await query(db,"SELECT json_extract(report,'$.releases') AS releases FROM issues WHERE json_type(report,'$.releases')='array' ORDER BY day DESC LIMIT 1").first()
+  return row?.releases?JSON.parse(row.releases):[]
+}
 export async function read(db,day) {
   const archive=await all(db,"SELECT i.day, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
   const latest=archive[0]?.day
@@ -25,7 +32,11 @@ export async function read(db,day) {
   const studio=(await all(db,'SELECT body FROM studio_posts WHERE day=? ORDER BY url',day)).map(i=>JSON.parse(i.body))
   const config=await sourceRules(db)
   const previous=await all(db,'SELECT day,body FROM cards WHERE day<? AND day>=? ORDER BY day DESC LIMIT 220',day,dayOf(Date.parse(day)-7*dayMs))
-  return {day,archive,latest,scout,studio,sourceRules:config,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,label:c.label,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
+  const releases=combineReleases(appleReleases,await savedReleases(db))
+  const platforms=(await all(db,`SELECT DISTINCT json_extract(l.value,'$.source') AS source FROM cards c,json_each(c.body,'$.links') l
+    UNION SELECT DISTINCT json_extract(l.value,'$.source') FROM studio_posts s,json_each(s.body,'$.links') l
+    UNION SELECT DISTINCT json_extract(p.value,'$.source') FROM issues i,json_each(i.report,'$.checks') p`)).map(r=>r.source).filter(Boolean)
+  return {day,archive,latest,scout,studio,releases,platforms,sourceRules:config,history:previous.map(r=>{const c=JSON.parse(r.body);return {day:r.day,topic:c.topic,label:c.label,links:c.links.map(({date,source,version,author})=>({date,source,version,author}))}}),cards:cards.sort((a,b)=>b.rank-a.rank || b.links[0].date.localeCompare(a.links[0].date)),report:JSON.parse(issue.report)}
 }
 
 export async function acquire(db,now,force) {
@@ -64,7 +75,10 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
   if(!token)return null
   try{
     const last=Object.fromEntries((await all(db,'SELECT * FROM sources')).map(s=>[s.name,s.last_ok]))
-    const [results,releaseInfo]=await Promise.all([load(env,now,last),load===collect?appleRelease().catch(()=>null):null])
+    const [results,releaseInfo,storeHistory]=await Promise.all([load(env,now,last),
+      load===collect?appleRelease().catch(()=>null):null,load===collect?fetchReleases().catch(()=>[]):[]])
+    const releases=combineReleases(appleReleases,await savedReleases(db),
+      releaseInfo?[{day:releaseInfo.date.slice(0,10),version:releaseInfo.version}]:[],storeHistory)
     const staged=await cache(db,now)
     const latestScans=staged.length?(await discovery(db)).history:[]
     for(const i of staged){
@@ -241,7 +255,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     for(const item of accepted)for(const k of keys(item))push('INSERT OR IGNORE INTO seen VALUES(?,?)',k,day)
     const patch=releaseInfo||(await query(db,"SELECT json_extract(report,'$.patch') AS patch FROM issues WHERE day<=? AND json_extract(report,'$.patch') IS NOT NULL ORDER BY day DESC LIMIT 1",day).first())?.patch
     const patchInfo=typeof patch==='string'?JSON.parse(patch):patch
-    const report={checked:date(now),checks,comparisons,patch:patchInfo,ai:aiStatus,added:accepted.filter(i=>!known.has(keys(i)[0])).length,pending:waiting.length,
+    const report={checked:date(now),checks,comparisons,releases,patch:patchInfo,ai:aiStatus,added:accepted.filter(i=>!known.has(keys(i)[0])).length,pending:waiting.length,
       complete:checks.every(c=>c.state==='ok') && aiStatus.state==='ok'}
     push('INSERT OR REPLACE INTO issues VALUES(?,?,?)',day,date(now),JSON.stringify(report))
     push('DELETE FROM seen WHERE day<?',dayOf(now-40*dayMs))

@@ -1,3 +1,4 @@
+import {concise} from './period.js'
 import {makeReader} from './reader.js'
 import {panels} from './panels.js'
 const $=selector=>document.querySelector(selector)
@@ -79,14 +80,17 @@ function card(c,index,{tools,meta,evidence,snippets,scopeLine,short,read,active}
       <div class="story-actions"><time datetime="${esc(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}</div>
     </div>
     ${flag||scopeLine||meta?'<div class="badges">'+flag+scopeLine+meta+'</div>':''}
+    ${short&&c.summary?'<p class="preview">'+esc(concise(c.summary))+'</p>':''}
     <div id="body-${index}" class="story-body${short?' short':''}"${short?' hidden':''}>
     ${c.summary?'<p>'+linkedSummary(c)+'</p>':''}
     ${c.previous?.length?`<details><summary>Ранее в выпуске</summary>${c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')}</details>`:''}
     ${evidence}${snippets}
+    </div>
     <div class="story-foot">
       <div class="by">${sourceList.map(badge).join('')}<span>${esc(sourceList.join(' · '))}${sourceList.length===1&&l.author!==l.source?' <i>·</i> '+esc(l.author):''}${multi&&sourceList.length===1&&c.links.some(s=>s.author!==l.author)?' и др.':''}</span></div>
       ${multi||l.reply&&l.thread&&l.thread!==l.url?`<button class="more" data-act="proof" data-n="${index}">${multi?refs(c.links.length):'Ветка и ответ'}${icon('next',15)}</button>`:ext(l.url,l.kind==='video'?'К видео':'Оригинал','more')}
     </div>
+    <div class="story-extra"${short?' hidden':''}>
     ${!multi&&c.kind!=='studio'?moments(l):''}
     ${!multi&&['chapters','gemini','transcript','description','excerpt'].includes(l.coverage)?'<div class="scope">'+coverage[l.coverage]+(l.updated?' · Дата обновления':'')+'</div>':''}
     </div>
@@ -99,14 +103,14 @@ function statusRows(full=false){
       ${full?`<small>${esc(s.detail||('Найдено за период: '+s.found))}${!ok&&s.lastOk?' · Последний успех '+long(s.lastOk):''}</small>`:''}</div>`
   }).join('')
 }
-const drawFeed=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast})
+const drawFeed=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate})
 function render(demos,initial){
   const {report:r,day,cards,archive}=data
   const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
   const visible=cards.filter(c=>c.label!=='title')
   $('#mode').innerHTML=icon('layers')+(demo?'К ленте':'Демо')
   $('#mode').href=demo?'/':'/?demo=1'
-  $('#mode').hidden=$('#download').hidden=demo&&location.port==='4173'
+  $('#mode').hidden=demo&&location.port==='4173'
   $('#refresh').hidden=demo
   $('#demoMark').hidden=!demo
   $('#demoMark').textContent=data.sample?'Демо · подборка':'Демо'
@@ -129,9 +133,6 @@ function modal(title,html){
 }
 const show=panels({modal,esc,ext,date,time,statusRows,entry,toast})
 function showSources(){return show('sources',data,demo)}
-function showArchive(){
-  modal('Архив выпусков',data.archive.map(a=>`<button class="archive-row" aria-pressed="${a.day===data.day&&$('#date').getAttribute('aria-pressed')==='true'}" data-day="${a.day}">${long(a.day)}${a.sample?' · подборка':''} <span>${topics(a.count)}</span>${icon('next')}</button>`).join('')+(demo?'':'<p><a href="/?demo=1">Открыть примеры выпусков ↗</a></p>'))
-}
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
   clearTimeout(timer);timer=setTimeout(()=>$('.toast').hidden=true,5500)
@@ -159,6 +160,8 @@ async function navigate(day){
     next.searchParams.delete('topic')
     next.searchParams.delete('panel')
     next.searchParams.delete('version')
+    next.searchParams.delete('from')
+    next.searchParams.delete('to')
     day?next.searchParams.set('day',day):next.searchParams.delete('day')
     history.replaceState(null,'',next)
     scrollTo({top:0})
@@ -196,7 +199,6 @@ $('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
 $('#searchToggle').innerHTML=icon('search',19)
 $('#searchClose').innerHTML=icon('close',18)
 $('.logo').onclick=e=>{e.preventDefault();navigate(null)}
-$('#date').onclick=$('#archive').onclick=()=>data&&showArchive()
 $('#sources').onclick=()=>data&&showSources()
 $('#close').innerHTML=icon('close',22)
 $('#close').onclick=()=>$('dialog').close()
@@ -207,6 +209,9 @@ document.addEventListener('click',e=>{
   if(el.classList.contains('fold')){
     const body=document.getElementById(el.getAttribute('aria-controls'))
     body.hidden=!body.hidden
+    const preview=body.parentElement.querySelector('.preview')
+    if(preview)preview.hidden=!body.hidden
+    body.parentElement.querySelector('.story-extra').hidden=body.hidden
     el.setAttribute('aria-expanded',String(!body.hidden))
     return
   }
@@ -221,7 +226,7 @@ document.addEventListener('click',e=>{
   }
 })
 button()
-try{await load(params.has('version')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
+try{await load(params.has('version')||params.has('from')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}
   if(saved&&!demo){

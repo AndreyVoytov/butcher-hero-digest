@@ -101,24 +101,6 @@ export function changes(c,history=[]){
   const sites=[...new Set(links.map(l=>l.source))].filter(s=>!previous.some(p=>p.source===s))
   return ['argument',sites.length?'Ещё на '+sites.join(', '):fresh.length?'Новых авторов · '+counts(fresh).authors:'Продолжение темы']
 }
-export function bundles(cards){
-  const by=new Map(),output=[]
-  for(const c of cards){
-    const l=c.links[0]
-    if(c.kind!=='video'||c.label==='report'||c.links.length!==1||!l.author||l.author===l.source||l.reply||c.previous?.length)continue
-    const id=l.channelId||l.source+'/'+norm(l.author)
-    if(!by.has(id))by.set(id,[])
-    by.get(id).push(c)
-  }
-  const map=new Map()
-  for(const group of by.values())if(group.length>=3)for(const c of group)map.set(c,group)
-  for(const c of cards){
-    const group=map.get(c)
-    if(!group)output.push(c)
-    else if(group[0]===c)output.push(group)
-  }
-  return output
-}
 export function patchDelta(cards,cutoff,hours,checked,coverageStart,site){
   const span=hours*3600000,seen=new Set(),periods=[[],[]],topics=new Map()
   for(const c of cards)for(const l of c.links){

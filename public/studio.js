@@ -24,22 +24,7 @@ export function parseRules(input){
   }
   return out
 }
-export function versions(l){
-  const found=new Set()
-  const clean=String(l.version||'').replace(/^v/i,'').trim()
-  if(/^\d{1,3}(?:\.\d{1,3}){1,3}$/.test(clean))found.add(clean)
-  // Use explicit release references only. Currency amounts and time codes are not versions.
-  const chapters=l.authorChapters||(l.coverage!=='gemini'?l.chapters:null)||[]
-  const text=[l.title,l.excerpt,l.citation,...chapters.map(ch=>ch.title)].join(' ')
-  for(const m of text.matchAll(/(?:^|[^\p{L}\d])(?:v(?:er(?:sion)?)?\.?|верси[яиюей]+|патч[аеу]?|обновлени[еяию]|patch|update|butcher hero)\s*[:№-]?\s*v?(\d{1,2}\.\d{1,2}(?:\.\d{1,3}){0,2})(?!\d|\.\d)/giu))found.add(m[1])
-  return [...found]
-}
-export function versionChapter(link,version){
-  if(!version||versions({...link,chapters:[],authorChapters:[]}).includes(version))return null
-  const chapters=link.authorChapters||(link.coverage!=='gemini'?link.chapters:null)||[]
-  return chapters.find(c=>versions({title:c.title}).includes(version))||null
-}
-export const versionsFor=cards=>[...new Set(cards.flatMap(c=>c.links.flatMap(versions)))].sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
+export const platforms=['App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','X','YouTube']
 export const kindLabels={discussion:'Обсуждения',guide:'Гайды',video:'Видео',review:'Отзывы',article:'Статьи',summary:'Выжимки',studio:'Наши источники'}
 export function splitSources(cards,config){
   const list=[]
@@ -53,9 +38,9 @@ export function splitSources(cards,config){
   }
   return list
 }
-export function fits(c,types,sites,version){
+export function fits(c,types,sites){
   const own=c.kind==='studio'
   if(own&&!types.includes('studio'))return false
   if(types.length&&!types.includes(c.kind))return false
-  return c.links.some(l=>(!sites.length||sites.includes(l.source))&&(!version||versions(l).includes(version)))
+  return !sites.length||c.links.some(l=>sites.includes(l.source))
 }

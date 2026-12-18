@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {bundles,changes,counts,matches,selectLeads,patchDelta,queryPlan} from '../public/insights.js'
+import {changes,counts,matches,selectLeads,patchDelta,queryPlan} from '../public/insights.js'
 import {appleRelease,refreshEvidence} from '../src/evidence.js'
 import {summarize} from '../src/ai.js'
 import {feedVideos} from '../src/sources.js'
 
-const snapshot=JSON.parse(readFileSync(new URL('../public/demo.json',import.meta.url)))[0]
+const snapshot=JSON.parse(readFileSync(new URL('../public/demo.json',import.meta.url))).find(b=>b.day==='2026-12-16')
 const cards=snapshot.cards.filter(c=>c.label!=='title')
 const l={author:'Tester',source:'App Store',kind:'review',date:'2026-12-10T04:00Z',url:'https://example.com/1',version:'2.1.3',coverage:'full',title:'Butcher Hero'}
 test('Главное — три разные темы, одна площадка для группы из 23 отзывов',()=>{
@@ -18,13 +18,6 @@ test('Главное — три разные темы, одна площадка
   assert.equal(counts([...links,...links]).authors,counts(links).authors)
   assert.equal(links.filter(l=>l.excerpt).length,23)
   assert.equal(selectLeads([]).length,0)
-})
-test('Серии видео не поглощают сигнал об ошибке',()=>{
-  const list=bundles(cards)
-  const v=list.find(g=>Array.isArray(g)&&g[0].links[0].author==='Vexori_Shorts')
-  assert.equal(v.length,7)
-  assert(list.some(i=>i.label==='report'&&i.links[0].author==='Vexori_Shorts'))
-  assert.equal(list.flat().length,cards.length)
 })
 test('Варианты языков и формы терминов находятся в заголовке, оригинале и главах',()=>{
   assert(matches({links:[{title:'Blacksmith guide'}]},'кузница'))

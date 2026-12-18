@@ -25,6 +25,7 @@
     <div id="datebar" aria-label="Группировка выпуска">
       <button id="date" aria-haspopup="dialog">Дата выпуска</button>
       <button id="version" aria-haspopup="dialog">Версия игры</button>
+      <button id="bolt" aria-label="Краткий режим" aria-pressed="false" title="Показать краткие тексты"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg></button>
     </div>
   </header>
   <section aria-label="Материалы">
@@ -42,7 +43,6 @@
     <div id="headlines"></div>
     <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
   </section>
-  <footer><span>Butcher pulse · Мониторинг Butcher Hero</span><a id="download" href="/source.zip">Исходный код ↗</a></footer>
 </main>
 <dialog id="mainDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button aria-label="Закрыть" id="close"></button></div><div id="content"></div></dialog>
 <dialog id="options" aria-labelledby="optionsTitle">
@@ -57,7 +57,7 @@
     <section class="setting-group">
       <label>Моя лента<select id="library"><option value="issue">Весь выпуск</option><option value="unread">Непрочитанные</option><option value="saved">Закладки</option><option value="hidden">Скрытые</option><option value="review">Ошибки выжимки</option></select></label>
       <button id="density"></button>
-      <button id="archive">Архив по датам</button>
+      <button id="archive">Выбрать дату</button>
       <button data-open="analysis">Разбор выпуска</button>
       <button class="patch-card" data-act="patch">Реакция на патч</button>
       <a id="mode" href="/?demo=1">Демо</a>
