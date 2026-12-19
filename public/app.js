@@ -141,7 +141,7 @@ function statusRows(full=false,report=data.report){
       ${full?`<small>${esc(s.detail||('Найдено за период: '+s.found))}${!ok&&s.lastOk?' · Последний успех '+long(s.lastOk):''}</small>`:''}</div>`
   }).join('')
 }
-const drawFeed=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
+const reader=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
 function render(demos,initial){
   const {report:r,day,cards,archive}=data
   const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
@@ -155,7 +155,7 @@ function render(demos,initial){
   const missing=cards.length-visible.length
   $('#sidebar').innerHTML='<p>'+ (demo?'Снимок':'Проверка')+' · '+date(r.checked)+', '+time(r.checked)+' · '+n+' из '+count+
     (missing?' · Только заголовок — '+missing:'')+'</p><div class="rows">'+statusRows()+'</div>'
-  return drawFeed(data,demos,initial)
+  return reader.render(data,demos,initial)
 }
 function modal(title,html){
   $('#options').close()
@@ -170,11 +170,12 @@ function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
   clearTimeout(timer);timer=setTimeout(()=>$('.toast').hidden=true,5500)
 }
-async function load(day,initial=false){
+async function load(day,initial=false,signal){
   const url=demo?'/demo.json':'/api/digest'+(day?'?day='+encodeURIComponent(day):'')
-  const result=await fetch(url)
+  const result=await fetch(url,{signal})
   if(!result.ok)throw Error(result.status===404?'Выпуск не найден':'Нет связи с сервером')
   const body=await result.json()
+  signal?.throwIfAborted()
   if(demo){
     const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,sample:i.sample}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
@@ -185,10 +186,10 @@ async function load(day,initial=false){
   }
   await render(demo?body:null,initial)
 }
-async function navigate(day){
-  $('dialog').close()
-  try{
-    await load(day)
+function navigate(day){
+  return reader.transition({day:day||data?.archive[0]?.day},async signal=>{
+    await load(day,false,signal)
+    signal.throwIfAborted()
     const next=new URL(location.href)
     next.searchParams.delete('topic')
     next.searchParams.delete('panel')
@@ -197,8 +198,7 @@ async function navigate(day){
     next.searchParams.delete('to')
     day?next.searchParams.set('day',day):next.searchParams.delete('day')
     history.replaceState(null,'',next)
-    scrollTo({top:0})
-  }catch(e){toast(e.message)}
+  })
 }
 function button(){
   $('#refresh').disabled=busy
@@ -267,27 +267,31 @@ document.addEventListener('click',e=>{
 })
 button()
 const mast=$('#mast'),peek=$('#filterPeek'),tools=$('#tools')
-let lastY=0
+let scrollOrigin=0
 function foldFilters(fold){
-  tools.hidden=fold
-  peek.hidden=!fold
-  peek.setAttribute('aria-expanded',String(!fold))
+  if(tools.hidden===fold)return
   if(fold){
+    // Reserve the full toolbar before hiding it, even at the bottom of the page.
+    mast.style.setProperty('--tools-height',tools.getBoundingClientRect().height+'px')
     const count=document.querySelectorAll('.pick.applied').length+Number(!!$('#query').value)
     peek.innerHTML=icon('sliders',17)+'Фильтры'+(count?' · '+count:'')+icon('down',15)
     peek.classList.toggle('active',!!count)
   }
+  tools.hidden=fold
+  peek.hidden=!fold
+  peek.setAttribute('aria-expanded',String(!fold))
+  scrollOrigin=scrollY
 }
-peek.onclick=()=>{foldFilters(false);lastY=scrollY;$('#searchToggle').focus({preventScroll:true})}
+peek.onclick=()=>{foldFilters(false);$('#searchToggle').focus({preventScroll:true})}
 new ResizeObserver(()=>document.documentElement.style.setProperty('--mast-height',mast.offsetHeight+'px')).observe(mast)
 window.addEventListener('scroll',()=>{
   const y=Math.max(0,scrollY)
-  if(y<32||lastY-y>20){
-    if(tools.hidden)foldFilters(false)
-    lastY=y
-  }else if(y-lastY>24){
-    if(y>95&&!tools.hidden&&!document.querySelector('.pick-list:not([hidden]),dialog[open]')&&document.activeElement!==$('#query'))foldFilters(true)
-    lastY=y
+  if(tools.hidden){
+    scrollOrigin=Math.max(scrollOrigin,y)
+    if(y<32||scrollOrigin-y>=56)foldFilters(false)
+  }else{
+    scrollOrigin=Math.min(scrollOrigin,y)
+    if(y>95&&y-scrollOrigin>=56&&!document.querySelector('.pick-list:not([hidden]),dialog[open]')&&document.activeElement!==$('#query'))foldFilters(true)
   }
 },{passive:true})
 try{await load(params.has('version')||params.has('from')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){

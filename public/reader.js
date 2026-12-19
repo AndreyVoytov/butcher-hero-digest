@@ -53,6 +53,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
       if(loadId===token)all=found
       return found
     }catch{
+      if(loadId!==token)return issue
       fetching=null
       toast('Архив недоступен. Показаны материалы открытого выпуска.')
       return issue
@@ -95,18 +96,50 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     history.replaceState(null,'',url)
     scrollTo(0,0);paint()
   })
+  let pending
+  const selection=()=>pending||{range,day:data?.day}
   function caption(){
-    const global=!range&&(search||['saved','hidden','review'].includes(scope))
+    const {range:period,day}=selection()
+    const selectedVersion=period?.version
+    const global=!pending&&!period&&(search||['saved','hidden','review'].includes(scope))
     const picker=(id,active,kind,title)=>{
       const el=$(id)
       el.setAttribute('aria-pressed',String(active))
       el.innerHTML=icon(kind,16)+'<span>'+esc(title)+'</span>'+icon(active?'check':'down',15)
     }
-    picker('#date',!version,'calendar',range?periodText(range):global?'Все выпуски':long(data.day))
-    picker('#version',!!version,'layers',version?'Версия '+version:'Версия игры')
+    picker('#date',!selectedVersion,'calendar',period?periodText(period):global?'Все выпуски':day?long(day):'Дата выпуска')
+    picker('#version',!!selectedVersion,'layers',selectedVersion?'Версия '+selectedVersion:'Версия игры')
     $('#bolt').setAttribute('aria-pressed',String(prefs.short))
     $('#bolt').title=prefs.short?'Показать полные тексты':'Показать краткие тексты'
-    $('#datebar').classList.toggle('period',!!range)
+    $('#datebar').classList.toggle('period',!!period)
+  }
+  // Keep the last complete view available until its replacement succeeds.
+  async function transition(next,commit){
+    pending?.controller.abort()
+    const controller=new AbortController()
+    pending={...next,controller}
+    clearTimeout(delay)
+    $('dialog').close()
+    caption()
+    scrollTo(0,0)
+    $('#notice').hidden=true
+    $('#results').replaceChildren()
+    const feed=$('#feed')
+    feed.classList.remove('arrived')
+    feed.setAttribute('aria-busy','true')
+    feed.innerHTML='<div class="feed-loader" role="status" aria-label="Загружаем выпуск"><span></span></div>'
+    try{
+      await commit(controller.signal)
+    }catch(error){
+      if(!controller.signal.aborted)toast(error.message)
+    }finally{
+      if(!controller.signal.aborted){
+        pending=null
+        if(data)paint()
+        feed.removeAttribute('aria-busy')
+        feed.classList.add('arrived')
+      }
+    }
   }
   async function choosePeriod(next,initial=false){
     if(!next||!validDay(next.from)||!validDay(next.to)||next.from>next.to){
@@ -115,13 +148,13 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
     if(!initial&&!next.version&&next.from===next.to)return navigate(next.from)
     const token=loadId
-    await archive()
-    if(token!==loadId||!all)return
-    version=next.version||''
-    range=next
-    if(!initial){
+    const apply=async signal=>{
+      await archive()
+      if(token!==loadId||signal?.aborted||!all)return
+      version=next.version||''
+      range=next
+      if(initial)return
       reset(true)
-      $('dialog').close()
       const url=new URL(location.href)
       for(const key of ['day','topic','panel','version','from','to'])url.searchParams.delete(key)
       if(version)url.searchParams.set('version',version)
@@ -130,20 +163,20 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         url.searchParams.set('to',range.to)
       }
       history.replaceState(null,'',url)
-      scrollTo(0,0)
-      paint()
     }
+    return initial?apply():transition({range:next},apply)
   }
   $('#date').onclick=$('#archive').onclick=()=>{
     if(!data)return
-    openDates({archive:data.archive,range,day:data.day,modal,icon,long,topics,choose:choosePeriod})
+    const {range,day}=selection()
+    openDates({archive:data.archive,range,day,modal,icon,long,topics,choose:choosePeriod})
   }
   $('#version').onclick=()=>{
     if(!data)return
     modal('Версия игры','<p class="period-help">По датам выпусков дайджеста. История версий из '+ext('https://apps.apple.com/us/app/id6757722046','App Store США')+'.</p>'+
       releasePeriods.map(v=>{
         const count=data.archive.filter(a=>inPeriod(a.day,v)&&!a.sample).reduce((s,a)=>s+a.count,0)
-        return '<button class="archive-row release-row" aria-pressed="'+(version===v.version)+'" data-version="'+esc(v.version)+'"><b>'+esc(v.version)+'</b><small>'+periodText(v)+'</small><span>'+topics(count)+'</span></button>'
+        return '<button class="archive-row release-row" aria-pressed="'+(selection().range?.version===v.version)+'" data-version="'+esc(v.version)+'"><b>'+esc(v.version)+'</b><small>'+periodText(v)+'</small><span>'+topics(count)+'</span></button>'
       }).join(''))
   }
   $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,apply:(next,server=false)=>{
@@ -157,7 +190,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
   function paint(){
     caption()
     const global=range||search||['saved','hidden','review'].includes(scope)
-    notice(range,!!global)
+    if(!pending)notice(range,!!global)
     const pool=splitSources((global&&all?all:issue).filter(c=>inPeriod(c.day,range)),sourceConfig())
     const plan=queryPlan(search,pool,data.report)
     const list=pool.filter(c=>{
@@ -175,6 +208,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     byType.studio=studio.length
     byType.summary=leads.length
     typePick(kindLabels,types,byType)
+    if(pending)return
     $('#library').value=scope
     $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
     $('#density').setAttribute('aria-pressed',String(prefs.short))
@@ -342,7 +376,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     paint()
     toast(act==='save'?(bookmark(c)?'В закладках':'Закладка удалена'):act==='irrelevant'||act==='hide'?'Карточка перемещена в скрытые':act==='restore'?'Карточка возвращена':'Отметка сохранена в браузере')
   })
-  return async function render(body,demos,initial){
+  async function render(body,demos,initial){
     data=body;reset(!initial);loadId++
     fetching=null;all=null
     version='';range=null
@@ -360,8 +394,9 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     if(initial&&params.has('version'))await choosePeriod(releasePeriods.find(v=>v.version===params.get('version')),true)
     else if(initial&&params.has('from'))await choosePeriod({from:params.get('from'),to:params.get('to')},true)
     if(initial&&current()&&!range)pinned=data.day+'/'+current()
-    paint()
-    if(pinned)jump(current())
+    if(!pending)paint()
+    if(pinned&&!pending)jump(current())
     if(initial)await restore()
   }
+  return {render,transition}
 }

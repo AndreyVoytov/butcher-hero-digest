@@ -2,12 +2,22 @@
 .wrap{width:min(784px,calc(100% - 24px))}
 :root{--accent:#cef2a8;--selection:#c9f8a012;--mast-height:214px}
 html{overflow-anchor:none;scroll-padding-top:calc(var(--mast-height) + 10px)}
-#mast{position:sticky;top:0;z-index:15;background:var(--bg);border:0;overflow-anchor:none}
+@media(min-width:651px){html{scrollbar-gutter:stable}}
+.feed-loader{min-height:clamp(110px,34vh,320px);display:grid;place-items:center;animation:fade-feed .15s ease-out}
+.feed-loader span{width:30px;height:30px;border:2px solid #d6dfed26;border-top-color:var(--accent);border-radius:50%;animation:turn .75s linear infinite}
+#feed.arrived{animation:fade-feed .18s ease-out}
+@keyframes fade-feed{from{opacity:0}to{opacity:1}}
+:where(a,button,label,summary,input,select){-webkit-tap-highlight-color:transparent}
+button,.pick-list label,summary{-webkit-user-select:none;user-select:none}
+:where(button,input[type=checkbox]):focus:not(:focus-visible){outline:none}
+:focus-visible{outline-color:var(--accent)}
+#mast{--peek-height:42px;position:sticky;top:0;z-index:15;background:var(--bg);border:0;overflow-anchor:none}
 .hero{padding:0;margin:0;border:0;border-radius:0;background:#171719;box-shadow:inset 0 -1px #ffffff13}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#151518fa 3%,#17171bc9 42%,#12121444 68%,#141416bd 96%),url(cover.webp) center 43%/cover no-repeat;filter:grayscale(1);opacity:.82}
 .banner{padding:10px 0 12px}
-#mast .filter-area{display:flow-root}
-#filterPeek{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:34px;margin:0 0 8px;color:#b6b7c6;font-size:12px;border-bottom:1px solid var(--line)}
+#mast .filter-area,#tools{display:flow-root}
+#mast:has(#tools[hidden]){margin-bottom:calc(var(--tools-height) - var(--peek-height))}
+#filterPeek{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:calc(var(--peek-height) - 8px);margin:0 0 8px;color:#b6b7c6;font-size:12px;border-bottom:1px solid var(--line)}
 #filterPeek:hover,#filterPeek.active{color:var(--accent)}
 .results-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
 .results-line b{white-space:nowrap;font-size:12px;color:var(--muted)}
@@ -55,16 +65,22 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 .pick-list>div:first-child button,#serverRules{font-size:12px;color:#e4e6ed}
 .pick-list>div:first-child button:disabled{color:var(--muted);cursor:default}
 .pick-list label{cursor:pointer;padding:9px;border-radius:8px;gap:10px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.pick-list label:hover,.setting-group>*:hover{background:#ffffff0a}
-.pick-list input{accent-color:var(--accent);width:17px;height:17px;margin:0;flex:none;cursor:pointer}
-.pick-list label:has(:checked){color:var(--accent);background:var(--selection)}
+.setting-group>*:hover{background:#ffffff0a}
+.pick-list input{appearance:none;display:grid;place-items:center;width:17px;height:17px;flex:none;margin:0;cursor:pointer;background:#393942;border:1px solid #787884;border-radius:4px;accent-color:var(--accent)}
+.pick-list input:is(:checked,:indeterminate){background:var(--accent);border-color:var(--accent)}
+.pick-list input:checked::before{content:"";width:8px;height:4px;border:solid #22291b;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.pick-list input:indeterminate::before{content:"";width:9px;height:2px;background:#22291b}
+.pick-list label:hover input{border-color:#e3f9cd}
+@media(forced-colors:active){
+ .pick-list input{appearance:auto}
+ .pick-list input::before{display:none}
+}
 .pick-list .option{display:flex;align-items:center}
 .pick-list .option label{flex:1;min-width:0}
 .option [data-only]{width:32px;height:35px;display:grid;place-items:center;color:#aaaabb;flex:none;cursor:pointer}
 .option [data-only]:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--accent)}
 .option [data-only]:hover svg{fill:var(--selection)}
 .option [data-only][aria-pressed=true] svg{fill:currentColor}
-.pick-list:not(.implicit) label:has(input:checked) .type-count{color:var(--accent)}
 .pick-list small{font-size:12px;padding:8px 9px 5px}
 .story{padding:20px 24px 12px;--tone:#bdbecd;scroll-margin-top:12px}
 .story[data-signal=bug]{--tone:#ffa975}
@@ -179,7 +195,8 @@ img.brand{object-fit:contain;border-radius:5px;background:none;vertical-align:mi
  .pick{width:calc((100% - 49px)/2);font-size:11.5px}
  .pick-list.edge{left:-42px}
 }
-main.wrap{padding-bottom:25px}
+/* Keep the search summary's top margin separate from the sticky header. */
+main.wrap{display:flow-root;padding-bottom:25px}
 #datebar button#bolt{padding:0;min-width:40px;width:40px;align-self:stretch}
 #datebar #bolt svg{display:block}
 #datebar #bolt[aria-pressed=true] svg{fill:currentColor}
@@ -189,12 +206,7 @@ main.wrap{padding-bottom:25px}
 .pick-list label>svg{opacity:.82}
 .pick-list .type-count{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:#a2a2b5}
 #types-list label{font-size:13px;padding-block:8px;gap:8px}
-#types-list label:has(input:checked):hover{background:#ffffff13}
 .pick-list>div:first-child button{padding:8px 0}
-.pick-list>div:first-child label:has(:checked){background:none;color:#fff}
-.pick-list.implicit input:checked{accent-color:#777885;opacity:.85}
-.pick-list.implicit label:has(:checked){background:transparent;color:#e1e0eb}
-.pick-list.implicit label:has(:checked):hover{background:#ffffff09}
 #content .archive-row{font-size:15px;border-bottom:1px solid #ffffff0c;padding:14px 10px;line-height:1.4}
 #content .archive-row span{color:#777789;font-size:13px;font-weight:500;white-space:nowrap}
 #content .archive-row:hover{background:#ffffff06;border-radius:8px}

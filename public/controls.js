@@ -15,19 +15,28 @@ export function pickList(root,label,icon,esc,change){
     }
   }
   open.onclick=()=>toggle(panel.hidden)
-  clear.onclick=()=>{toggle(false);change([]);open.focus()}
-  let defaults=[]
+  let defaults=[],selection=[],prior=null
+  const apply=values=>{prior=null;change(values)}
+  clear.onclick=()=>{toggle(false);apply([]);open.focus()}
   panel.onchange=e=>{
     if(e.target.hasAttribute('data-all')){
       for(const input of panel.querySelectorAll('input[value]'))if(defaults.includes(input.value))input.checked=e.target.checked
     }
     const chosen=[...panel.querySelectorAll('input[value]:checked')].map(i=>i.value)
-    change(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen.length?chosen:['none'])
+    apply(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen.length?chosen:['none'])
   }
   panel.onclick=e=>{
     const only=e.target.closest('[data-only]')
-    if(only){change([only.dataset.only]);return}
-    if(e.target.closest('[data-clear]')){change([]);panel.querySelector('[data-all]').focus({preventScroll:true})}
+    if(only){
+      const key=only.dataset.only
+      if(selection.length===1&&selection[0]===key)apply(prior?.values||[])
+      else{
+        prior={key,values:selection}
+        change([key])
+      }
+      return
+    }
+    if(e.target.closest('[data-clear]')){apply([]);panel.querySelector('[data-all]').focus({preventScroll:true})}
   }
   document.addEventListener('click',e=>{if(!root.contains(e.target))toggle(false)})
   root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))toggle(false)})
@@ -38,6 +47,8 @@ export function pickList(root,label,icon,esc,change){
   let signature=''
   return (options,selected,counts)=>{
     defaults=Object.keys(options).filter(key=>root.id!=='types'||!['studio','summary'].includes(key))
+    selection=[...selected]
+    if(prior&&(selected.length!==1||selected[0]!==prior.key||prior.values.some(k=>k!=='none'&&!Object.hasOwn(options,k))))prior=null
     const active=selected.length>0
     panel.classList.toggle('implicit',!active)
     const names=selected.map(key=>options[key]||label+': нет')
@@ -56,12 +67,18 @@ export function pickList(root,label,icon,esc,change){
           '<div class="option"><label><input type="checkbox" value="'+esc(key)+'">'+
           (counts&&Object.hasOwn(counts,key)?icon(key,18):'')+'<span>'+esc(name)+'</span>'+
           (counts&&Object.hasOwn(counts,key)?'<span class="type-count" data-count="'+esc(key)+'"></span>':'')+'</label>'+
-          '<button type="button" data-only="'+esc(key)+'" aria-label="Оставить только '+esc(name)+'" title="Оставить только '+esc(name)+'">'+icon('filter',15)+'</button></div>').join('')
+          '<button type="button" data-only="'+esc(key)+'">'+icon('filter',15)+'</button></div>').join('')
     }
     panel.querySelector('[data-clear]').disabled=!active
     for(const el of panel.querySelectorAll('[data-count]'))el.textContent=counts[el.dataset.count]
     const chosen=active?selected:defaults
-    for(const btn of panel.querySelectorAll('[data-only]'))btn.setAttribute('aria-pressed',String(active&&chosen.length===1&&chosen[0]===btn.dataset.only))
+    for(const btn of panel.querySelectorAll('[data-only]')){
+      const key=btn.dataset.only
+      const pressed=active&&chosen.length===1&&chosen[0]===key
+      btn.setAttribute('aria-pressed',String(pressed))
+      btn.title=pressed?(prior?'Вернуть предыдущий выбор':'Сбросить фильтр'):'Оставить только '+options[key]
+      btn.setAttribute('aria-label',btn.title)
+    }
     const all=panel.querySelector('[data-all]')
     all.checked=defaults.every(k=>chosen.includes(k))
     all.indeterminate=!all.checked&&defaults.some(k=>chosen.includes(k))
