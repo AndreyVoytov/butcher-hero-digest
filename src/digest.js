@@ -21,7 +21,13 @@ async function savedReleases(db){
   return row?.releases?JSON.parse(row.releases):[]
 }
 export async function read(db,day) {
-  const archive=await all(db,"SELECT i.day, json_extract(i.report,'$.complete') AS complete, i.checked, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
+  const archive=await all(db,"SELECT i.day, i.report, json_extract(i.report,'$.complete') AS complete, i.checked, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
+  for(const row of archive){
+    const {checks,ai}=JSON.parse(row.report)
+    row.failed=checks.filter(c=>c.state!=='ok').map(({source,detail})=>({source,detail}))
+    row.aiProblem=ai?.state!=='ok'?ai?.detail||'Обработка ИИ не завершена':''
+    delete row.report
+  }
   const latest=archive[0]?.day
   day ||=latest
   if(!day)return {archive,cards:[],report:null}
@@ -170,7 +176,8 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       if(state==='ok')push('INSERT OR REPLACE INTO sources VALUES(?,?)',source,date(now))
       return {source,state,detail,found:items.filter(i=>keep(i,config)).length,lastOk:state==='ok'?date(now):last[source]}
     })
-    const quota=await query(db,'SELECT calls FROM budget WHERE day=?',day).first()
+    const budgetDay=(env.TEXT_BUDGET||'')+day
+    const quota=await query(db,'SELECT calls FROM budget WHERE day=?',budgetDay).first()
     let calls=quota?.calls||0
     const aiStatus={state:'ok',processed:0,detail:'',videos:0}
     try{
@@ -204,7 +211,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       try{
         if(!aiStatus.provider)throw Error('config')
         if(calls>=rules.maxCalls)throw Error('quota')
-        await query(db,'INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1',day).run()
+        await query(db,'INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1',budgetDay).run()
         calls++
         const summaries=await ai(env,batch.map(g=>{
           const old=prior.get(g.id)

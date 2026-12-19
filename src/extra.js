@@ -49,11 +49,11 @@ export async function comments(video,key){
   }
   return rows
 }
-export async function fanSite(host,path,since,inspect){
+export async function fanSite(host,path,since,inspect,until=Infinity){
   const xml=await get('https://'+host+path)
   const urls=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([,row])=>({url:tag(row,'loc'),date:Date.parse(tag(row,'lastmod'))}))
   if(!urls.length)throw Error('Изменился формат карты сайта')
-  const fresh=urls.filter(r=>r.date>=since&&r.url.startsWith('https://'+host+'/')&&/guide|boss|news|blog|build|chest|patch|event/.test(r.url)).sort((a,b)=>b.date-a.date)
+  const fresh=urls.filter(r=>r.date>=since&&r.date<=until&&r.url.startsWith('https://'+host+'/')&&/guide|boss|news|blog|build|chest|patch|event/.test(r.url)).sort((a,b)=>b.date-a.date)
   const rows=[]
   for(const {url,date} of fresh.slice(0,2)){
     const html=await get(url)

@@ -10,7 +10,7 @@ const iso = n => new Date(n).toISOString()
 const valid = (v,msg='Изменился формат ответа')=>{if(!v) throw Error(msg);return v}
 const day=86400000
 export async function get(url,headers={}) {
-  const r=await fetch(url,{signal:AbortSignal.timeout(10500),headers:{'user-agent':'BHCommunityDigest/1.0 (independent game digest)','accept-language':'en-US,en;q=0.8',...headers}})
+  const r=await fetch(url,{redirect:Object.keys(headers).some(k=>/authorization|key/i.test(k))?'error':'follow',signal:AbortSignal.timeout(10500),headers:{'user-agent':'BHCommunityDigest/1.0 (independent game digest)','accept-language':'en-US,en;q=0.8',...headers}})
   if(!r.ok) {r.body?.cancel();throw Error('HTTP '+r.status)}
   const text=await r.text()
   valid(text && text.length<5e6)
@@ -76,9 +76,9 @@ export function rssItems(xml) {
     text:plain(tag(item,'description'))
   }))
 }
-async function checkApp({since,note}) {
+async function checkApp({since,until,note}) {
   const items=rssItems(await get('https://www.check-app.de/feed/?s=butcher+hero'))
-  return Promise.all(items.filter(i=>Date.parse(i.date)>=since && keep(i)).slice(0,5).map(async i=>{
+  return Promise.all(items.filter(i=>Date.parse(i.date)>=since && Date.parse(i.date)<=until && keep(i)).slice(0,5).map(async i=>{
     let text=i.text,coverage='excerpt'
     try{
       valid(new URL(i.url).hostname==='www.check-app.de')
@@ -88,10 +88,11 @@ async function checkApp({since,note}) {
     return {...i,kind:'guide',text,coverage}
   }))
 }
-export async function news({now,note}) {
+export async function news({now,note,range,since,until}) {
   return parts(['en-US','ru-RU'],async lang=>{
     const [l,c]=lang.split('-')
-    const q=enc('('+watch.news+') when:7d')
+    const when=range?'after:'+iso(since).slice(0,10)+' before:'+iso(until+day).slice(0,10):'when:7d'
+    const q=enc('('+watch.news+') '+when)
     const xml=await get('https://news.google.com/rss/search?q='+q+'&hl='+lang+'&gl='+c+'&ceid='+c+':'+l)
     return rssItems(xml).map(i=>({...i,kind:'article',text:'',coverage:'title',origin:i.domain}))
   },note)
@@ -143,10 +144,18 @@ export function tweets(data) {
       repost:refs.some(r=>r.type==='retweeted'),scoped:/butcher[\s-]*hero|hook.?n.?chew/i.test(parent?.text||'')}
   })
 }
-async function xSearch({env,note,now}) {
+async function xSearch({env,note,now,range,since,until}) {
   if(!env.X_BEARER_TOKEN) throw Error('Прямой поиск отключён без ключа X API')
+  const window={}
+  if(range){
+    const oldest=now-7*day+60000
+    if(until<oldest)throw Error('Нет доступа к X за пределами последних 7 дней')
+    if(since<oldest)note('Доступны только последние 7 дней')
+    window.start_time=iso(Math.max(since,oldest))
+    if(until<now-30000)window.end_time=iso(until+1)
+  }
   const search=async q=>tweets(await json('https://api.x.com/2/tweets/search/recent?'+new URLSearchParams({
-    query:q,'tweet.fields':'author_id,created_at,conversation_id,referenced_tweets',
+    ...window,query:q,'tweet.fields':'author_id,created_at,conversation_id,referenced_tweets',
     expansions:'author_id,referenced_tweets.id,referenced_tweets.id.author_id','user.fields':'username',max_results:'50'
   }),{Authorization:'Bearer '+env.X_BEARER_TOKEN}))
   const rows=await search(watch.x)
@@ -191,11 +200,11 @@ export function feedVideos(xml,include=keep){
     return include(item)?[item]:[]
   })
 }
-async function youtube({env,since,now,note}) {
+async function youtube({env,since,now,note,until}) {
   if(!env.YOUTUBE_KEY) {
     const rows=await parts(['Butcher Hero','Hook n Chew RPG'],async q=>
       ytPublic(await get('https://www.youtube.com/results?hl=en&gl=US&sp=CAISBAgDEAE%3D&search_query='+enc(q)),now),note)
-    const hits=[...new Map(rows.filter(i=>keep(i,{domains:[],accounts:[],originals:[]}) && Date.parse(i.date)>=since).map(i=>[i.url,i])).values()]
+    const hits=[...new Map(rows.filter(i=>keep(i,{domains:[],accounts:[],originals:[]}) && Date.parse(i.date)>=since&&Date.parse(i.date)<=until).map(i=>[i.url,i])).values()]
       .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)
     return Promise.all(hits.map(async item=>{
       try {
@@ -205,7 +214,7 @@ async function youtube({env,since,now,note}) {
     }))
   }
   return parts(watch.youtube,async q=>{
-    const params=new URLSearchParams({part:'snippet',type:'video',order:'date',q,publishedAfter:iso(since),maxResults:'20'})
+    const params=new URLSearchParams({part:'snippet',type:'video',order:'date',q,publishedAfter:iso(since),publishedBefore:iso(until+1),maxResults:'20'})
     const headers={'X-Goog-Api-Key':env.YOUTUBE_KEY}
     const hits=await json('https://www.googleapis.com/youtube/v3/search?'+params,headers)
     if(!hits.items.length) return []
@@ -239,18 +248,19 @@ async function wiki({since,note,now}){
     return [{url,date:iso(stamp),title:valid(title),author:'Butcher Hero Wiki',scoped:true,kind:'guide',text:sampleText(valid(text)),coverage:'excerpt',updated:true}]
   },note)
 }
-const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
+export const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
 export function reason(e){
   return e?.name==='TimeoutError'?'Время ожидания истекло':
     /^(HTTP \d+|Нужен |Прямой |Нет |Изменился )/.test(e.message)?e.message.slice(0,80):'Не удалось получить данные'
 }
-export async function collect(env,now,history={},sources=adapters) {
+export async function collect(env,now,history={},sources=adapters,range=null) {
   return Promise.all(Object.entries(sources).map(async ([source,fn])=>{
-    const since=Math.max(now-rules.days*day,Date.parse(history[source]||'')-2*day||0)
+    const until=range?Math.min(now+60000,Date.parse(range.to+'T00:00:00+04:00')+day-1):now+60000
+    const since=range?Date.parse(range.from+'T00:00:00+04:00'):Math.max(now-rules.days*day,Date.parse(history[source]||'')-2*day||0)
     let detail=''
     try {
-      const rows=await fn({env,since,now,note:s=>{detail=s}})
-      const items=rows.filter(i=>Date.parse(i.date)>=since && Date.parse(i.date)<=now+60000 && canonical(i.url))
+      const rows=await fn({env,since,until,range,now,note:s=>{detail=s}})
+      const items=rows.filter(i=>Date.parse(i.date)>=since && Date.parse(i.date)<=until && canonical(i.url))
         .map(i=>({...i,source,title:(i.title||'').slice(0,200),author:(i.author||source).slice(0,90),
           text:(i.text||'').slice(0,5600),coverage:i.text?i.coverage||'full':'title'}))
       return {source,state:detail?'partial':'ok',detail,items}

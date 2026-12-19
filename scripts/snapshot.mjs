@@ -3,20 +3,15 @@ const base=process.env.BASE_URL||'https://butcher-hero-digest.andreyvoytov.worke
 const resp=await fetch(new URL('/api/digest',base))
 if(!resp.ok)throw Error('Worker HTTP '+resp.status)
 const full=await resp.json()
-if(!full.cards.length)throw Error('Empty issue')
+if(!full.report)throw Error('No issues')
+const journal=await fetch(new URL('/api/checks',base))
+if(!journal.ok)throw Error('Journal HTTP '+journal.status)
+full.observations=(await journal.json()).rows
 const snapshot=[full]
-for(const {day,count} of full.archive.slice(1,4)){
-  if(!count)continue
+for(const {day} of full.archive.slice(1)){
   const r=await fetch(new URL('/api/digest?day='+day,base))
-  if(r.ok)snapshot.push(await r.json())
-}
-if(snapshot.length===1){
-  // These are dated selections, never presented as previously published issues.
-  const dayOf=d=>new Date(Date.parse(d)+4*3600000).toISOString().slice(0,10)
-  const days=[...new Set(full.cards.map(c=>dayOf(c.links[0].date)))].filter(d=>d<full.day).sort().reverse()
-  for(const day of days.slice(0,2)){
-    snapshot.push({...full,day,sample:true,cards:full.cards.filter(c=>dayOf(c.links[0].date)===day)})
-  }
+  if(!r.ok)throw Error(day+' HTTP '+r.status)
+  snapshot.push(await r.json())
 }
 await writeFile('public/demo.json',JSON.stringify(snapshot,null,2)+'\n')
 console.log(snapshot.map(s=>[s.day,s.cards.length]))

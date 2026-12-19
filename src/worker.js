@@ -4,6 +4,8 @@ import {checkProvider,measure} from './quality.js'
 import {scan,analyzeKnownVideo} from './scout.js'
 import {saveRules} from './studio.js'
 import {archivePage} from './evidence.js'
+import {runtime,saveKey,validKeys} from './credentials.js'
+import {journal,recheck,validRange} from './audits.js'
 import {read,run} from './digest.js'
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
@@ -50,9 +52,23 @@ export default {
         if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
         return reply(await measure(env))
       }
-      if(['/api/run','/api/scan'].includes(url.pathname) && req.method==='POST'){
+      if(url.pathname==='/api/checks'&&req.method==='GET')return reply(await journal(env.DB))
+      if(url.pathname==='/api/key'&&req.method==='PUT'){
+        const {status,...result}=await saveKey(req,env)
+        return reply(result,status)
+      }
+      if(['/api/run','/api/scan','/api/checks'].includes(url.pathname) && req.method==='POST'){
         if(req.headers.get('X-Digest')!=='run' || (req.headers.has('Origin') && req.headers.get('Origin')!==url.origin))return reply({error:'Запрос отклонён'},403)
         const force=!!env.RUN_TOKEN && req.headers.get('Authorization')==='Bearer '+env.RUN_TOKEN
+        const input=req.body?await req.json().catch(()=>null):{}
+        if(!input||!validKeys(input.keys??{}))return reply({error:'Проверьте ключи и параметры запроса'},400)
+        env=await runtime(env,input.keys??{})
+        if(url.pathname==='/api/checks'){
+          const now=Date.now()
+          if(!validRange(input,now))return reply({error:'Проверьте даты периода'},400)
+          const result=await recheck(env,input,now,force)
+          return result?reply(result):reply({error:'Сбор уже идёт или был запущен менее 15 минут назад.'},429)
+        }
         if(url.pathname==='/api/scan'&&url.searchParams.has('video')){
           if(!force)return reply({error:'Нет доступа'},403)
           const value=await analyzeKnownVideo(env,url.searchParams.get('video'))
@@ -78,6 +94,7 @@ export default {
     }
   },
   async scheduled(event,env) {
+    env=await runtime(env)
     if(event.cron.startsWith('15 '))await scan(env)
     else await run(env,{force:true})
     await syncStudio(env)

@@ -1,3 +1,6 @@
+import {validRange,recheck,journal} from '../src/audits.js'
+import {runtime,validKeys} from '../src/credentials.js'
+import {coverageNotice,emptyMessage} from '../public/coverage.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
@@ -20,6 +23,7 @@ function sqlite(){
   db.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('../migrations/0002.sql',import.meta.url),'utf8'))
   db.exec(readFileSync(new URL('../migrations/0003.sql',import.meta.url),'utf8'))
+  db.exec(readFileSync(new URL('../migrations/0004.sql',import.meta.url),'utf8'))
   return {DB:{
     prepare(sql){return {bind(...args){const stmt=db.prepare(sql)
       return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>stmt.run(...args)}}}},
@@ -390,4 +394,70 @@ test('Обзор другой игры с явным сравнением сох
   assert.equal(after.report.comparisons[0].game,'Skull Hero')
   await run(env,{...options,load:load(other)})
   assert.equal((await read(env.DB)).report.comparisons.length,1)
+})
+test('Даты проверки включают оба края суток UTC+4 и не меняют выпуск и очередь',async()=>{
+  const env=sqlite()
+  await run(env,options)
+  const before=await read(env.DB)
+  const range={from:'2026-12-14',to:'2026-12-15'}
+  assert(validRange(range,now))
+  assert(!validRange({...range,to:'2026-12-17'},now))
+  assert(!validRange({...range,to:'2026-11-31'},now))
+  assert(!validRange({...range,to:'2026-12-13'},now))
+  const times=['2026-12-13T19:59:59Z','2026-12-13T20:00:00Z','2026-12-15T19:59:59Z','2026-12-15T20:00:00Z']
+  const getItems=async()=>[...times.map((date,i)=>({...review,url:review.url+'/'+i,title:'Butcher Hero '+i,text:'',date})),official]
+  const adapters={'Блог':getItems,X:async()=>{throw Error('HTTP 403')}}
+  const scan=(env,now,dates)=>collect(env,now,{},adapters,dates)
+  const {rows}=await recheck(env,range,now,true,scan)
+  assert.equal(rows.length,2)
+  assert.deepEqual(rows[0].items.map(i=>i.date),[times[2],times[1]])
+  assert.equal(rows[1].state,'error')
+  await recheck(env,range,now,true,scan)
+  assert.equal((await journal(env.DB)).rows.length,2)
+  assert.deepEqual(await read(env.DB),before)
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM pending').bind().first()).n,0)
+})
+test('Личные и общие ключи изолированы. Секретов нет в журнале и ответах API',async()=>{
+  const env={...sqlite(),RUN_TOKEN:'test-owner',KEY_VAULT:btoa('z'.repeat(32))}
+  const save=(provider,key,token,remove=false)=>worker.fetch(new Request('https://example.org/api/key',{
+    method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({provider,key,remove})
+  }),env)
+  assert(!validKeys({constructor:'wrong-key'}))
+  assert(!validKeys({gemini:'test-google',qwen:'test-qwen'}))
+  assert.equal((await save('gemini','test-google','bad')).status,403)
+  assert.equal((await save('gemini','test-google',env.RUN_TOKEN)).status,200)
+  assert.equal((await save('x','test-social',env.RUN_TOKEN)).status,200)
+  const rows=await env.DB.prepare('SELECT * FROM provider_secrets').bind().all()
+  assert.doesNotMatch(JSON.stringify(rows),/test-google|test-social/)
+  const shared=await runtime(env)
+  assert.equal(shared.GEMINI_API_KEY,'test-google')
+  assert.equal(shared.AI_PROVIDER,'gemini')
+  assert.equal(shared.X_BEARER_TOKEN,'test-social')
+  const visitor=await runtime(env,{gemini:'test-personal'})
+  assert.equal(visitor.GEMINI_API_KEY,'test-personal')
+  assert.notEqual(shared.TEXT_BUDGET,visitor.TEXT_BUDGET)
+  assert.notEqual(shared.VIDEO_BUDGET,visitor.VIDEO_BUDGET)
+  assert.equal(env.GEMINI_API_KEY,undefined)
+  assert.equal((await runtime(env)).GEMINI_API_KEY,'test-google')
+  assert.equal((await save('claude','test-claude',env.RUN_TOKEN)).status,200)
+  assert.equal((await runtime(env)).AI_PROVIDER,'claude')
+  for(const path of ['checks','digest']){
+    const res=await worker.fetch(new Request('https://example.org/api/'+path),env)
+    assert.equal(res.status,200)
+    assert.doesNotMatch(await res.text(),/test-|sealed/)
+  }
+  assert.equal((await save('claude','',env.RUN_TOKEN,true)).status,200)
+  assert.equal((await runtime(env)).AI_PROVIDER,undefined)
+})
+test('Успешная пустая проверка, частичный доступ, квота и отсутствие доступа различаются',async()=>{
+  const env=sqlite()
+  const report=await run(env,{...options,load:load()})
+  assert.equal(emptyMessage(report),'Новых публикаций не найдено')
+  assert.match(emptyMessage(null),/пока не было/)
+  const offline={source:'X',state:'error',items:[],detail:'Прямой поиск отключён без ключа X API'}
+  const partial=await run(env,{...options,load:async()=>[...(await load()()),offline]})
+  assert.match(emptyMessage(partial),/В проверенных источниках/)
+  assert.match(coverageNotice(await read(env.DB),null,false,now).text,/X \(нет ключа\)/)
+  assert.doesNotMatch(emptyMessage({...partial,checks:[offline]}),/не найдено/)
+  assert.doesNotMatch(emptyMessage({...partial,pending:2}),/не найдено/)
 })

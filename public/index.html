@@ -19,7 +19,7 @@
   <div class="hero"><div class="wrap banner">
     <div class="topline">
       <h1><a class="logo" href="/" aria-label="Butcher pulse, последняя дата"><img src="/pulse.svg" width="36" height="36" alt="">Butcher pulse</a></h1>
-      <span id="demoMark" hidden>Демо</span>
+      <button id="mode" type="button" role="switch" aria-checked="false">Демо<span></span></button>
       <button id="settings" aria-label="Настройки" title="Настройки" aria-haspopup="dialog"></button>
     </div>
     <div id="datebar" aria-label="Группировка выпуска">
@@ -54,21 +54,19 @@
 <dialog id="options" aria-labelledby="optionsTitle">
   <div class="dialog-head"><h2 id="optionsTitle">Настройки</h2><button aria-label="Закрыть настройки" id="optionsClose"></button></div>
   <div class="settings-body">
-    <small id="total"></small>
+    <button class="refresh" id="refresh"></button>
+    <small id="checked"></small>
     <section class="setting-group">
-      <button class="refresh" id="refresh" aria-label="Запустить сбор"></button>
-      <button id="sources">Проверка источников</button>
+      <button id="checkDates">Проверка источников за дату</button>
+      <button id="journal">Архив проверок</button>
+      <button id="sources">Статус сбора и диагностика</button>
+    </section>
+    <section class="setting-group">
       <button id="editSources">Наши источники</button>
-    </section>
-    <section class="setting-group">
-      <label>Моя лента<select id="library"><option value="issue">Весь выпуск</option><option value="unread">Непрочитанные</option><option value="saved">Закладки</option><option value="hidden">Скрытые</option><option value="review">Ошибки выжимки</option></select></label>
+      <button id="addKey">Добавить ключ</button>
       <button id="density"></button>
-      <button id="archive">Выбрать дату</button>
-      <button data-open="analysis">Разбор выпуска</button>
-      <button class="patch-card" data-act="patch">Реакция на патч</button>
-      <a id="mode" href="/?demo=1">Демо</a>
     </section>
-    <small>Автосбор каждый день в 09:00 по Тбилиси. Сверяйте выводы ИИ с оригиналами.</small>
+    <small id="schedule"></small>
     <div id="sidebar"></div>
   </div>
 </dialog>

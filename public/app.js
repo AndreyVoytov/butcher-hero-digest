@@ -1,3 +1,4 @@
+import {settings,stamp,requestCheck} from './settings.js'
 import {glyphs} from './glyphs.js'
 import {briefOf} from './signals.js'
 import {kindLabels} from './studio.js'
@@ -6,8 +7,9 @@ import {makeReader} from './reader.js'
 import {panels} from './panels.js'
 const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
-let demo=params.has('demo'), data, busy=false, timer
+let demo=params.has('demo'), data, busy=false, timer, snapshots
 const icons={
+ key:'M14 12a5.5 5.5 0 1 0-2-2L3 19v3h4v-3h3v-3zM17 6h.1',
  summary:'M10 4q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8zM19 2v6m-3-3h6',
  filter:'M3 5h18l-7 8v6l-4 2v-8z',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  search:'M20 20l-5-5M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0',
@@ -32,7 +34,6 @@ const topics=n=>plural(n,{one:'тема',few:'темы',many:'тем'})
 const refs=n=>plural(n,{one:'публикация',few:'публикации',many:'публикаций'})
 const date=(s,format={day:'numeric',month:'short'})=>new Date(s).toLocaleString('ru-RU',{...format,timeZone:'Asia/Tbilisi'}).replace(' г.','')
 const long=s=>date(s,{day:'numeric',month:'long',year:'numeric'})
-const time=s=>date(s,{hour:'2-digit',minute:'2-digit'})
 const ext=(url,body,cls='')=>/^https:\/\//.test(url)?`<a href="${esc(url)}" class="${cls}" target="_blank" rel="noopener noreferrer">${body}${icon('arrow',15)}</a>`:body
 const sources={YouTube:'youtube',Rutube:'rutube',Steam:'steam',Reddit:'reddit',Telegram:'telegram',Discord:'discord',
   'Google News':'news','App Store':'appstore',X:'x','Check-App':'check','BH Wiki':'wiki'}
@@ -104,6 +105,7 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
 }
 const dismissed=new Set()
 function showNotice(item){
+  if(item&&demo)item.key='demo-'+item.key
   const el=$('#notice')
   let hidden=!item||dismissed.has(item.key)
   try{hidden||=!!sessionStorage.getItem(item.key)}catch{}
@@ -124,7 +126,7 @@ function showNotice(item){
       const out=unit.querySelector('div')
       out.textContent='Загрузка…'
       try{
-        const report=unit.dataset.report===data.day?data.report:(await (await fetch('/api/digest?day='+unit.dataset.report)).json()).report
+        const report=unit.dataset.report===data.day?data.report:demo?snapshots.find(d=>d.day===unit.dataset.report).report:(await (await fetch('/api/digest?day='+unit.dataset.report)).json()).report
         out.innerHTML=statusRows(true,report)+(report.ai.detail?'<p>'+esc(report.ai.detail)+'</p>':'')
         unit.dataset.ready='1'
       }catch{out.textContent='Не удалось загрузить проверку. Откройте дату ещё раз.'}
@@ -132,29 +134,27 @@ function showNotice(item){
   }
 }
 function notice(range,global){
-  if(!demo)showNotice(data.local?{text:'Нет связи. Локальная копия за '+long(data.day),key:'offline-'+data.day}:coverageNotice(data,range,global))
+  showNotice(data.local?{text:'Нет связи. Локальная копия за '+long(data.day),key:'offline-'+data.day}:coverageNotice(data,range,global,demo?Date.parse(snapshots[0].report.checked):Date.now()))
 }
-function statusRows(full=false,report=data.report){
-  return report.checks.slice().sort((a,b)=>Number(b.state==='ok')-Number(a.state==='ok')).map(s=>{
-    const ok=s.state==='ok',label=ok?'Проверен':s.state==='partial'?'Частично':s.source==='X'&&!s.lastOk&&s.detail.includes('ключ')?'Нет ключа':'Недоступен'
-    return `<div class="check-row"><div>${badge(s.source)}${esc(s.source)}<span class="${ok?'ok':'warn'}">${ok?icon('check',14):''}${demo&&ok?'Снимок':label}</span></div>
-      ${full?`<small>${esc(s.detail||('Найдено за период: '+s.found))}${!ok&&s.lastOk?' · Последний успех '+long(s.lastOk):''}</small>`:''}</div>`
+function statusRows(full=false,report=data.report,logs=[]){
+  return report.checks.map(s=>{
+    const ok=s.state==='ok',label=ok?'Проверен':s.state==='partial'?'Частично':'Недоступен'
+    const note=s.source==='X'&&s.detail?.includes('ключ')?' · нет ключа X API':!ok&&s.detail?.startsWith('HTTP')?' · '+s.detail.split(' · ')[0]:''
+    const extra=['browser','rss','range'].map(method=>logs.find(r=>r.source===s.source&&r.method===method)).filter(Boolean)
+    const details=extra.map(r=>'<small class="audit-note">'+({browser:'Браузер',rss:'RSS с ПК',range:'За период'})[r.method]+
+      ' · '+stamp(r.checked)+' · '+({error:'нет доступа',ok:'проверен',partial:'частично'})[r.state]+'</small>').join('')
+    return '<div class="check-row"><div>'+badge(s.source)+esc(s.source)+'<span class="'+(ok?'ok':'warn')+'">'+
+      (ok?icon('check',14):'')+label+'</span></div><small class="checked-at">'+stamp(report.checked)+esc(note)+'</small>'+
+      (!ok&&s.lastOk?'<small class="last-ok">Последний успех · '+stamp(s.lastOk)+'</small>':'')+details+
+      (full?'<small>'+esc(s.detail||('Найдено за период · '+s.found))+'</small>':'')+'</div>'
   }).join('')
 }
+const config=settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,check:refresh})
 const reader=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
 function render(demos,initial){
-  const {report:r,day,cards,archive}=data
-  const n=r.checks.filter(s=>s.state==='ok').length, count=r.checks.length
-  const visible=cards.filter(c=>c.label!=='title')
-  $('#mode').innerHTML=icon('layers')+(demo?'К ленте':'Демо')
-  $('#mode').href=demo?'/':'/?demo=1'
-  $('#mode').hidden=demo&&location.port==='4173'
-  $('#refresh').hidden=demo
-  $('#demoMark').hidden=!demo
-  $('#demoMark').textContent=data.sample?'Демо · подборка':'Демо'
-  const missing=cards.length-visible.length
-  $('#sidebar').innerHTML='<p>'+ (demo?'Снимок':'Проверка')+' · '+date(r.checked)+', '+time(r.checked)+' · '+n+' из '+count+
-    (missing?' · Только заголовок — '+missing:'')+'</p><div class="rows">'+statusRows()+'</div>'
+  if(demo)config.set(demos[0].report,demos[0].observations||[])
+  else if(!data.latest||data.day===data.latest)config.set(data.report)
+  $('#tools').inert=$('#tools').hidden
   return reader.render(data,demos,initial)
 }
 function modal(title,html){
@@ -164,7 +164,7 @@ function modal(title,html){
   $('dialog').showModal()
   $('#content').scrollTop=0
 }
-const show=panels({modal,esc,ext,date,time,statusRows,entry,toast})
+const show=panels({modal,esc,ext,date,stamp,statusRows,entry,toast})
 function showSources(){return show('sources',data,demo)}
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
@@ -177,10 +177,17 @@ async function load(day,initial=false,signal){
   const body=await result.json()
   signal?.throwIfAborted()
   if(demo){
-    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,sample:i.sample}))
+    snapshots=body
+    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,sample:i.sample,
+      checked:i.report.checked,complete:i.report.complete,failed:i.report.checks.filter(c=>c.state!=='ok'),aiProblem:i.report.ai?.detail}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
-    if(!body.report)throw Error('Первый выпуск ещё не собран')
+    if(!body.report){
+      $('#feed').innerHTML='<div class="panel empty"><h2>Проверок пока не было</h2><p>Запустите проверку в настройках или включите демо вверху.</p></div>'
+      $('#tools').inert=true
+      config.set(null)
+      return
+    }
     data=body
     try{localStorage.setItem('digest-last',JSON.stringify(data))}catch{}
   }
@@ -201,21 +208,32 @@ function navigate(day){
   })
 }
 function button(){
-  $('#refresh').disabled=busy
+  $('#checkDates').disabled=$('#refresh').disabled=busy
   $('#refresh').setAttribute('aria-busy',String(busy))
-  $('#refresh').innerHTML=icon('refresh')+'<span>'+(busy?'Проверяем…':'Обновить')+'</span>'
+  $('#refresh').innerHTML=icon('refresh')+'<span>'+(busy?'Проверяем…':'Проверка источников за сегодня')+'</span>'
 }
-async function refresh(){
+async function refresh(range){
   if(demo||busy)return
   $('#options').close()
   busy=true;button()
   try{
     const step=msg=>{ $('#refresh').innerHTML=icon('refresh')+'<span>Проверяем…</span>'; toast(msg);clearTimeout(timer) }
+    if(range){
+      step('Проверяем источники за период…')
+      const res=await requestCheck('/api/checks',range)
+      const result=await res.json()
+      if(!res.ok){toast(result.error);return}
+      config.append(result.rows)
+      $('.toast').hidden=true
+      if(!document.querySelector('dialog[open]'))config.archive(result.rows)
+      else toast('Результаты доступны в архиве проверок')
+      return
+    }
     step('Поиск видео и каналов…')
-    const scan=await fetch('/api/scan',{method:'POST',headers:{'X-Digest':'run'}}).catch(()=>null)
+    const scan=await requestCheck('/api/scan').catch(()=>null)
     const latest=scan?.ok?await scan.json():null
     step('Сбор публикаций и выжимки…')
-    const res=await fetch('/api/run',{method:'POST',headers:{'X-Digest':'run'}})
+    const res=await requestCheck('/api/run')
     const r=await res.json()
     if(!res.ok){if(latest)await navigate(null);toast(r.error);return}
     await navigate(null)
@@ -223,10 +241,10 @@ async function refresh(){
   }catch{toast('Сбор прерван. Последний выпуск сохранён.')}
   finally{busy=false;button()}
 }
-$('#refresh').onclick=refresh
+$('#refresh').onclick=()=>refresh()
 $('#settings').innerHTML=icon('gear',21)
 $('#optionsClose').innerHTML=icon('close',22)
-$('#settings').onclick=()=>$('#options').showModal()
+$('#settings').onclick=()=>{$('#options').showModal();config.reload()}
 $('#optionsClose').onclick=()=>$('#options').close()
 $('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
 $('#searchToggle').innerHTML=icon('search',19)
@@ -277,9 +295,28 @@ function foldFilters(fold){
     peek.innerHTML=icon('sliders',17)+'Фильтры'+(count?' · '+count:'')+icon('down',15)
     peek.classList.toggle('active',!!count)
   }
+  // Fade both controls in place. Translate the notice and its background together
+  // while the document retains exactly the same height in either state.
+  const notice=$('#notice'),before=mast.getBoundingClientRect().bottom
+  const outgoing=fold?tools:peek,incoming=fold?peek:tools
+  for(const el of [peek,tools,notice,mast])for(const a of el.getAnimations())a.cancel()
+  outgoing.inert=true
+  incoming.inert=false
+  incoming.classList.remove('leaving')
+  if(!data)tools.inert=true
   tools.hidden=fold
   peek.hidden=!fold
   peek.setAttribute('aria-expanded',String(!fold))
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const timing={duration:300,easing:'cubic-bezier(.22,.72,.22,1)'}
+    const delta=before-mast.getBoundingClientRect().bottom
+    outgoing.classList.add('leaving')
+    const exit=outgoing.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-5px) scale(.96)'}],{duration:145,easing:'ease-in',fill:'forwards'})
+    exit.onfinish=()=>{outgoing.classList.remove('leaving');exit.cancel()}
+    incoming.animate([{opacity:0,transform:'translateY(6px) scale(.97)'},{opacity:0,offset:.23},{opacity:1,transform:'none'}],timing)
+    notice.animate([{transform:'translateY('+delta+'px)'},{transform:'none'}],timing)
+    mast.animate([{transform:'translateY('+delta+'px)'},{transform:'none'}],{...timing,pseudoElement:'::before'})
+  }
   scrollOrigin=scrollY
 }
 peek.onclick=()=>{foldFilters(false);$('#searchToggle').focus({preventScroll:true})}
@@ -294,7 +331,13 @@ window.addEventListener('scroll',()=>{
     if(y>95&&y-scrollOrigin>=56&&!document.querySelector('.pick-list:not([hidden]),dialog[open]')&&document.activeElement!==$('#query'))foldFilters(true)
   }
 },{passive:true})
-try{await load(params.has('version')||params.has('from')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
+try{
+  await load(params.has('version')||params.has('from')?null:params.get('day'),true)
+  if(params.get('panel')==='journal'){
+    await config.reload()
+    config.archive(undefined,params.get('method')==='browser'?'external':'range')
+  }else if(params.has('panel'))await show(params.get('panel'),data,demo)
+}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}
   if(saved&&!demo){

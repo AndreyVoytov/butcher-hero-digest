@@ -1,3 +1,4 @@
+import {emptyMessage} from './coverage.js'
 import {signalsOf,briefOf,signalNames} from './signals.js'
 import {defaults,fits,kindLabels,splitSources,platforms} from './studio.js'
 import {appleReleases} from './apple-releases.js'
@@ -86,7 +87,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     node.scrollIntoView({block:'start'})
     node.focus({preventScroll:true})
   }
-  const sourceConfig=()=>prefs.sources||data.sourceRules||defaults()
+  const sourceConfig=()=>data?.sourceRules||defaults()
   const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';scrollTo(0,0);paint()})
   const typePick=pickList($('#types'),'Типы',icon,esc,v=>{
     types=v;pinned=''
@@ -166,7 +167,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
     return initial?apply():transition({range:next},apply)
   }
-  $('#date').onclick=$('#archive').onclick=()=>{
+  $('#date').onclick=()=>{
     if(!data)return
     const {range,day}=selection()
     openDates({archive:data.archive,range,day,modal,icon,long,topics,choose:choosePeriod})
@@ -179,13 +180,11 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         return '<button class="archive-row release-row" aria-pressed="'+(selection().range?.version===v.version)+'" data-version="'+esc(v.version)+'"><b>'+esc(v.version)+'</b><small>'+periodText(v)+'</small><span>'+topics(count)+'</span></button>'
       }).join(''))
   }
-  $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,apply:(next,server=false)=>{
-    if(server)data.sourceRules=next
-    prefs.sources=server?null:next
-    save()
+  $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,apply:next=>{
+    if(data)data.sourceRules=next
     $('dialog').close()
-    paint()
-    toast(server?'Правила сборщика сохранены':next?'Список сохранён в браузере':'Используется общий список')
+    if(data)paint()
+    toast('Список сохранён для всех')
   }})
   function paint(){
     caption()
@@ -209,12 +208,10 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     byType.summary=leads.length
     typePick(kindLabels,types,byType)
     if(pending)return
-    $('#library').value=scope
     $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
     $('#density').setAttribute('aria-pressed',String(prefs.short))
     const regular=list.filter(c=>fits(c,types,sites)||pinned===keyOf(c))
     rows=[...highlighted,...regular.filter(c=>!highlighted.has(c))]
-    $('#total').textContent=(range?periodText(range):global&&all?'Все выпуски':long(data.day))+' · '+topics(rows.length)+' · '+articleCount(rows.reduce((n,c)=>n+c.links.length,0))
     const searchedPeriod=range||(!all?{from:data.day,to:data.day}:{from:data.archive.at(-1).day,to:data.archive[0].day})
     const context=search?'Поиск за период: '+periodText(searchedPeriod):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
     $('#results').innerHTML=context?'<div class="results-line"><span>'+esc(context)+'</span><b>'+topics(rows.length)+'</b></div>':''
@@ -226,7 +223,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         (plan.examples||[]).map(v=>ext(v.url,esc(v.author+' · '+v.game))).join(' · ')+'</section>'
     }
     const limited=sites.length||search||types.length||scope!=='issue'
-    const msg=limited?'По этим фильтрам ничего не найдено':range?'Нет выпусков за выбранный период':issue.length?'Все темы скрыты или исключены':data.cards.length?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
+    const msg=limited?'По этим фильтрам ничего не найдено':range?'Нет выпусков за выбранный период':issue.some(c=>c.kind!=='studio')?'Все темы скрыты или исключены':data.cards.length?'Пока доступны только заголовки':emptyMessage(data.report)
     $('#feed').innerHTML=rows.length?rows.map(renderCard).join(''):'<div class="panel empty"><h2>'+msg+'</h2>'+
       (types.includes('studio')?'<p>Проверьте список в настройках или выберите другой выпуск.</p>':'')+
       (limited?'':button('archive',0,'Выбрать дату'))+'</div>'
@@ -261,8 +258,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     clearTimeout(delay)
     delay=setTimeout(refresh,140)
   }
-  $('#library').onchange=e=>{scope=e.target.value;pinned='';$('#options').close();refresh()}
-  $('#density').onclick=$('#bolt').onclick=()=>{prefs.short=!prefs.short;pinned='';save();paint();$('#options').close()}
+  $('#density').onclick=$('#bolt').onclick=()=>{if(!data)return;prefs.short=!prefs.short;pinned='';save();paint();$('#options').close()}
   function menu(c,id){
     const m=state(c)
     modal('Действия с карточкой','<p>'+esc(c.title)+'</p><div class="reader-actions">'+
@@ -272,7 +268,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
       (visible(c)?button('hide',id,'Скрыть')+button('irrelevant',id,'Нерелевантно'):button('restore',id,'Вернуть в ленту'))+
       button('error',id,m.error?'Снять отметку об ошибке':'Ошибка выжимки')+
       (m.error||m.irrelevant?button('export',id,'Скопировать замечание'):'')+
-      '</div><small>Отметки и закладки хранятся в этом браузере. Их можно найти в фильтре ленты.</small>')
+      '</div><small>Отметки и закладки хранятся в этом браузере.</small>')
   }
   async function copy(text){
     try{await navigator.clipboard.writeText(text);toast('Скопировано')}
@@ -291,7 +287,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     let position
     try{position=JSON.parse(sessionStorage.getItem(place()));sessionStorage.removeItem(place())}catch{}
     if(!position)return
-    types=(position.types||[]).filter(t=>Object.hasOwn(kindLabels,t)||t==='none');sites=position.sites||[];scope=position.scope;search=$('#query').value=position.search
+    types=(position.types||[]).filter(t=>Object.hasOwn(kindLabels,t)||t==='none');sites=position.sites||[];scope='issue';search=$('#query').value=position.search
     if(search)searchBar(true)
     await refresh()
     for(const [id,n] of position.open){
@@ -354,7 +350,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
     if(!act)return
     if(act==='patch')return patch()
-    if(act==='archive')return $('#archive').click()
+    if(act==='archive')return $('#date').click()
     const c=rows[n]
     if(!c)return
     if(act==='menu')return menu(c,n)

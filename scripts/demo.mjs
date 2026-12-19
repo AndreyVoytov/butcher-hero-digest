@@ -12,7 +12,8 @@ createServer(async(req,res)=>{
   const file=url.pathname==='/'?'index.html':url.pathname.slice(1)
   try{
     if(!/^[A-Za-z0-9_.-]+$/.test(file)||!mime[extname(file)])throw Error()
-    const body=await readFile(new URL('../public/'+file,import.meta.url))
+    let body=await readFile(new URL('../public/'+file,import.meta.url))
+    if(file==='index.html')body=body.toString().replace('<head>','<head><meta name="offline-demo" content="true">')
     res.writeHead(200,{'content-type':mime[extname(file)]});res.end(body)
   }catch{res.writeHead(404);res.end('Not found')}
 }).listen(port,'127.0.0.1',()=>console.log('Demo: http://127.0.0.1:'+port+'/?demo=1'))

@@ -5,8 +5,8 @@ const titles={sources:'Проверка источников',communities:'По�
 const tabs={sources:'Сбор',communities:'Каналы',quality:'Качество',lab:'Сбои'}
 let simulation, benchmark
 
-export function panels({modal,esc,ext,date,time,statusRows,entry,toast}){
-  const when=s=>s?date(s)+' · '+time(s):'ещё не проверено'
+export function panels({modal,esc,ext,date,stamp,statusRows,entry,toast}){
+  const when=s=>s?stamp(s):'ещё не проверено'
   const line=(label,value)=>'<div class="metric"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>'
   const group=(title,html,open=false)=>'<details class="unit" '+(open?'open':'')+'><summary>'+esc(title)+'</summary>'+html+'</details>'
   const audit=s=>group('Cloudflare · '+when(s.checked),
@@ -52,7 +52,7 @@ export function panels({modal,esc,ext,date,time,statusRows,entry,toast}){
     const x=new Set(refs.filter(s=>s.platform==='X').map(i=>i.url))
     const reddit=new Set(refs.filter(s=>s.platform==='Reddit').map(i=>i.url))
     const leads=data.cards.filter(c=>c.label==='title')
-    return '<p>'+(demo?'Снимок автоматического сбора. Проверка площадок отключена.':'Проверка за '+date(data.day,{day:'numeric',month:'long',year:'numeric'})+' · '+time(data.report.checked)+'. Каналы студии и повторы исключаются.')+'</p>'+
+    return '<p>'+(demo?'Снимок автоматического сбора. Проверка площадок отключена.':'Выпуск за '+date(data.day,{day:'numeric',month:'long',year:'numeric'})+'. Проверка '+stamp(data.report.checked)+'. Каналы студии и повторы исключаются.')+'</p>'+
       (ai.provider?line('Выжимки публикаций',ai.provider):'')+
       (video?line('Gemini · видео',video.detail||('За проверку · '+video.found)):'')+
       (rss?line('YouTube RSS',rss.detail||('Проверено · '+rss.found)):'')+

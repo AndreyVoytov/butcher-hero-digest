@@ -2,7 +2,7 @@ import {signals,signalsOf} from './signals.js'
 import {rules} from './config.js'
 import {isOfficial} from './filter.js'
 
-export const sourceFields={accounts:'Аккаунты и каналы',domains:'Домены',originals:'Адреса страниц'}
+export const sourceFields={accounts:'Имена авторов, @ники и ID каналов',domains:'Домены',originals:'Адреса страниц'}
 export const defaults=()=>Object.fromEntries(Object.keys(sourceFields).map(k=>[k,rules[k].slice()]))
 export function parseRules(input){
   const out={}

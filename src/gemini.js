@@ -65,7 +65,7 @@ export async function videoPass(env,videos,now){
   let detail=''
   const day=new Date(now+4*3600000).toISOString().slice(0,10)
   for(const video of candidates.slice(0,2)){
-    const call=await env.DB.prepare('INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1 WHERE calls<6 RETURNING calls').bind('video-'+day).first()
+    const call=await env.DB.prepare('INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1 WHERE calls<6 RETURNING calls').bind((env.VIDEO_BUDGET||'video-')+day).first()
     if(!call){detail='Дневной предел видео';break}
     try{items.push(await understand(video,env))}
     catch(e){

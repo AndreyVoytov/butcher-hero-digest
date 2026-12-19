@@ -1,4 +1,4 @@
-import {defaults,parseRules,sourceFields} from './studio.js'
+import {parseRules,sourceFields} from './studio.js'
 
 export function pickList(root,label,icon,esc,change){
   const id=root.id+'-list'
@@ -87,31 +87,25 @@ export function pickList(root,label,icon,esc,change){
 }
 export function editSources({config,esc,modal,apply,demo}){
   const fields=Object.entries(sourceFields)
-  modal('Наши источники','<form id="studioForm"><p>Автоматически проверяются <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@butcherheroplay">Butcher Hero Play</a> и <a target="_blank" rel="noopener noreferrer" href="https://t.me/s/butcherheroofficial">Butcher Hero Official в Telegram</a>.</p><p>Публикации этих авторов и сайтов скрыты из обычной ленты. Их можно открыть через «Типы» → «Наши источники». По одной записи в строке.</p>'+
-    fields.map(([k,name])=>'<label>'+name+'<textarea spellcheck="false" rows="3" name="'+k+'">'+esc(config[k].join('\n'))+'</textarea></label>').join('')+
-    '<div class="buttons"><button type="button" id="defaultRules">Исходный список</button><button type="submit">Сохранить для меня</button></div>'+
-    '<button type="button" id="serverRules">Вернуть общий список</button>'+
-    (demo?'':'<details><summary>Изменить список для всего сервиса</summary><p>При следующем сборе эти правила применятся для всех. Токен владельца не сохраняется.</p><input name="token" type="password" placeholder="RUN_TOKEN" aria-label="Токен владельца" autocomplete="off"><button type="button" id="publishRules">Применить к сборщику</button></details>')+
+  modal('Наши источники','<form id="studioForm">'+
+    fields.map(([k,name])=>'<label>'+name+'<textarea spellcheck="false" rows="3" name="'+k+'" '+(demo?'readonly':'')+'>'+esc(config[k].join('\n'))+'</textarea></label>').join('')+
+    (demo?'<small>Демо · только просмотр</small>':'<label>Токен владельца<input name="token" type="password" placeholder="RUN_TOKEN" autocomplete="off" required></label><button type="submit" id="publishRules">Сохранить</button>')+
     '<p id="ruleError" role="alert"></p></form>')
   const form=document.querySelector('#studioForm')
   const error=form.querySelector('#ruleError')
   const input=k=>form.elements.namedItem(k)
   const read=()=>parseRules(Object.fromEntries(fields.map(([k])=>[k,input(k).value.split('\n')])))
-  form.querySelector('#defaultRules').onclick=()=>{for(const [k,v] of Object.entries(defaults()))input(k).value=v.join('\n')}
-  form.querySelector('#serverRules').onclick=()=>apply(null)
-  form.onsubmit=e=>{
-    e.preventDefault()
-    try{apply(read())}catch(err){error.textContent=err.message}
-  }
   const publish=form.querySelector('#publishRules')
-  if(publish)publish.onclick=async()=>{
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    if(demo)return
     try{
       const next=read(),token=input('token').value.trim()
       if(!token)throw Error('Введите токен владельца.')
       publish.disabled=true
       const res=await fetch('/api/studio',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(next)})
       if(!res.ok)throw Error(res.status===403?'Проверьте токен владельца.':'Не удалось сохранить список.')
-      apply(next,true)
+      apply(next)
     }catch(err){error.textContent=err.message}
     finally{input('token').value='';publish.disabled=false}
   }

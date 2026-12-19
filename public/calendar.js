@@ -1,8 +1,8 @@
 import {monthGrid,shiftDay,inPeriod,periodText} from './period.js'
 const $=s=>document.querySelector(s)
 
-export function openDates({archive,range,day,modal,icon,long,topics,choose}){
-  const first=archive.at(-1).day,last=archive[0].day
+export function openDates({archive,range,day,modal,icon,long,topics,choose,check=false}){
+  const first=check?'1970-01-01':archive.at(-1).day,last=check?day:archive[0].day
   const actual=new Map(archive.map(row=>[row.day,row]))
   const active=range||{from:day,to:day}
   let month=(inPeriod(active.to,{from:first,to:last})?active.to:last).slice(0,7)
@@ -15,8 +15,9 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose}){
     $('#calendarMode').onclick=calendar
   }
   function calendar(){
-    modal('Выбрать дату','<button id="listMode" class="period-switch">'+icon('compact',17)+'Список</button><div id="calendar"></div>')
-    $('#listMode').onclick=list
+    if(check)modal('Проверка источников за дату','<div id="calendar"></div><small class="check-caption">Даты публикаций по UTC+4. Проверим доступные ленты и сохраним ссылки в архиве проверок. Выпуски останутся без изменений.</small>')
+    else modal('Выбрать дату','<button id="listMode" class="period-switch">'+icon('compact',17)+'Список</button><div id="calendar"></div>')
+    if(!check)$('#listMode').onclick=list
     $('#calendar').onclick=e=>{
       const button=e.target.closest('button')
       if(!button)return
@@ -51,7 +52,8 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose}){
     $('#calendar').innerHTML='<div class="cal-head"><button aria-label="Предыдущий месяц" data-month-step="-1" '+(month<=first.slice(0,7)?'disabled':'')+'>'+icon('next',18)+'</button><b>'+monthName+'</b><button aria-label="Следующий месяц" data-month-step="1" '+(month>=last.slice(0,7)?'disabled':'')+'>'+icon('next',18)+'</button></div>'+
       '<div class="cal-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>'<span>'+w+'</span>').join('')+buttons.join('')+'</div>'+
       '<div class="cal-caption" aria-live="polite"><b>'+current+'</b><small>'+(from&&!to?'Выберите конец интервала или оставьте один день.':'Выберите начало и конец интервала.')+'</small></div>'+
-      '<button id="applyDates" '+(!from||!total&&!archive.some(a=>a.day>=from&&a.day<=(to||from))?'disabled':'')+'>Показать · '+topics(total)+'</button>'
+      '<button id="applyDates" '+(!from||!check&&!total&&!archive.some(a=>a.day>=from&&a.day<=(to||from))?'disabled':'')+'>'+(check?'Проверить':'Показать · '+topics(total))+'</button>'
   }
-  list()
+  if(check)calendar()
+  else list()
 }
