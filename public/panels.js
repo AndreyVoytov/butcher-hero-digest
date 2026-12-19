@@ -52,7 +52,7 @@ export function panels({modal,esc,ext,date,time,statusRows,entry,toast}){
     const x=new Set(refs.filter(s=>s.platform==='X').map(i=>i.url))
     const reddit=new Set(refs.filter(s=>s.platform==='Reddit').map(i=>i.url))
     const leads=data.cards.filter(c=>c.label==='title')
-    return '<p>'+(demo?'Снимок автоматического сбора. Проверка площадок отключена.':'Статус на момент выпуска. Каналы студии и повторы исключаются.')+'</p>'+
+    return '<p>'+(demo?'Снимок автоматического сбора. Проверка площадок отключена.':'Проверка за '+date(data.day,{day:'numeric',month:'long',year:'numeric'})+' · '+time(data.report.checked)+'. Каналы студии и повторы исключаются.')+'</p>'+
       (ai.provider?line('Выжимки публикаций',ai.provider):'')+
       (video?line('Gemini · видео',video.detail||('За проверку · '+video.found)):'')+
       (rss?line('YouTube RSS',rss.detail||('Проверено · '+rss.found)):'')+

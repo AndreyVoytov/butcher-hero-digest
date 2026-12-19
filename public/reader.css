@@ -3,22 +3,22 @@ h1{font-size:clamp(32px,4.1vw,52px);margin:6px 0 16px}
 .lead-block{padding:18px 24px 6px;margin-bottom:20px;background:linear-gradient(115deg,#22212d,#1a1a23 52%)}
 .lead-block h2,.reading,.query,#density,.patch-card,.mini-tools,.mini,.badges{display:flex;align-items:center}
 .lead-block h2{font-size:19px;gap:10px;margin:0 0 4px}
-.lead-block h2 svg,.patch-card>svg:first-child,.issue-date,.citations a,.answer button,#results button,.lead button,.series>div>button,.badges button{color:#ff8866}
+.lead-block h2 svg,.patch-card>svg:first-child,.issue-date,.citations a,.answer button,#results button,.lead button,.series>div>button,.badges button{color:#e4e6ed}
 .lead,.short,.series{margin:0}
 .lead+.lead{border-top:1px solid #ffffff10}
 .lead summary,.short summary,.series>summary{display:flex;align-items:center;gap:16px;color:#f6f5fa;list-style:none;padding:12px 0;line-height:1.4}
-.lead summary:hover,.short summary:hover,.series>summary:hover{color:#ffac90}
+.lead summary:hover,.short summary:hover,.series>summary:hover{color:#e4e6ed}
 .lead summary>svg,.series summary>svg:last-child,.short summary svg{margin-left:auto;color:#a5a5b9}
 .lead[open]>summary>svg,.short[open]>summary>svg,.series[open]>summary>svg:last-child{transform:rotate(180deg)}
 .lead-no{font:650 13px var(--display);color:#878799;min-width:26px}
 .lead small,.series>summary small{color:#ba9afa;font-weight:750;font-size:12px}
-.lead-1 small{color:#ffa477}.lead-2 small{color:#66d1c0}
+.lead-1 small{color:#e4e6ed}.lead-2 small{color:#66d1c0}
 .lead summary b,.series>summary b{display:block;font-size:16px;letter-spacing:-.015em;overflow-wrap:anywhere}
 .lead>div{color:#c9c9d8;padding:0 7px 15px 42px}
 .lead button{font-size:13px;margin:9px 14px 0 0;text-align:left}
 .patch-card{padding:15px 20px;margin-bottom:16px;width:100%;text-align:left;gap:12px;font-size:15px}
 .patch-card>svg:last-child{margin-left:auto;color:var(--muted)}
-.patch-card:hover{border-color:#ff845f80}
+.patch-card:hover{border-color:#d8dbe380}
 .patch-card small{font-size:12px;margin-top:1px}
 .reading{display:grid;gap:9px;grid-template-columns:minmax(170px,1fr) 144px 155px auto;margin:0 0 11px}
 .query,.reading select,#density,.patch-date input,.reader-actions button,#content textarea{border:1px solid #393945;border-radius:10px;color:#d7d7e4;background:var(--panel);font:650 13px Manrope,Arial,sans-serif;min-height:42px;min-width:0;padding:0 11px}
@@ -34,7 +34,7 @@ h1{font-size:clamp(32px,4.1vw,52px);margin:6px 0 16px}
 .filters{margin-bottom:13px}
 .story{scroll-margin-top:14px;position:relative}
 .story.read{background:#14141c}.read h2,.read .short summary{color:#b9b9ce}
-.story.target,.story:focus{border-color:#fb8865}
+.story.target,.story:focus{border-color:#e4e6ed}
 .mini-tools{gap:2px;margin-right:-7px}
 .mini{color:#adadc4;justify-content:center;width:34px;height:34px;border-radius:8px}
 .mini[data-act=menu] svg{stroke-width:3.2}
@@ -43,12 +43,11 @@ h1{font-size:clamp(32px,4.1vw,52px);margin:6px 0 16px}
 .badges{flex-wrap:wrap;gap:5px 12px;margin-top:6px}
 .badges>*{font-weight:700;font-size:12px;color:#b69dfc}
 .badges .read-flag{color:var(--muted)}
-.badges .rise{color:#ff9084}.badges .solution{color:#88c7ff}.badges .new{color:#77deb7}
+.badges .rise{color:#e4e6ed}.badges .solution{color:#88c7ff}.badges .new{color:#77deb7}
 .tally{color:#b8b8cd;font:650 13px/1.6 Manrope,Arial;margin-top:12px}
-.story sup a{color:#ff9979;font-weight:700}.story sup svg{display:none}
+.story sup a{color:#e4e6ed;font-weight:700}.story sup svg{display:none}
 .short summary{font-size:17px;font-weight:750;letter-spacing:-.02em;padding:5px 0;overflow-wrap:anywhere}
 .short[open] summary{margin-bottom:6px}
-.story:has(.short:not([open])){padding-block:12px}
 .series{margin:0 0 15px;overflow:hidden}
 .series>summary{padding:18px 23px}.series>summary>svg:first-child{color:#bb9eff}
 .series>div{padding:0 10px 3px}
@@ -63,7 +62,7 @@ h1{font-size:clamp(32px,4.1vw,52px);margin:6px 0 16px}
 #content textarea{display:block;width:100%;padding:12px;height:150px}
 .patch-date{display:block;color:#c1c1d5;margin:12px 0;font-size:13px}
 .patch-date input{display:block;margin-top:5px;width:100%;max-width:100%;font-size:15px}
-#patchResult .caution{color:#ffb496}
+#patchResult .caution{color:#e4e6ed}
 #patchResult .unit summary small{font-size:13px}
 @media(max-width:1040px) and (min-width:841px),(max-width:700px){
  .reading{grid-template-columns:1fr 1fr auto}.query{grid-column:1/-1}

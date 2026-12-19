@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {combineReleases,concise,inPeriod,monthGrid,periods,periodText,validDay} from '../public/period.js'
+import {combineReleases,inPeriod,monthGrid,periods,periodText,validDay} from '../public/period.js'
 import {fetchReleases,parseReleases,storePage} from '../src/releases.js'
 
 test('Версия охватывает дни выпуска, включая старт и день до следующего обновления',()=>{
@@ -28,17 +28,4 @@ test('Календарь начинается с понедельника, ох�
   assert.equal(grid.at(-1),'2024-03-03')
   assert(!validDay('2025-02-29'))
   assert.equal(periods([{version:'1',day:'2025-01-01'},{version:'1.1',day:'2026-01-01'},{version:'1.0',day:'2025-12-15'}],'2026-01-10')[1].to,'2025-12-31')
-})
-test('Короткий текст сохраняет номер версии и границы слов',()=>{
-  assert.equal(concise('В версии 2.1.3 добавили остров. Подробности далее.'),'В версии 2.1.3 добавили остров.')
-  const text=concise('Это очень длинный текст про игру '.repeat(20))
-  assert(text.length<=155&&text.endsWith('…'))
-})
-test('Краткая карточка сохраняет мысль без длинных списков и вводных слов',()=>{
-  const idea='Гайд объясняет, как взаимодействуют параметры атаки и защиты'
-  assert.equal(concise(idea+', такие как '+('урон, '.repeat(18))+'блок.'),idea+'.')
-  const action='побеждает первого робота в квесте шахтёра и делится своим снаряжением и характеристиками, которые помогли завершить задание.'
-  assert.equal(concise('Автор Tester добавил видео, в котором он '+action),'Tester '+action)
-  const sentence='Игроки обсуждают, как лучше проходить Башню Боссов с помощью улучшенного снаряжения, и сравнивают время прохождения испытаний до обновления и после его установки.'
-  assert.equal(concise(sentence+' Далее идут примеры.'),sentence)
 })

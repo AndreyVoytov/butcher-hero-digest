@@ -27,17 +27,3 @@ export function monthGrid(month){
   const days=new Date(Date.UTC(+month.slice(0,4),+month.slice(5,7),0)).getUTCDate()
   return Array.from({length:Math.ceil((pad+days)/7)*7},(_,i)=>shiftDay(first,i-pad))
 }
-export function concise(text){
-  if(!text)return ''
-  const sentences=text.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
-  const first=sentences[1]&&/делятся опытом|представляет обзор|показывает прохождение/i.test(sentences[0])&&!/^(Он |Она |Они |Затем |Также |Это |При этом )/.test(sentences[1])?sentences[1]:sentences[0]
-  if(first.length<=155)return first
-  // Prefer a complete statement to a cut in the middle of an example list.
-  const main=first.split(/, (?:такие как |таких как |например,? |в том числе |включая )/i,1)[0]
-  if(main.length>=55&&main.length<=155&&main!==first)return main+'.'
-  const direct=first.replace(/^Автор ([\wА-ЯЁа-яё.-]+) (?:добавил|опубликовал|выложил) (?:видео|ролик), (?:в котором он|где он) /u,'$1 ')
-  if(direct.length<=170&&/[.!?]$/.test(direct))return direct
-  const fragment=first.slice(0,150)
-  const cutoff=Math.max(fragment.lastIndexOf(', '),fragment.lastIndexOf(' — '))
-  return fragment.slice(0,cutoff>85?cutoff:fragment.lastIndexOf(' ')>0?fragment.lastIndexOf(' '):150).trimEnd()+'…'
-}

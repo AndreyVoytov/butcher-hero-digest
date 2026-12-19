@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import {fits,parseRules,defaults,splitSources} from '../public/studio.js'
 
 test('Логическое И между фильтрами и ИЛИ внутри фильтра',()=>{
-  const c={kind:'discussion',links:[{source:'Reddit',version:'2.1.3'},{source:'Steam'}]}
-  assert(fits(c,['review','discussion'],['Steam','Reddit']))
-  assert(!fits(c,['review','article'],['Reddit']))
+  const c={kind:'discussion',signals:['bug','complaint'],links:[{source:'Reddit',version:'2.1.3'},{source:'Steam'}]}
+  assert(fits(c,['praise','complaint'],['Steam','Reddit']))
+  assert(!fits(c,['idea','tactics'],['Reddit']))
   assert(fits(c,[],['Steam']))
   assert(!fits(c,[],['YouTube']))
   assert(!fits(c,['summary'],[],''))

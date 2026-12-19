@@ -27,6 +27,23 @@ function sqlite(){
 const load=(...items)=>async()=>[{source:'Блог',state:'ok',detail:'',items}]
 const ai=async(_,groups)=>groups.map(([i])=>({title:i.title,summary:i.text,label:'analysis'}))
 const options={now,force:true,load:load(review),ai}
+test('Краткие тексты архива заполняются по токену. Повтор не расходует квоту и не меняет материалы',async()=>{
+  const env=sqlite()
+  await run(env,options)
+  const req=token=>new Request('https://local/api/briefs',{method:'POST',headers:{Authorization:'Bearer '+token}})
+  assert.equal((await worker.fetch(req('test'),env)).status,403)
+  env.RUN_TOKEN='test'
+  const before=(await read(env.DB)).cards[0]
+  let calls=0
+  const brief='Игрок сравнил цену улучшений на двух островах.'
+  env.AI={run:async()=>{calls++;return {response:{card0:{summary:brief,signals:['store']}}}}}
+  const response=await worker.fetch(req('test'),env)
+  assert.equal((await response.json()).updated,1)
+  const after=(await read(env.DB)).cards[0]
+  assert.deepEqual(after,{...before,brief,signals:['store'],briefRevision:2})
+  assert.equal((await (await worker.fetch(req('test'),env)).json()).updated,0)
+  assert.equal(calls,1)
+})
 test('Официальная публикация и зеркало без вклада исключаются',()=>{
   for(const i of [official,{...review,url:origin},{...review,handle:'@butcherheroplay'},{...review,author:'@multicast_games'},{...review,text:'RT @multicast_games',repost:true},{...review,text:'Обновление!',origin}])assert.equal(keep(i),false)
 })

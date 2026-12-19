@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.json':'application/json; charset=utf-8','.zip':'application/zip'}
+const mime={'.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.json':'application/json; charset=utf-8','.zip':'application/zip'}
 const port=Number(process.env.PORT||4173)
 createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost')

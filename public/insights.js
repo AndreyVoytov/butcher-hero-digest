@@ -1,3 +1,4 @@
+import {signals,signalsOf} from './signals.js'
 const dayMs=86400000
 const uniq=values=>new Set(values.filter(Boolean)).size
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replaceAll('ё','е')
@@ -27,7 +28,7 @@ const expanded=w=>vocabulary.find(g=>g.some(t=>w.startsWith(t.trim())))||[w]
 export function matches(c,q){
   const words=normalizeQuery(q).split(/\s+/).filter(Boolean)
   if(!words.length)return true
-  const text=norm([c.topic,c.title,c.summary,...(c.previous||[]),...c.links.flatMap(l=>[l.author,l.title,l.excerpt,l.context,l.revision?.excerpt,l.citation,l.source,l.version,...(l.authorChapters||l.chapters||[]).map(m=>m.title)])].join(' '))
+  const text=norm([c.topic,c.title,c.summary,c.brief,...signalsOf(c).map(s=>signals[s]),...(c.previous||[]),...c.links.flatMap(l=>[l.author,l.title,l.excerpt,l.context,l.revision?.excerpt,l.citation,l.source,l.version,...(l.authorChapters||l.chapters||[]).map(m=>m.title)])].join(' '))
   if(text.includes(norm(q).trim()))return true
   const meaningful=words.filter(w=>!/^(как|что|где|на|в|о|каких|какие|какой|чем|ли|с|у|по|за|и|чаще|всего|игроки|жалуются|после|последнего|этапе|кто|почему|про|из|за|каком|игре|игрокам|игры|были|появились|есть|можно|без|для)$/.test(w))
   return meaningful.length>0&&meaningful.every(w=>{

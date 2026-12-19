@@ -17,13 +17,14 @@ export function pickList(root,label,icon,esc,change){
   open.onclick=()=>toggle(panel.hidden)
   clear.onclick=()=>{toggle(false);change([]);open.focus()}
   let defaults=[]
-  panel.onchange=()=>{
-    const chosen=[...panel.querySelectorAll('input:checked')].map(i=>i.value)
-    change(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen)
+  panel.onchange=e=>{
+    if(e.target.hasAttribute('data-all')){
+      for(const input of panel.querySelectorAll('input[value]'))if(defaults.includes(input.value))input.checked=e.target.checked
+    }
+    const chosen=[...panel.querySelectorAll('input[value]:checked')].map(i=>i.value)
+    change(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen.length?chosen:['none'])
   }
   panel.onclick=e=>{
-    const only=e.target.closest('[data-only]')
-    if(only)change([only.dataset.only])
     if(e.target.closest('[data-clear]')){change([]);toggle(false);open.focus()}
   }
   document.addEventListener('click',e=>{if(!root.contains(e.target))toggle(false)})
@@ -33,11 +34,11 @@ export function pickList(root,label,icon,esc,change){
     if(e.key==='ArrowDown'&&e.target===open){e.preventDefault();toggle(true);panel.querySelector('input')?.focus()}
   }
   let signature=''
-  return (options,selected)=>{
+  return (options,selected,counts)=>{
     defaults=Object.keys(options).filter(key=>root.id!=='types'||!['studio','summary'].includes(key))
     const active=selected.length>0
     panel.classList.toggle('implicit',!active)
-    const names=selected.map(key=>options[key]||key)
+    const names=selected.map(key=>options[key]||label+': нет')
     const caption=active?(names.length===1?names[0]:label+' · '+names.length):label+': все'
     open.querySelector('span').textContent=caption
     open.setAttribute('aria-label',active?label+': '+names.join(', '):caption)
@@ -48,14 +49,19 @@ export function pickList(root,label,icon,esc,change){
     const next=JSON.stringify(options)
     if(signature!==next){
       signature=next
-      panel.innerHTML='<div><b>'+label+'</b><button data-clear>Сбросить</button></div>'+
+      panel.innerHTML='<div><label><input type="checkbox" data-all>'+(root.id==='types'?'Все основные':'Все')+'</label><button data-clear>Сбросить</button></div>'+
         Object.entries(options).map(([key,name])=>(key==='summary'?'<small>Дополнительно</small>':'')+
-          '<section class="pick-row"><label><input type="checkbox" value="'+esc(key)+'"><span>'+esc(name)+'</span></label>'+
-          '<button data-only="'+esc(key)+'" aria-label="Только '+esc(name)+'">Только</button></section>').join('')+
-        (root.id==='types'?'<small>Сброс возвращает все основные типы.</small>':'')
+          '<label><input type="checkbox" value="'+esc(key)+'">'+
+          (counts&&Object.hasOwn(counts,key)?icon(key,18):'')+'<span>'+esc(name)+'</span>'+
+          (counts&&Object.hasOwn(counts,key)?'<span class="type-count" data-count="'+esc(key)+'"></span>':'')+'</label>').join('')
     }
     panel.querySelector('[data-clear]').disabled=!active
-    for(const input of panel.querySelectorAll('input'))input.checked=(active?selected:defaults).includes(input.value)
+    for(const el of panel.querySelectorAll('[data-count]'))el.textContent=counts[el.dataset.count]
+    const chosen=active?selected:defaults
+    const all=panel.querySelector('[data-all]')
+    all.checked=defaults.every(k=>chosen.includes(k))
+    all.indeterminate=!all.checked&&defaults.some(k=>chosen.includes(k))
+    for(const input of panel.querySelectorAll('input[value]'))input.checked=chosen.includes(input.value)
   }
 }
 export function editSources({config,esc,modal,apply,demo}){

@@ -1,3 +1,4 @@
+import {signals,signalsOf} from './signals.js'
 import {rules} from './config.js'
 import {isOfficial} from './filter.js'
 
@@ -25,15 +26,15 @@ export function parseRules(input){
   return out
 }
 export const platforms=['App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','X','YouTube']
-export const kindLabels={discussion:'Обсуждения',guide:'Гайды',video:'Видео',review:'Отзывы',article:'Статьи',summary:'Выжимки',studio:'Наши источники'}
+export const kindLabels={...signals,summary:'Выжимки',studio:'Наши источники'}
 export function splitSources(cards,config){
   const list=[]
   for(const c of cards){
     const own=c.links.filter(l=>c.kind==='studio'||isOfficial(l,config))
     if(!own.length){list.push(c);continue}
     const rest=c.links.filter(l=>!own.includes(l))
-    if(rest.length)list.push({...c,links:rest,kind:rest[0].kind,summary:'Состав темы изменился после фильтрации. Откройте оставшиеся публикации для сверки.',previous:[]})
-    for(const [i,l] of own.entries())list.push({...c,kind:'studio',topic:c.kind==='studio'?c.topic:'studio-'+c.topic+'-'+i,
+    if(rest.length)list.push({...c,brief:undefined,signals:undefined,links:rest,kind:rest[0].kind,summary:'Состав темы изменился после фильтрации. Откройте оставшиеся публикации для сверки.',previous:[]})
+    for(const [i,l] of own.entries())list.push({...c,brief:undefined,signals:undefined,kind:'studio',topic:c.kind==='studio'?c.topic:'studio-'+c.topic+'-'+i,
       label:'studio',links:[l],title:l.title||c.title,summary:l.excerpt||l.citation||'',previous:[]})
   }
   return list
@@ -41,6 +42,6 @@ export function splitSources(cards,config){
 export function fits(c,types,sites){
   const own=c.kind==='studio'
   if(own&&!types.includes('studio'))return false
-  if(types.length&&!types.includes(c.kind))return false
+  if(types.length&&!signalsOf(c).some(s=>types.includes(s)))return false
   return !sites.length||c.links.some(l=>sites.includes(l.source))
 }

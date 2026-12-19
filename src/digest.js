@@ -21,7 +21,7 @@ async function savedReleases(db){
   return row?.releases?JSON.parse(row.releases):[]
 }
 export async function read(db,day) {
-  const archive=await all(db,"SELECT i.day, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
+  const archive=await all(db,"SELECT i.day, json_extract(i.report,'$.complete') AS complete, i.checked, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
   const latest=archive[0]?.day
   day ||=latest
   if(!day)return {archive,cards:[],report:null}
@@ -191,7 +191,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       }
       const prev=old?.links[0]
       const authorChapters=v.authorChapters?.length?v.authorChapters:prev?.coverage==='chapters'?prev.chapters:prev?.authorChapters
-      const card={title:v.aiTitle,summary:v.text,kind:'video',topic:g.id,links:[link({...v,authorChapters})],
+      const card={title:v.aiTitle,summary:v.text,brief:v.brief,signals:v.signals,briefRevision:v.briefRevision,kind:'video',topic:g.id,links:[link({...v,authorChapters})],
         label:/\bglitch\b|глитч|сбой/i.test(v.title+' '+v.text)?'report':'analysis',rank:Math.max(g.rank,old?.rank||0,11),
         previous:old&&old.label!=='title'?[old.summary,...(old.previous||[])].slice(0,2):[]}
       accepted.push(v)

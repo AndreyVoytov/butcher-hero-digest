@@ -37,7 +37,7 @@ export async function generate(env,messages,schema,request=fetch){
   const {id,model}=engine(env)
   if(id==='cloudflare'){
     if(!env.AI?.run)throw Error('config')
-    const result=await env.AI.run(model,{messages,temperature:0.15,max_tokens:1200,
+    const result=await env.AI.run(model,{messages,temperature:0.15,max_tokens:1650,
       response_format:{type:'json_schema',json_schema:schema}})
     return result.response
   }

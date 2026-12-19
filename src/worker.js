@@ -1,3 +1,4 @@
+import {enrichArchive} from './briefs.js'
 import {checkProvider,measure} from './quality.js'
 import {scan,analyzeKnownVideo} from './scout.js'
 import {saveRules} from './studio.js'
@@ -33,6 +34,12 @@ export default {
             /fetch|network|connection|DNS|TLS/i.test(e.message)?'network':/token|unexpected|parse/i.test(e.message)?'parse':e.name
           return reply({ok:false,error:safe?e.message:'Провайдер не ответил',type},502)
         }
+      }
+      if(url.pathname==='/api/briefs'&&req.method==='POST'){
+        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        const provider=url.searchParams.get('provider')==='gemini'?'gemini':'cloudflare'
+        try{return reply(await enrichArchive(env,Date.now(),provider))}
+        catch(e){return reply({error:/^HTTP \d+/.test(e.message)?e.message.slice(0,72):'Ошибка краткой выжимки'},502)}
       }
       if(url.pathname==='/api/assess'&&req.method==='POST'){
         if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)

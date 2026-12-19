@@ -5,7 +5,7 @@ if(!resp.ok)throw Error('Worker HTTP '+resp.status)
 const full=await resp.json()
 if(!full.cards.length)throw Error('Empty issue')
 const snapshot=[full]
-for(const {day,count} of full.archive.slice(1,3)){
+for(const {day,count} of full.archive.slice(1,4)){
   if(!count)continue
   const r=await fetch(new URL('/api/digest?day='+day,base))
   if(r.ok)snapshot.push(await r.json())

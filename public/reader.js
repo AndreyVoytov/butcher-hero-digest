@@ -1,3 +1,4 @@
+import {signalsOf,briefOf,signalNames} from './signals.js'
 import {defaults,fits,kindLabels,splitSources,platforms} from './studio.js'
 import {appleReleases} from './apple-releases.js'
 import {periods,combineReleases,validDay,inPeriod,periodText} from './period.js'
@@ -5,7 +6,7 @@ import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
 import {changes,counts,keyOf,selectLeads,patchDelta,queryPlan} from './insights.js'
 
-export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate}){
+export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
   const store='hero-reader-2'+(demo?'-demo':'')
   let prefs={marks:{},short:false}
@@ -62,7 +63,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     return '<section class="lead-block panel" data-kind="summary"><h2>'+icon('sparkle',19)+'Выжимки</h2>'+leads.map(({label,item:c},i)=>{
       const index=rows.indexOf(c)
       const links=c.links.map(l=>ext(l.url,esc(l.author||l.source))).join(' · ')
-      return '<details open class="lead lead-'+i+'"><summary><span class="lead-no">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+esc(c.title)+'</b></span>'+icon('down')+'</summary><div><p>'+esc(c.summary)+'</p>'+
+      return '<details open class="lead lead-'+i+'"><summary><span class="lead-no">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+esc(c.title)+'</b></span>'+icon('down')+'</summary><div><p>'+esc(prefs.short?briefOf(c):c.summary)+'</p>'+
         (c.links.length===1?links:'<details><summary>Первоисточники · '+c.links.length+'</summary>'+links+'</details>')+
         button('proof',index,esc(info(c))+' '+icon('next',14))+'</div></details>'
     }).join('')+'</section>'
@@ -73,26 +74,16 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const note=cited&&cited<c.links.length?'Для последней выжимки отобрано '+cited+' из '+c.links.length+' материалов.':
       c.links.length>6?'В один запрос к модели входит до шести материалов. Остальные доступны для сверки.':''
     const sorted=c.links.slice().sort((a,b)=>Number(!!b.reply)-Number(!!a.reply)||Number(!!b.citation)-Number(!!a.citation))
-    return '<p>'+esc(info(c))+'</p><small>'+esc(change)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p>'+(note?'<p>'+esc(note)+'</p>':'')+sorted.map(l=>(l.sentence?'<small>['+(c.links.indexOf(l)+1)+']</small>':'')+entry(l)).join('')
+    return '<p class="tally">'+esc(info(c))+'</p><small><a href="'+esc(link(c))+'">Выпуск за '+long(c.day)+'</a> · '+esc(change)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p>'+(note?'<p>'+esc(note)+'</p>':'')+sorted.map(l=>(l.sentence?'<small>['+(c.links.indexOf(l)+1)+']</small>':'')+entry(l)).join('')
   }
   function renderCard(c){
-    const index=rows.indexOf(c),m=state(c),[kind,change]=changes(c,data.history)
-    const mark=button('save',index,icon('bookmark',18),'class="mini" aria-pressed="'+!!m.saved+'" aria-label="'+(m.saved?'Убрать закладку':'В закладки')+'"')
-    const tools='<span class="mini-tools">'+mark+button('menu',index,icon('dots',20),'class="mini" aria-label="Действия с карточкой"')+'</span>'
-    const tag=kind==='new'||c.kind==='studio'||kind==='argument'&&c.links.some(l=>l.reply)?'':'<span class="change '+kind+'">'+esc(change)+'</span>'
-    const meta=(m.read?'<span class="read-flag">'+icon('check',14)+' Прочитано</span>':'')+tag+
+    const index=rows.indexOf(c),m=state(c)
+    const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
+    const meta=(m.read?'<span class="read-flag">'+icon('check',14)+' Прочитано</span>':'')+
       (m.error?'<span class="change rise">Проверить выжимку</span>':'')+(scope==='hidden'?button('restore',index,'Вернуть'):'')
-    const multi=c.links.length>1
-    const evidence=multi?'<div class="tally">'+esc(info(c))+'</div>':''
-    const proofLinks=c.links.filter(l=>l.citation||l.excerpt).sort((a,b)=>Number(!!b.reply)-Number(!!a.reply)||Number(!!b.citation)-Number(!!a.citation))
-    const selected=[]
-    for(const l of proofLinks)if(!selected.some(p=>p.source===l.source))selected.push(l)
-    for(const l of proofLinks)if(!selected.includes(l)&&selected.length<2)selected.push(l)
-    const snippets=selected.length&&c.kind!=='studio'?'<details class="citations"><summary>Фрагменты оригиналов · '+proofLinks.length+'</summary>'+
-      selected.slice(0,2).map(l=>'<blockquote>'+ext(l.url,esc(l.author||l.source)+(l.reply?' · ответ':''))+'<p>'+esc(l.citation||l.excerpt)+'</p></blockquote>').join('')+
-      (multi?button('proof',index,'Все публикации '+icon('next',14)):'')+'</details>':''
-    const scopeLine=(search||scope!=='issue'||range)?'<a class="issue-date" href="'+esc(link(c))+'">Выпуск за '+date(c.day)+'</a>':''
-    return card(c,index,{tools,meta,evidence,snippets,scopeLine,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
+    const categories=signalsOf(c)
+    const primary=categories.find(k=>types.includes(k))||categories[0]
+    return card(c,index,{tools,meta,primary,categories,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
   }
   function jump(topic){
     const index=rows.findIndex(c=>c.topic===topic&&c.day===data.day)
@@ -167,6 +158,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
   function paint(){
     caption()
     const global=range||search||['saved','hidden','review'].includes(scope)
+    notice(range,!!global)
     const pool=splitSources((global&&all?all:issue).filter(c=>inPeriod(c.day,range)),sourceConfig())
     const plan=queryPlan(search,pool,data.report)
     const list=pool.filter(c=>{
@@ -176,7 +168,9 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
       return plan.match(c)
     })
     platformPick(sources,sites)
-    typePick(kindLabels,types)
+    const byType=Object.fromEntries(signalNames.map(name=>[name,0]))
+    for(const c of list.filter(c=>fits(c,[],sites)))for(const name of signalsOf(c))byType[name]++
+    typePick(kindLabels,types,byType)
     $('#library').value=scope
     $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
     $('#density').setAttribute('aria-pressed',String(prefs.short))
@@ -234,6 +228,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
   function menu(c,id){
     const m=state(c)
     modal('Действия с карточкой','<p>'+esc(c.title)+'</p><div class="reader-actions">'+
+      button('save',id,m.saved?'Убрать из закладок':'Добавить в закладки')+
       button('read',id,m.read?'Отметить непрочитанным':'Отметить прочитанным')+
       button('share',id,'Скопировать ссылку')+button('proof',id,'Посмотреть материалы')+
       (visible(c)?button('hide',id,'Скрыть')+button('irrelevant',id,'Нерелевантно'):button('restore',id,'Вернуть в ленту'))+
@@ -258,7 +253,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     let position
     try{position=JSON.parse(sessionStorage.getItem(place()));sessionStorage.removeItem(place())}catch{}
     if(!position)return
-    types=position.types||[];sites=position.sites||[];scope=position.scope;search=$('#query').value=position.search
+    types=(position.types||[]).filter(t=>Object.hasOwn(kindLabels,t)||t==='none');sites=position.sites||[];scope=position.scope;search=$('#query').value=position.search
     if(search)searchBar(true)
     await refresh()
     for(const [id,n] of position.open){
@@ -341,12 +336,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     save()
     if($('dialog').open)$('dialog').close()
     if(['hide','irrelevant'].includes(act))pinned=''
-    if(act==='save'&&scope!=='saved'){
-      el.setAttribute('aria-pressed',String(bookmark(c)))
-      el.setAttribute('aria-label',bookmark(c)?'Убрать закладку':'В закладки')
-    }else{
-        paint()
-    }
+    paint()
     toast(act==='save'?(bookmark(c)?'В закладках':'Закладка удалена'):act==='irrelevant'||act==='hide'?'Карточка перемещена в скрытые':act==='restore'?'Карточка возвращена':'Отметка сохранена в браузере')
   })
   return async function render(body,demos,initial){
