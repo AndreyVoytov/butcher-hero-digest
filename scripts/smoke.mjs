@@ -42,6 +42,8 @@ try{
     await page.click('#bolt')
     assert.equal(await page.getAttribute('#bolt','aria-pressed'),'true')
     assert(await page.locator('article .preview').first().isVisible())
+    assert(await page.locator('.fold').evaluateAll(titles=>titles.every(title=>
+      title.querySelector('svg').getBoundingClientRect().top-title.getBoundingClientRect().top<12)))
     const set=page.locator('article').filter({hasText:'Легендарный пылающий сет'})
     assert.match(await set.locator('.preview').innerText(),/Гидр/)
     assert(!/Серёга/.test(await set.locator('.preview').innerText()))

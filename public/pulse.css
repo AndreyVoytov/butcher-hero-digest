@@ -84,8 +84,8 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 .story .label{color:#e4e6ed;font-size:12px}
 .story .by{overflow-wrap:anywhere}
 .story:has(.short[hidden]){padding-block:13px 6px}
-.story .fold{font-size:18px;padding-top:4px}
-.fold svg{margin-left:6px}
+.story .fold{font-size:18px;padding-top:4px;display:flex;align-items:flex-start;gap:6px}
+.fold svg{margin-top:.21em;color:#bfc0cd}
 .fold[aria-expanded=true] svg{transform:rotate(180deg)}
 .lead-block a{color:#e4e6ed;display:inline-flex;align-items:center;gap:3px;margin:6px 8px 0 0;font-size:13px}
 .settings-body{padding:16px 22px 22px;max-height:74dvh;overflow:auto}
@@ -183,7 +183,6 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 #calendar #applyDates:disabled{background:#282834;color:var(--muted)}
 .story .preview{font-size:14px;margin-top:7px;line-height:1.48}
 .story:has(.preview:not([hidden])) .story-foot{padding-top:5px;margin-top:10px;font-size:13px}
-.fold[aria-expanded=true] svg{transform:rotate(180deg)}
 @media(max-width:530px){
  #datebar{gap:6px;display:flex}
  #datebar button:not(#bolt){padding:6px 8px;gap:5px;font-size:12px}
