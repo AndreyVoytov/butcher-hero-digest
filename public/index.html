@@ -15,8 +15,8 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<main class="wrap">
-  <header class="hero">
+<header id="mast">
+  <div class="hero"><div class="wrap banner">
     <div class="topline">
       <h1><a class="logo" href="/" aria-label="Butcher pulse, последняя дата"><img src="/pulse.svg" width="36" height="36" alt="">Butcher pulse</a></h1>
       <span id="demoMark" hidden>Демо</span>
@@ -27,20 +27,26 @@
       <button id="version" aria-haspopup="dialog">Версия игры</button>
       <button id="bolt" aria-label="Краткий режим" aria-pressed="false" title="Показать краткие тексты"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg></button>
     </div>
-  </header>
-  <section aria-label="Материалы">
+  </div></div>
+  <div class="wrap filter-area">
+    <button id="filterPeek" type="button" aria-label="Развернуть фильтры" aria-controls="tools" aria-expanded="true" hidden></button>
+    <div id="tools">
     <div class="toolbar">
       <button type="button" id="searchToggle" aria-expanded="false" aria-controls="searchbar" aria-label="Поиск" title="Поиск"></button>
       <div class="pick" id="platform"></div>
       <div class="pick" id="types"></div>
     </div>
     <div id="searchbar" hidden>
-      <label class="query"><input id="query" type="search" maxlength="160" aria-label="Поиск" placeholder="Тема, автор или вопрос к архиву"></label>
+      <label class="query"><input id="query" type="text" inputmode="search" enterkeyhint="search" maxlength="160" aria-label="Поиск" placeholder="Тема, автор или вопрос к архиву"></label>
       <button id="searchClose" aria-label="Закрыть поиск"></button>
     </div>
+    </div>
     <div id="notice" role="status" hidden></div>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-label="Материалы">
     <div id="results" role="status"></div>
-    <div id="headlines"></div>
     <div id="feed" aria-live="polite"><div class="panel empty">Загружаем выпуск…</div></div>
   </section>
 </main>

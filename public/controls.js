@@ -25,6 +25,8 @@ export function pickList(root,label,icon,esc,change){
     change(chosen.length===defaults.length&&defaults.every(v=>chosen.includes(v))?[]:chosen.length?chosen:['none'])
   }
   panel.onclick=e=>{
+    const only=e.target.closest('[data-only]')
+    if(only){change([only.dataset.only]);toggle(false);open.focus();return}
     if(e.target.closest('[data-clear]')){change([]);toggle(false);open.focus()}
   }
   document.addEventListener('click',e=>{if(!root.contains(e.target))toggle(false)})
@@ -51,9 +53,10 @@ export function pickList(root,label,icon,esc,change){
       signature=next
       panel.innerHTML='<div><label><input type="checkbox" data-all>'+(root.id==='types'?'Все основные':'Все')+'</label><button data-clear>Сбросить</button></div>'+
         Object.entries(options).map(([key,name])=>(key==='summary'?'<small>Дополнительно</small>':'')+
-          '<label><input type="checkbox" value="'+esc(key)+'">'+
+          '<div class="option"><label><input type="checkbox" value="'+esc(key)+'">'+
           (counts&&Object.hasOwn(counts,key)?icon(key,18):'')+'<span>'+esc(name)+'</span>'+
-          (counts&&Object.hasOwn(counts,key)?'<span class="type-count" data-count="'+esc(key)+'"></span>':'')+'</label>').join('')
+          (counts&&Object.hasOwn(counts,key)?'<span class="type-count" data-count="'+esc(key)+'"></span>':'')+'</label>'+
+          '<button type="button" data-only="'+esc(key)+'" aria-label="Оставить только '+esc(name)+'" title="Оставить только '+esc(name)+'">'+icon('filter',15)+'</button></div>').join('')
     }
     panel.querySelector('[data-clear]').disabled=!active
     for(const el of panel.querySelectorAll('[data-count]'))el.textContent=counts[el.dataset.count]
@@ -66,7 +69,7 @@ export function pickList(root,label,icon,esc,change){
 }
 export function editSources({config,esc,modal,apply,demo}){
   const fields=Object.entries(sourceFields)
-  modal('Наши источники','<form id="studioForm"><p>Публикации этих авторов и сайтов скрыты из обычной ленты. Их можно открыть через «Типы» → «Наши источники». По одной записи в строке.</p>'+
+  modal('Наши источники','<form id="studioForm"><p>Автоматически проверяются <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@butcherheroplay">Butcher Hero Play</a> и <a target="_blank" rel="noopener noreferrer" href="https://t.me/s/butcherheroofficial">Butcher Hero Official в Telegram</a>.</p><p>Публикации этих авторов и сайтов скрыты из обычной ленты. Их можно открыть через «Типы» → «Наши источники». По одной записи в строке.</p>'+
     fields.map(([k,name])=>'<label>'+name+'<textarea spellcheck="false" rows="3" name="'+k+'">'+esc(config[k].join('\n'))+'</textarea></label>').join('')+
     '<div class="buttons"><button type="button" id="defaultRules">Исходный список</button><button type="submit">Сохранить для меня</button></div>'+
     '<button type="button" id="serverRules">Вернуть общий список</button>'+

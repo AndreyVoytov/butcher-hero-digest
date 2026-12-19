@@ -8,6 +8,8 @@ const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
 let demo=params.has('demo'), data, busy=false, timer
 const icons={
+ summary:'M10 4q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8zM19 2v6m-3-3h6',
+ filter:'M3 5h18l-7 8v6l-4 2v-8z',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  search:'M20 20l-5-5M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0',
  studio:'M3 21h18M5 21V4h10v17M15 9h4v12M8 8h3m-3 4h3m-3 4h3',
  dots:'M5 12h.4m6.6 0h.4m6.6 0h.4',compact:'M4 5h16M4 12h16M4 19h16',expand:'M4 4h16v6H4zM4 15h16M4 20h11',
@@ -32,13 +34,11 @@ const date=(s,format={day:'numeric',month:'short'})=>new Date(s).toLocaleString(
 const long=s=>date(s,{day:'numeric',month:'long',year:'numeric'})
 const time=s=>date(s,{hour:'2-digit',minute:'2-digit'})
 const ext=(url,body,cls='')=>/^https:\/\//.test(url)?`<a href="${esc(url)}" class="${cls}" target="_blank" rel="noopener noreferrer">${body}${icon('arrow',15)}</a>`:body
-const sources={
- 'YouTube':['yt',icon('youtube',24)],'Rutube':['rutube','<svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" fill-rule="evenodd" d="M4 4h10a6 6 0 0 1 2 11l5 5h-5l-5-5H8v5H4zm4 3v5h6a2.5 2.5 0 0 0 0-5z"/><circle cx="20" cy="4" r="3" fill="#b6c1d4" stroke="#232733"/></svg>'],
- 'Steam':['steam','<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="8" r="5"/><circle cx="16" cy="8" r="2"/><circle cx="7" cy="17" r="3.5"/><path d="m0 14 7 3 5-11M8 20l11-8"/></svg>'],
- 'Reddit':['reddit',icon('reddit',21)],'Telegram':['telegram',icon('telegram',22)],'Discord':['discord',icon('discord',21)],
- 'Google News':['news',icon('news',19)],'App Store':['apple',icon('appStore',22)],'X':['twitter','𝕏'],'Check-App':['checkapp','C'],'BH Wiki':['wiki','W']
-}
-const badge=name=>{const [cls,content]=sources[name]||['other',icon('link',15)];return `<span aria-hidden="true" class="brand ${cls}" title="${esc(name)}">${content}</span>`}
+const sources={YouTube:'youtube',Rutube:'rutube',Steam:'steam',Reddit:'reddit',Telegram:'telegram',Discord:'discord',
+  'Google News':'news','App Store':'appstore',X:'x','Check-App':'check','BH Wiki':'wiki'}
+const badge=name=>Object.hasOwn(sources,name)
+  ?'<img class="brand" alt="'+esc(name)+'" title="'+esc(name)+'" src="/brand-'+sources[name]+'.png" width="22" height="22">'
+  :'<span class="brand" title="'+esc(name)+'">'+icon('link',15)+'</span>'
 function moments(l){
   if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
   if(!l.chapters?.length)return ''
@@ -69,9 +69,7 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
   const tip='<button class="kind-mark" aria-label="'+esc(typeName)+'">'+icon(primary,26)+'<span role="tooltip">'+esc(typeName)+'</span></button>'
   const marks=sourceMarks(c.links).map(mark=>mark.more?'<span class="count">+'+mark.more+'</span>':
     badge(mark.name)+(mark.count>1?'<span class="count">'+mark.count+'</span>':'')).join('')
-  const formats={video:['film','Видео'],review:['review','Отзыв'],discussion:['chat','Обсуждение'],guide:['article','Руководство'],article:['article','Статья']}
-  const format=[...new Set(c.links.map(item=>item.kind))].filter(k=>Object.hasOwn(formats,k)).map(k=>formats[k])
-  const label=refs(c.links.length)+' · '+[...new Set(c.links.map(i=>i.source))].join(', ')+' · '+format.map(([,name])=>name).join(', ')
+  const label=refs(c.links.length)+' · '+[...new Set(c.links.map(i=>i.source))].join(', ')
   const openList=c.links.length>1||l.reply&&l.thread&&l.thread!==l.url||!/^https:\/\//.test(l.url)
   const proof='data-act="proof" data-n="'+index+'" aria-haspopup="dialog"'
   const action=openList?'<button class="more" '+proof+' title="Все первоисточники" aria-label="Все первоисточники">'+icon('open',23)+'</button>':
@@ -79,8 +77,7 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
   const preview=briefOf(c)
   return `<article id="story-${index}" data-kind="${esc(c.kind)}" data-signal="${primary}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
     <div class="story-heading">${tip}
-      ${short?'<button class="fold" aria-expanded="false" aria-controls="body-'+index+'">'+esc(c.title)+icon('down',16)+'</button>':'<h2>'+esc(c.title)+'</h2>'}
-      <time datetime="${esc(l.date)}" title="Дата публикации · ${long(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>
+      ${short?'<button class="fold" title="Показать полный текст" aria-expanded="false" aria-controls="body-'+index+'">'+esc(c.title)+'</button>':'<h2>'+esc(c.title)+'</h2>'}
     </div>
     ${meta?'<div class="badges">'+meta+'</div>':''}
     ${short&&preview?'<p class="preview">'+esc(preview)+'</p>':''}
@@ -89,8 +86,8 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
       ${c.previous?.length?'<details><summary>Ранее в выпуске</summary>'+c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':''}
     </div>
     <div class="story-foot">
-      <button class="by" ${proof} aria-label="Открыть источники · ${esc(label)}" title="${esc(label)}">${marks}${format.length?'<span class="format">'+format.map(([k])=>icon(k,20)).join('')+'</span>':''}</button>
-      <div class="foot-actions">${tools}${action}</div>
+      <button class="by" ${proof} aria-label="Открыть источники · ${esc(label)}" title="${esc(label)}">${marks}</button>
+      <div class="foot-actions"><time datetime="${esc(l.date)}" title="Дата публикации · ${long(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}${action}</div>
     </div>
   </article>`
 }
@@ -237,6 +234,7 @@ document.addEventListener('click',e=>{
     const preview=body.parentElement.querySelector('.preview')
     if(preview)preview.hidden=!body.hidden
     el.setAttribute('aria-expanded',String(!body.hidden))
+    el.title=body.hidden?'Показать полный текст':'Показать краткий текст'
     return
   }
   const {day,open}=el.dataset
@@ -250,6 +248,30 @@ document.addEventListener('click',e=>{
   }
 })
 button()
+const mast=$('#mast'),peek=$('#filterPeek'),tools=$('#tools')
+let lastY=0
+function foldFilters(fold){
+  tools.hidden=fold
+  peek.hidden=!fold
+  peek.setAttribute('aria-expanded',String(!fold))
+  if(fold){
+    const count=document.querySelectorAll('.pick.applied').length+Number(!!$('#query').value)
+    peek.innerHTML=icon('sliders',17)+'Фильтры'+(count?' · '+count:'')+icon('down',15)
+    peek.classList.toggle('active',!!count)
+  }
+}
+peek.onclick=()=>{foldFilters(false);lastY=scrollY;$('#searchToggle').focus({preventScroll:true})}
+new ResizeObserver(()=>document.documentElement.style.setProperty('--mast-height',mast.offsetHeight+'px')).observe(mast)
+window.addEventListener('scroll',()=>{
+  const y=Math.max(0,scrollY)
+  if(y<32||lastY-y>20){
+    if(tools.hidden)foldFilters(false)
+    lastY=y
+  }else if(y-lastY>24){
+    if(y>95&&!tools.hidden&&!document.querySelector('.pick-list:not([hidden]),dialog[open]')&&document.activeElement!==$('#query'))foldFilters(true)
+    lastY=y
+  }
+},{passive:true})
 try{await load(params.has('version')||params.has('from')?null:params.get('day'),true);if(params.has('panel'))await show(params.get('panel'),data,demo)}catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}

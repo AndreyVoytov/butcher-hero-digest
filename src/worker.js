@@ -1,3 +1,4 @@
+import {syncStudio} from './owned.js'
 import {enrichArchive} from './briefs.js'
 import {checkProvider,measure} from './quality.js'
 import {scan,analyzeKnownVideo} from './scout.js'
@@ -10,6 +11,10 @@ export default {
   async fetch(req,env) {
     const url=new URL(req.url)
     try{
+      if(url.pathname==='/api/studio/sync'&&req.method==='POST'){
+        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        return reply(await syncStudio(env))
+      }
       if(url.pathname==='/api/studio'&&req.method==='PUT'){
         const {status,...result}=await saveRules(req,env)
         return reply(result,status)
@@ -62,6 +67,7 @@ export default {
           return reply(await scan(env,true))
         }
         const result=await run(env,{force})
+        if(result)await syncStudio(env).catch(()=>console.warn('studio update skipped'))
         return result?reply(result):reply({error:'Сбор уже идёт или недавно завершён. Повторный запуск доступен раз в 15 минут.'},429)
       }
       if(url.pathname.startsWith('/api/'))return reply({error:'Нет такого маршрута'},404)
@@ -74,5 +80,6 @@ export default {
   async scheduled(event,env) {
     if(event.cron.startsWith('15 '))await scan(env)
     else await run(env,{force:true})
+    await syncStudio(env)
   }
 }

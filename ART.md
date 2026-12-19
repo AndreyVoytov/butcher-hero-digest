@@ -1,3 +1,7 @@
+# Значки площадок
+
+Файлы `public/brand-*.png` содержат цветные значки площадок. YouTube, Reddit, App Store, Check-App и Butcher Hero Wiki используют значки с исходных сайтов. Для Rutube, Steam, X, Telegram, Discord и Google News использованы значки доменов, полученные через кэш Google Favicons. Загрузка с сервера проекта не передаёт площадкам данные посетителя. Остальные значки интерфейса основаны на [Phosphor](https://github.com/phosphor-icons/core) или нарисованы в SVG.
+
 # Обложка
 
 Встроенный ImageGen, референс из задания Multicast Games. [Баннер](public/cover.webp) и [миниатюра для Tracker](public/icon.webp) получены из одного изображения.

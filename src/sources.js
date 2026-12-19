@@ -176,7 +176,7 @@ export function ytPublic(html,now) {
       text,coverage:text?'description':'title'}]
   })
 }
-export function feedVideos(xml){
+export function feedVideos(xml,include=keep){
   valid(xml.includes('<feed')&&xml.includes('</feed>'))
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(([,entry])=>{
     const id=tag(entry,'yt:videoId'),raw=decode(tag(entry,'media:description'))
@@ -186,7 +186,7 @@ export function feedVideos(xml){
       title:plain(tag(entry,'title')),raw,...videoText(raw)}
     const views=entry.match(/<media:statistics\b[^>]*views="(\d+)"/)?.[1]
     if(views)item.views=Number(views)
-    return keep(item)?[item]:[]
+    return include(item)?[item]:[]
   })
 }
 async function youtube({env,since,now,note}) {

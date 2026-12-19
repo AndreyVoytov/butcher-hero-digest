@@ -6,6 +6,8 @@ import {keep,select,keys,canonical} from '../src/filter.js'
 import {tweets,steamPosts,collect} from '../src/sources.js'
 import {run,read,dayOf,groupsFor} from '../src/digest.js'
 import worker from '../src/worker.js'
+import {syncStudio,studioVideos,telegramPosts} from '../src/owned.js'
+import {splitSources,defaults,fits} from '../public/studio.js'
 import {summarize} from '../src/ai.js'
 
 const now=Date.parse('2026-12-16T12:00Z')
@@ -27,6 +29,35 @@ function sqlite(){
 const load=(...items)=>async()=>[{source:'Блог',state:'ok',detail:'',items}]
 const ai=async(_,groups)=>groups.map(([i])=>({title:i.title,summary:i.text,label:'analysis'}))
 const options={now,force:true,load:load(review),ai}
+test('Официальные ленты не попадают в обычный выпуск, варианты сохраняют ссылки, повторный сбор не тратит ИИ',async()=>{
+  const env=sqlite()
+  await run(env,options)
+  const before=await read(env.DB)
+  const video=(id,res)=>'<entry><yt:videoId>'+id+'</yt:videoId><yt:channelId>UCCQfX0E5CQm-JsJxJSO-VZg</yt:channelId><name>Butcher Hero Play</name><title>BC_Explainer_SlimeBoss_001_'+res+' | Butcher Hero</title><published>'+when+'</published></entry>'
+  const xml='<feed>'+video('abc12345678','1080X1920')+video('abc12345679','1920X1080')+'</feed>'
+  const html='<div data-post="butcherheroofficial/60"><div class="tgme_widget_message_text js-message_text">A new place for a boss fight! #ButcherHero</div><time datetime="'+when+'"></time></div>'
+  assert.equal(studioVideos(xml).length,2)
+  assert.deepEqual(feedVideos(xml),[])
+  assert.deepEqual(studioVideos(xml.replaceAll('UCCQfX0E5CQm-JsJxJSO-VZg','someone-else')),[])
+  assert.deepEqual(telegramPosts(html.replace('butcherheroofficial/','unverified/')),[])
+  let calls=0
+  env.AI={run:async()=>{calls++;return {response:{post60:{title:'Новая арена',summary:'Новое место для боя с боссом!'}}}}}
+  const request=async url=>url.includes('t.me/')?html:xml
+  assert.equal((await syncStudio(env,request,now)).added,3)
+  assert.equal((await syncStudio(env,request,now)).added,0)
+  assert.equal(calls,1)
+  const {cards,studio}=await read(env.DB)
+  assert.deepEqual(cards,before.cards)
+  const list=splitSources(studio,defaults())
+  assert.equal(list.length,2)
+  assert.equal(list.filter(c=>fits(c,[],[])).length,0)
+  assert.equal(list.filter(c=>fits(c,['studio'],['Telegram'])).length,1)
+  assert.match(list.find(c=>c.links.length===2).summary,/1920×1080/)
+  const down=await syncStudio(env,async()=>{throw Error('HTTP 429')},now)
+  assert.equal(down.added,0)
+  assert.deepEqual((await read(env.DB)).studio,studio)
+  assert.equal((await worker.fetch(new Request('https://local/api/studio/sync',{method:'POST'}),env)).status,403)
+})
 test('Краткие тексты архива заполняются по токену. Повтор не расходует квоту и не меняет материалы',async()=>{
   const env=sqlite()
   await run(env,options)

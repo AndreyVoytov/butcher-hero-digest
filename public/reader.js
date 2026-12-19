@@ -21,6 +21,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     return [reviews===items?plural(items,{one:'отзыв',few:'отзыва',many:'отзывов'}):articleCount(items),
       authors&&plural(authors,{one:'автор',few:'автора',many:'авторов'}),sites===1?c.links[0].source:plural(sites,{one:'площадка',few:'площадки',many:'площадок'})].filter(Boolean).join(' · ')
   }
+  let highlighted=new Set()
   let data,issue=[],all,fetching,types=[],rows=[],scope='issue',search='',sites=[],version='',pinned='',historyCards,range,releasePeriods,sources,loadId=0
   const current=()=>new URL(location.href).searchParams.get('topic')
   function link(c){
@@ -58,16 +59,6 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
   }
   const button=(name,id,body,extra='')=>'<button type="button" data-act="'+name+'" data-n="'+id+'" '+extra+'>'+body+'</button>'
-  function highlights(leads){
-    if(!leads.length)return ''
-    return '<section class="lead-block panel" data-kind="summary"><h2>'+icon('sparkle',19)+'Выжимки</h2>'+leads.map(({label,item:c},i)=>{
-      const index=rows.indexOf(c)
-      const links=c.links.map(l=>ext(l.url,esc(l.author||l.source))).join(' · ')
-      return '<details open class="lead lead-'+i+'"><summary><span class="lead-no">0'+(i+1)+'</span><span><small>'+label+'</small><b>'+esc(c.title)+'</b></span>'+icon('down')+'</summary><div><p>'+esc(prefs.short?briefOf(c):c.summary)+'</p>'+
-        (c.links.length===1?links:'<details><summary>Первоисточники · '+c.links.length+'</summary>'+links+'</details>')+
-        button('proof',index,esc(info(c))+' '+icon('next',14))+'</div></details>'
-    }).join('')+'</section>'
-  }
   function proof(c){
     const change=c.kind==='studio'?'Наши источники':changes(c,data.history)[1]
     const cited=c.links.filter(l=>l.used===true).length
@@ -82,6 +73,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const meta=(m.read?'<span class="read-flag">'+icon('check',14)+' Прочитано</span>':'')+
       (m.error?'<span class="change rise">Проверить выжимку</span>':'')+(scope==='hidden'?button('restore',index,'Вернуть'):'')
     const categories=signalsOf(c)
+    if(highlighted.has(c))categories.unshift('summary')
     const primary=categories.find(k=>types.includes(k))||categories[0]
     return card(c,index,{tools,meta,primary,categories,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
   }
@@ -94,8 +86,15 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     node.focus({preventScroll:true})
   }
   const sourceConfig=()=>prefs.sources||data.sourceRules||defaults()
-  const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';paint()})
-  const typePick=pickList($('#types'),'Типы',icon,esc,v=>{types=v;pinned='';paint()})
+  const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';scrollTo(0,0);paint()})
+  const typePick=pickList($('#types'),'Типы',icon,esc,v=>{
+    types=v;pinned=''
+    const url=new URL(location.href)
+    url.searchParams.delete('type')
+    for(const key of v)if(Object.hasOwn(kindLabels,key))url.searchParams.append('type',key)
+    history.replaceState(null,'',url)
+    scrollTo(0,0);paint()
+  })
   function caption(){
     const global=!range&&(search||['saved','hidden','review'].includes(scope))
     const picker=(id,active,kind,title)=>{
@@ -170,17 +169,21 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     platformPick(sources,sites)
     const byType=Object.fromEntries(signalNames.map(name=>[name,0]))
     for(const c of list.filter(c=>fits(c,[],sites)))for(const name of signalsOf(c))byType[name]++
+    const studio=list.filter(c=>c.kind==='studio'&&fits(c,['studio'],sites))
+    const leads=selectLeads(list.filter(c=>fits(c,[],sites)))
+    highlighted=new Set(types.includes('summary')?leads.map(r=>r.item):[])
+    byType.studio=studio.length
+    byType.summary=leads.length
     typePick(kindLabels,types,byType)
     $('#library').value=scope
     $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
     $('#density').setAttribute('aria-pressed',String(prefs.short))
     const regular=list.filter(c=>fits(c,types,sites)||pinned===keyOf(c))
-    const short=types.includes('summary')?selectLeads(list.filter(c=>fits(c,[],sites))):[]
-    rows=[...regular,...short.map(r=>r.item).filter(c=>!regular.includes(c))]
+    rows=[...highlighted,...regular.filter(c=>!highlighted.has(c))]
     $('#total').textContent=(range?periodText(range):global&&all?'Все выпуски':long(data.day))+' · '+topics(rows.length)+' · '+articleCount(rows.reduce((n,c)=>n+c.links.length,0))
-    $('#headlines').innerHTML=highlights(short)
-    const context=search?(range?'Поиск за период':all?'Поиск по архиву':'В этом выпуске'):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
-    $('#results').innerHTML=context?esc(context)+' · '+topics(rows.length)+' '+button('reset',0,'Сбросить'):''
+    const searchedPeriod=range||(!all?{from:data.day,to:data.day}:{from:data.archive.at(-1).day,to:data.archive[0].day})
+    const context=search?'Поиск за период: '+periodText(searchedPeriod):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
+    $('#results').innerHTML=context?'<div class="results-line"><span>'+esc(context)+'</span><b>'+topics(rows.length)+'</b></div>':''
     if(search.includes('?')&&(rows.length||plan.hint)){
       const best=rows.slice().sort((a,b)=>counts(b.links).authors-counts(a.links).authors)[0]
       $('#results').innerHTML+='<section class="answer panel"><b>'+esc(plan.heading)+'</b>'+
@@ -190,13 +193,14 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     }
     const limited=sites.length||search||types.length||scope!=='issue'
     const msg=limited?'По этим фильтрам ничего не найдено':range?'Нет выпусков за выбранный период':issue.length?'Все темы скрыты или исключены':data.cards.length?'Пока доступны только заголовки':data.report?.complete?'Новых публикаций нет':'Проверка не завершена'
-    $('#feed').innerHTML=rows.length?regular.map(renderCard).join(''):'<div class="panel empty"><h2>'+msg+'</h2>'+
+    $('#feed').innerHTML=rows.length?rows.map(renderCard).join(''):'<div class="panel empty"><h2>'+msg+'</h2>'+
       (types.includes('studio')?'<p>Проверьте список в настройках или выберите другой выпуск.</p>':'')+
-      (limited?button('reset',0,'Сбросить фильтры'):button('archive',0,'Выбрать дату'))+'</div>'
+      (limited?'':button('archive',0,'Выбрать дату'))+'</div>'
   }
   let delay
   const refresh=async()=>{
     if(search||['saved','hidden','review'].includes(scope))await archive()
+    if(search)scrollTo(0,0)
     paint()
   }
   function searchBar(open){
@@ -216,7 +220,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     searchBar(true)
   }
   $('#searchClose').onclick=()=>{searchBar(false);search=$('#query').value='';paint();$('#searchToggle').focus()}
-  $('#query').onkeydown=e=>{if(e.key==='Escape')$('#searchClose').click()}
+  $('#query').onkeydown=e=>{if(e.key==='Escape')$('#searchClose').click();if(e.key==='Enter')e.target.blur()}
   $('#query').oninput=e=>{
     search=e.target.value.trim()
     pinned=''
@@ -244,7 +248,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const id=keyOf(c)
     prefs.marks[id]={...prefs.marks[id],[k]:v}
   }
-  const place=()=>store+'-scroll-'+(version||(range?range.from+'-'+range.to:data.day))+'-'+(current()||'')
+  const place=()=>store+'-scroll-'+(version||(range?range.from+'-'+range.to:data.day))+'-'+(current()||'')+'-'+new URL(location.href).searchParams.getAll('type').join(',')
   function remember(){
     const open=[...document.querySelectorAll('article details[open]')].map(d=>[d.closest('article').id,[...d.closest('article').querySelectorAll('details')].indexOf(d)])
     try{sessionStorage.setItem(place(),JSON.stringify({y:scrollY,types,sites,scope,search,open}))}catch{}
@@ -317,7 +321,6 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     if(!act)return
     if(act==='patch')return patch()
     if(act==='archive')return $('#archive').click()
-    if(act==='reset'){reset();paint();return}
     const c=rows[n]
     if(!c)return
     if(act==='menu')return menu(c,n)
@@ -353,6 +356,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     const releases=combineReleases(appleReleases,data.report.releases||[],data.releases||[])
     releasePeriods=periods(releases,data.archive[0].day)
     const params=new URL(location.href).searchParams
+    if(initial&&params.has('type'))types=params.getAll('type').filter(t=>Object.hasOwn(kindLabels,t))
     if(initial&&params.has('version'))await choosePeriod(releasePeriods.find(v=>v.version===params.get('version')),true)
     else if(initial&&params.has('from'))await choosePeriod({from:params.get('from'),to:params.get('to')},true)
     if(initial&&current()&&!range)pinned=data.day+'/'+current()
