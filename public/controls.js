@@ -26,8 +26,8 @@ export function pickList(root,label,icon,esc,change){
   }
   panel.onclick=e=>{
     const only=e.target.closest('[data-only]')
-    if(only){change([only.dataset.only]);toggle(false);open.focus();return}
-    if(e.target.closest('[data-clear]')){change([]);toggle(false);open.focus()}
+    if(only){change([only.dataset.only]);return}
+    if(e.target.closest('[data-clear]')){change([]);panel.querySelector('[data-all]').focus({preventScroll:true})}
   }
   document.addEventListener('click',e=>{if(!root.contains(e.target))toggle(false)})
   root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))toggle(false)})
@@ -61,6 +61,7 @@ export function pickList(root,label,icon,esc,change){
     panel.querySelector('[data-clear]').disabled=!active
     for(const el of panel.querySelectorAll('[data-count]'))el.textContent=counts[el.dataset.count]
     const chosen=active?selected:defaults
+    for(const btn of panel.querySelectorAll('[data-only]'))btn.setAttribute('aria-pressed',String(active&&chosen.length===1&&chosen[0]===btn.dataset.only))
     const all=panel.querySelector('[data-all]')
     all.checked=defaults.every(k=>chosen.includes(k))
     all.indeterminate=!all.checked&&defaults.some(k=>chosen.includes(k))

@@ -70,9 +70,6 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
     ...rotate(archive,slot*3).slice(0,3),...videos,...archive]).filter(i=>!rssRows.some(v=>v.url===i.url&&v.raw)).slice(0,4)
   const reviewed=new Set(archive.filter(i=>i.reviewed).map(i=>i.url))
   const config=env.DB?await sourceRules(env.DB):undefined
-  const candidates=unique([...videos,...archive,...items.filter(gameVideo)]).filter(i=>!reviewed.has(i.url)&&keep(i,config))
-  const gemini=await videoPass(env,candidates,now)
-  checks.push(gemini.check)
   let missing=0
   await Promise.all(targets.map(async v=>{
     try{
@@ -83,6 +80,13 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
       if(v.date)push([{...await enrich({...v},html),source:'YouTube'}])
     }catch{missing++}
   }))
+  // RSS can have a better description but no running time. Keep the watch/search metadata.
+  const pool=[...videos,...archive,...items.filter(gameVideo)]
+  const lengths=new Map(pool.filter(i=>i.duration>0).map(i=>[i.url,i.duration]))
+  const candidates=unique(pool).filter(i=>!reviewed.has(i.url)&&keep(i,config))
+    .map(i=>({...i,duration:lengths.get(i.url)}))
+  const gemini=await videoPass(env,candidates,now)
+  checks.push(gemini.check)
   checks.push({source:'Описания YouTube',state:missing?(missing===targets.length?'error':'partial'):'ok',found:targets.length-missing,detail:missing?'Без доступа к описанию · '+missing:''})
   for(const [host,path] of [['butcher-hero.com','/sitemap-en.xml'],['butcherhero.com','/sitemap-0.xml']]){
     push(await attempt(host,()=>fanSite(host,path,since,inspect)))

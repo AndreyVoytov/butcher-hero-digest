@@ -51,7 +51,7 @@ export async function acquire(db,now,force) {
   return token
 }
 export const release=(db,token)=>query(db,"DELETE FROM locks WHERE name='run' AND token=?",token).run()
-const link=i=>({...excerpt(i),...Object.fromEntries(['source','url','title','author','date','kind','handle','coverage','approx','version','thread','reply','updated','chapters','authorChapters','channelId','model','via','discoveredAt','views','used','citation','sentence','revision'].map(k=>[k,i[k]]))})
+const link=i=>({...excerpt(i),...Object.fromEntries(['source','url','title','author','date','kind','handle','coverage','approx','version','thread','reply','updated','duration','opinionSecond','chapters','authorChapters','channelId','model','via','discoveredAt','views','used','citation','sentence','revision'].map(k=>[k,i[k]]))})
 function prioritize(items) {
   return items.sort((a,b)=>Number(b.reply||false)-Number(a.reply||false) || Number(a.kind==='review')-Number(b.kind==='review') || b.date.localeCompare(a.date))
 }

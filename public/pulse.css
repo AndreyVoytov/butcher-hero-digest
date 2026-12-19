@@ -61,8 +61,9 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 .pick-list .option{display:flex;align-items:center}
 .pick-list .option label{flex:1;min-width:0}
 .option [data-only]{width:32px;height:35px;display:grid;place-items:center;color:#aaaabb;flex:none;cursor:pointer}
-.option [data-only]:is(:hover,:focus-visible){color:var(--accent)}
+.option [data-only]:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--accent)}
 .option [data-only]:hover svg{fill:var(--selection)}
+.option [data-only][aria-pressed=true] svg{fill:currentColor}
 .pick-list:not(.implicit) label:has(input:checked) .type-count{color:var(--accent)}
 .pick-list small{font-size:12px;padding:8px 9px 5px}
 .story{padding:20px 24px 12px;--tone:#bdbecd;scroll-margin-top:12px}
@@ -90,12 +91,25 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 .kind-mark:hover{color:var(--tone)}
 .foot-actions time{padding:0 4px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
 .story .story-foot{flex-wrap:nowrap;margin-top:14px;padding-top:8px;gap:6px}
-.foot-actions,.story-foot .by,.story-foot .more{display:flex;align-items:center}
+.foot-actions,.story-foot .by,.by .marks{display:flex;align-items:center}
 .foot-actions{gap:4px;margin-right:-6px;flex:none}
-.story-foot .mini,.story-foot .more{width:36px;height:36px;color:#b6b9c8;border-radius:9px;justify-content:center}
-.story-foot .more svg{width:23px}
-.story-foot .more:hover,.story-foot .mini:hover{background:#ffffff0a;color:#fff}
-.story-foot .by{width:fit-content;flex:none;gap:6px;min-height:36px;flex-wrap:wrap;max-width:calc(100% - 135px);color:#aaaebc}
+.story-foot .mini{width:36px;height:36px;color:#b6b9c8;border-radius:9px;justify-content:center}
+.story-foot .mini:hover{background:#ffffff0a;color:#fff}
+.story-foot .by{flex:1;min-width:0;gap:7px;min-height:36px;color:#aaaebc}
+.by .marks{gap:inherit;flex-wrap:wrap}
+.by>svg{flex:none;stroke-width:1.5}
+.by[aria-expanded=true]>svg{transform:rotate(180deg)}
+.by[aria-expanded=true] .marks,.by[aria-expanded=false] .collapse{display:none}
+.by .collapse{font-size:13px}
+.story-foot .by:hover,.story-foot .by[aria-expanded=true]{color:#eceef6}
+.source-drawer{padding:0;list-style:none;margin:4px 0 0}
+.source-drawer li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.source-drawer li+li{border-top:1px solid var(--line)}
+.source-drawer .brand{flex:none;margin:1px 0 0;width:19px;height:19px}
+.source-drawer a{color:#e4e6ed;font-weight:600}
+.source-drawer a:hover{color:var(--accent);text-decoration:underline}
+.source-drawer small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.brand:not([alt="BH Wiki"]){opacity:.75}
 .by .brand,.by .brand+.brand{display:inline-flex;margin:0}
 .by .count{font-size:12px;background:#323440;border-radius:7px;min-width:19px;line-height:20px;padding-inline:4px;margin:0 2px 0 -3px}
 img.brand{object-fit:contain;border-radius:5px;background:none;vertical-align:middle}
@@ -152,8 +166,7 @@ img.brand{object-fit:contain;border-radius:5px;background:none;vertical-align:mi
  .story .story-foot{margin-top:12px;padding-top:5px}
  .story-foot .by{gap:4px}
  .story-foot img.brand{width:20px;height:20px}
- .story-foot .by{max-width:calc(100% - 120px)}
- .story-foot .more,.story-foot .mini{width:34px}
+ .story-foot .mini{width:34px}
 }
 @media(max-width:380px){
  .banner{padding-inline:1px}

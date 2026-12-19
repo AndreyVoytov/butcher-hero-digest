@@ -1,4 +1,4 @@
-import {enrich,videoText} from './video.js'
+import {enrich,videoText,sampleText} from './video.js'
 import {decode} from 'html-entities'
 import {watch,rules} from './config.js'
 import {keep,canonical} from './filter.js'
@@ -170,9 +170,11 @@ export function ytPublic(html,now) {
     if(!m) return []
     const units={second:1,minute:60,hour:3600,day:86400,week:604800,month:2592000,year:31536000,s:1,m:60,h:3600,d:86400,w:604800,mo:2592000,y:31536000}
     const author=v.ownerText?.runs?.[0]
+    const clock=v.lengthText?.simpleText
+    const duration=/^(?:\d+:)?\d{1,2}:[0-5]\d$/.test(clock)?clock.split(':').reduce((n,x)=>n*60+Number(x),0):undefined
     const text=v.detailedMetadataSnippets?.[0]?.snippetText?.runs?.map(r=>r.text).join('')||''
     return [{kind:'video',title:v.title.runs.map(r=>r.text).join(''),author:author?.text,channelId:author?.navigationEndpoint?.browseEndpoint?.browseId,handle:author?.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl,
-      url:'https://www.youtube.com/watch?v='+v.videoId,date:iso(now-m[1]*units[m[2]]*1000),approx:true,
+      url:'https://www.youtube.com/watch?v='+v.videoId,duration,date:iso(now-m[1]*units[m[2]]*1000),approx:true,
       text,coverage:text?'description':'title'}]
   })
 }
@@ -208,11 +210,14 @@ async function youtube({env,since,now,note}) {
     const hits=await json('https://www.googleapis.com/youtube/v3/search?'+params,headers)
     if(!hits.items.length) return []
     const ids=hits.items.map(v=>v.id.videoId).join(',')
-    const videos=await json('https://www.googleapis.com/youtube/v3/videos?part=snippet&id='+ids,headers)
+    const videos=await json('https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id='+ids,headers)
     const channels=await json('https://www.googleapis.com/youtube/v3/channels?part=snippet&id='+[...new Set(videos.items.map(v=>v.snippet.channelId))].join(','),headers)
     const handles=new Map(channels.items.map(c=>[c.id,c.snippet.customUrl]))
-    return videos.items.map(({id,snippet:s})=>({kind:'video',author:s.channelTitle,handle:handles.get(s.channelId),date:iso(s.publishedAt),
-      url:'https://www.youtube.com/watch?v='+id,title:plain(s.title),...videoText(s.description)}))
+    return videos.items.map(({id,snippet:s,contentDetails})=>{
+      const [,h=0,m=0,sec=0]=contentDetails?.duration?.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/)||[]
+      return {kind:'video',author:s.channelTitle,handle:handles.get(s.channelId),date:iso(s.publishedAt),
+        duration:(h*3600+m*60+Number(sec))||undefined,url:'https://www.youtube.com/watch?v='+id,title:plain(s.title),...videoText(s.description)}
+    })
   },note)
 }
 
@@ -229,8 +234,9 @@ async function wiki({since,note,now}){
     const stamp=valid(html.match(/"dateModified":"([0-9-]+)"/)?.[1])
     if(Date.parse(stamp)<since)return []
     const title=plain(tag(html,'h1'))
-    const text=plain(valid(html.split('class="doc-body prose-content"')[1]).split('</div>')[0].replace(/^[^>]*>/,''))
-    return [{url,date:iso(stamp),title:valid(title),author:'Butcher Hero Wiki',scoped:true,kind:'guide',text:valid(text),coverage:'excerpt',updated:true}]
+    const body=valid(html.split('class="doc-body prose-content"')[1]).split(/<aside\b|<\/article>/)[0]
+    const text=plain(body.replace(/^[^>]*>/,''))
+    return [{url,date:iso(stamp),title:valid(title),author:'Butcher Hero Wiki',scoped:true,kind:'guide',text:sampleText(valid(text)),coverage:'excerpt',updated:true}]
   },note)
 }
 const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'YouTube':youtube,'Reddit':reddit,'X':xSearch}

@@ -95,7 +95,9 @@ const topics=[
 export function topic(item) {
   const seed = item.thread || item.url
   if(item.kind==='video'&&/как (?:за)?донат|как оплатить|how to pay/i.test(item.title))return 'post-'+hash(canonical(seed))
-  const key=topics.find(([,rx])=>rx.test(item.title)) || topics.find(([,rx])=>rx.test(item.text?.slice(0,380)))
+  // A passing reference in generated narration is not a topic shared by two videos.
+  const key=topics.find(([,rx])=>rx.test(item.title)) ||
+    (item.coverage!=='gemini'&&topics.find(([,rx])=>rx.test(item.text?.slice(0,380))))
   if (key?.[0]==='blocked-chest')return key[0]
   if (!key && item.kind==='review' && /really pleasantly surprised|overall great game|fun and entertaining|enjoyable|классная игра/i.test(item.title+' '+item.text))return 'first-impressions'
   if (key && !/stuck|застрял|crash|вылет|исчез|пропал/i.test(item.title)) return key[0]

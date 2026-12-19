@@ -43,17 +43,29 @@ function moments(l){
   if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
   if(!l.chapters?.length)return ''
   const list=l.chapters.map(m=>l.source==='YouTube'?ext(l.url+'&t='+Number(m.seconds)+'s',esc(m.time))+' '+esc(m.title):esc(m.time+' '+m.title))
-  return '<details class="moments"><summary>'+(l.coverage==='gemini'?'Примерные отметки ИИ':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
+  return '<details class="moments"><summary>'+(l.sampled?'Проверенные кадры':l.coverage==='gemini'?'Примерные отметки ИИ':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
+}
+function opinionLink(l){
+  const s=l.opinionSecond
+  if(l.source!=='YouTube'||!Number.isInteger(s)||s<0||s>=(l.duration||86400))return ''
+  const stamp=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+  return '<small>'+ext(l.url+'&t='+s+'s','Оценка автора · '+stamp)+'</small>'
 }
 function entry(l){
   return `<div class="source-link"><div>${badge(l.source)}<b>${esc(l.source)}</b>
     ${l.author!==l.source?' · '+esc(l.author):''} · ${l.approx?'≈ ':''}${long(l.date)}</div>
-    ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${coverage[l.coverage]||''}${l.version?' · v'+esc(l.version):''}</small>
+    ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${l.sampled?'По отдельным кадрам ролика':coverage[l.coverage]||''}${l.version?' · v'+esc(l.version):''}</small>
     ${l.context?'<small>Исходное сообщение</small><blockquote>'+esc(l.context)+'</blockquote>':''}
     ${l.revision?'<small>Предыдущий текст · '+date(l.revision.date)+'</small><blockquote>'+esc(l.revision.excerpt)+'</blockquote><small>Новая редакция</small>':''}
     ${l.excerpt||l.citation?'<blockquote>'+esc(l.citation||l.excerpt)+'</blockquote>':''}
     ${l.used===true?'<small>Передано модели при последней обработке</small>':''}
-    ${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
+    ${opinionLink(l)}${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
+}
+function compactSource(l){
+  const name=l.title||l.author||'Публикация'
+  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date)].filter(Boolean)
+  const title=/^https:\/\//.test(l.url)?'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)
+  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.map(esc).join(' · ')+'</small></div></li>'
 }
 function linkedSummary(c){
   const sentences=c.summary.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
@@ -70,10 +82,6 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
   const marks=sourceMarks(c.links).map(mark=>mark.more?'<span class="count">+'+mark.more+'</span>':
     badge(mark.name)+(mark.count>1?'<span class="count">'+mark.count+'</span>':'')).join('')
   const label=refs(c.links.length)+' · '+[...new Set(c.links.map(i=>i.source))].join(', ')
-  const openList=c.links.length>1||l.reply&&l.thread&&l.thread!==l.url||!/^https:\/\//.test(l.url)
-  const proof='data-act="proof" data-n="'+index+'" aria-haspopup="dialog"'
-  const action=openList?'<button class="more" '+proof+' title="Все первоисточники" aria-label="Все первоисточники">'+icon('open',23)+'</button>':
-    '<a class="more" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer" title="Открыть оригинал" aria-label="Открыть оригинал · '+esc(l.source)+'">'+icon('open',23)+'</a>'
   const preview=briefOf(c)
   return `<article id="story-${index}" data-kind="${esc(c.kind)}" data-signal="${primary}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
     <div class="story-heading">${tip}
@@ -86,9 +94,12 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
       ${c.previous?.length?'<details><summary>Ранее в выпуске</summary>'+c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':''}
     </div>
     <div class="story-foot">
-      <button class="by" ${proof} aria-label="Открыть источники · ${esc(label)}" title="${esc(label)}">${marks}</button>
-      <div class="foot-actions"><time datetime="${esc(l.date)}" title="Дата публикации · ${long(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}${action}</div>
+      <button type="button" class="by" aria-expanded="false" aria-controls="sources-${index}" aria-label="Источники · ${esc(label)}" title="${esc(label)}">
+        <span class="marks">${marks}</span><span class="collapse">Свернуть</span>${icon('down',18)}
+      </button>
+      <div class="foot-actions"><time datetime="${esc(l.date)}" title="Дата публикации · ${long(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}</div>
     </div>
+    <ul class="source-drawer" id="sources-${index}" hidden>${c.links.map(compactSource).join('')}</ul>
   </article>`
 }
 const dismissed=new Set()
@@ -228,6 +239,13 @@ $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
   if(!el)return
+  if(el.classList.contains('by')){
+    const list=document.getElementById(el.getAttribute('aria-controls'))
+    list.hidden=!list.hidden
+    el.setAttribute('aria-expanded',String(!list.hidden))
+    el.setAttribute('aria-label',(list.hidden?'Источники':'Свернуть источники')+' · '+el.title)
+    return
+  }
   if(el.classList.contains('fold')){
     const body=document.getElementById(el.getAttribute('aria-controls'))
     body.hidden=!body.hidden
