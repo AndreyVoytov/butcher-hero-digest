@@ -174,7 +174,27 @@ img.brand{object-fit:contain;border-radius:5px;background:none;vertical-align:mi
 #keyForm input[type=password],#keyForm select{margin-top:6px;display:block;width:100%;border-radius:8px;padding:10px;color:#fff;background:#15151d;border:1px solid #444456;font:inherit}
 #keyHint{font-size:13px;color:#b6b6c7}
 #publishRules,#keyForm button[type=submit]{background:var(--accent);color:#192214;border-radius:9px;font-size:14px;font-weight:800;padding:11px 20px}
-#publishRules{margin-top:12px}
+#publishRules{margin-top:8px;width:100%}
+#publishRules:disabled{opacity:.45;cursor:default}
+#profileRows h3{font-size:13px;color:#b2b3c2;margin:15px 0 4px}
+#profileRows h3:first-child{margin-top:0}
+.profile-row{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.profile-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.profile-row a{display:inline-flex;align-items:center;max-width:100%;color:#d9e7f4;text-decoration:none}
+.profile-row .brand{flex-shrink:0}
+#content .profile-row>div>a{font-size:13px;font-weight:600}
+#content .profile-row small a{font-size:12px;color:#a6aabb;font-weight:500}
+.profile-row a svg{flex-shrink:0}
+.profile-row a:hover,#addProfile summary:hover{color:var(--accent)}
+.profile-row a svg{margin-left:3px;vertical-align:middle}
+#content .profile-row small{display:block;font-size:12px;margin-top:2px}
+.profile-row small a{color:#9fa4b6}
+.profile-row button{color:var(--muted);padding:8px}
+.profile-row button:hover{color:#f0aec9}
+#addProfile{padding-top:15px}
+#addProfile summary{color:var(--accent);cursor:pointer;list-style:none;font-weight:700;font-size:14px}
+#insertProfile{background:#30303e;border-radius:8px;padding:10px 12px;font-size:14px;margin-block:10px}
+#ruleError:empty{display:none}
 #content #keyError,#content #ruleError,.check-row .warn,.audit-table .warn{color:#f0aec9}
 #sidebar .check-row{padding:7px 0 10px;border-bottom:1px solid #ffffff0c}
 .check-row small{display:block}

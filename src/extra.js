@@ -32,7 +32,7 @@ export async function comments(video,key){
   const headers={'X-Goog-Api-Key':key}
   const read=async path=>JSON.parse(await get('https://www.googleapis.com/youtube/v3/'+path+'&textFormat=plainText&maxResults=50',headers))
   const data=await read('commentThreads?part=snippet,replies&order=time&videoId='+new URL(video.url).searchParams.get('v'))
-  const mapped=(c,parent)=>({title:video.title,text:c.snippet.textDisplay,author:c.snippet.authorDisplayName,
+  const mapped=(c,parent)=>({title:video.title,text:c.snippet.textDisplay,author:c.snippet.authorDisplayName,channelId:c.snippet.authorChannelId?.value,
     url:video.url+'&lc='+encodeURIComponent(c.id),thread:parent?video.url+'&lc='+encodeURIComponent(parent.id):video.url,
     reply:true,context:parent?.snippet.textDisplay||video.title,kind:'discussion',scoped:true,coverage:'full',
     date:c.snippet.publishedAt,source:'YouTube'})

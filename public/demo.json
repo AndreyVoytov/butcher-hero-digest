@@ -6,7 +6,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 16,
+        "count": 19,
         "failed": [
           {
             "source": "App Store",
@@ -31,7 +31,7 @@
         "day": "2026-12-18",
         "complete": 0,
         "checked": "2026-12-18T05:00:46.025Z",
-        "count": 10,
+        "count": 15,
         "failed": [
           {
             "source": "App Store",
@@ -56,7 +56,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -81,7 +81,7 @@
         "day": "2026-12-16",
         "complete": 0,
         "checked": "2026-12-16T18:51:50.872Z",
-        "count": 38,
+        "count": 45,
         "failed": [
           {
             "source": "App Store",
@@ -107,24 +107,6 @@
     "scout": {
       "channels": [
         {
-          "url": "https://discord.gg/D3pwHpSdX",
-          "platform": "Discord",
-          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
-          "from": "InterestPlay",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
-          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
-          "checked": "2026-12-18T16:15:30.871Z",
-          "name": "Сервер користувача Interestplay",
-          "members": 3,
-          "expires": "2026-12-17T16:52:53+00:00",
-          "guild": "1560702726097342474",
-          "state": "error",
-          "lastOk": "2026-12-16T15:06:39.397Z",
-          "detail": "HTTP 429",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/4A35cCYy",
           "platform": "Discord",
           "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
@@ -147,102 +129,6 @@
           "checked": "2026-12-19T04:15:30.804Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/piyaniy_bomzh",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
-          "members": 20,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegemss",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ReDLine Shop 🤑 | Донат в игры",
-          "members": 1891,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 413,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/myzikantbatvinnin",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "МУЗЫЧКА ОТ BATVINNINA",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 366,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/mobilegameyt1",
@@ -278,7 +164,7 @@
           "via": "https://www.youtube.com/watch?v=9VL7J9FsH4I",
           "from": "ViRoMax",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "ViRoMax | Butcher hero",
@@ -294,7 +180,7 @@
           "via": "https://www.youtube.com/watch?v=45eYSTdlQZc",
           "from": "BethoStudio",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "BethoStudio",
@@ -381,44 +267,158 @@
           "lastOk": "2026-12-19T16:15:31.040Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-19T16:15:31.040Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 413,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1892,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 366,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-19T16:15:31.040Z",
+          "checked": "2026-12-19T22:15:30.798Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 10,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 12,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 4,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 5,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
               "found": 14,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 55,
+              "found": 42,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Дневной предел видео",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -431,35 +431,35 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Steam Reviews",
@@ -477,7 +477,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             },
             {
               "source": "Индекс X и Reddit",
@@ -486,7 +487,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             }
           ],
           "samples": {
@@ -521,74 +523,79 @@
               "Индекс X и Reddit": null,
               "YouTube · Hook n Chew RPG": 17,
               "YouTube · ButcherHero гайд": 14
+            },
+            "2026-12-20": {
+              "YouTube · Butcher Hero": 12,
+              "YouTube · Butcher Hero discord telegram": 5,
+              "YouTube · Butcher Hero XP Hero": 14
             }
           },
           "reach": {
             "1uBYh_0Eo6w": {
               "initial": 2114,
-              "views": 3236,
+              "views": 3341,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "MU3iNDJ5ivU": {
               "initial": 2315,
-              "views": 3729,
+              "views": 3865,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "h3WvQ-ZhNfc": {
               "initial": 2689,
-              "views": 3690,
+              "views": 3796,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "n1GgKdlgbFM": {
               "initial": 2727,
-              "views": 3292,
+              "views": 3318,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "6siZRHQZLsA": {
               "initial": 21335,
-              "views": 26624,
+              "views": 27041,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "IrZHvXgAy2c": {
               "initial": 13483,
-              "views": 23170,
+              "views": 24092,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dg9K0HIq2Io": {
               "initial": 8853,
-              "views": 11624,
+              "views": 11902,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "hZuJ8UmOuHY": {
               "initial": 2246,
-              "views": 2662,
+              "views": 2690,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "To2sE0K6N3o": {
               "initial": 7957,
-              "views": 9124,
+              "views": 9226,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "jnLfdabB4Ek": {
               "initial": 3277,
-              "views": 3592,
+              "views": 3609,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "aNjMWC1LRbM": {
               "initial": 1616,
-              "views": 1883,
+              "views": 1923,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "TCyT7unvWT0": {
               "initial": 5045,
@@ -598,75 +605,75 @@
             },
             "Zp8r2e47IJk": {
               "initial": 2670,
-              "views": 5520,
+              "views": 5592,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "okaowi7y2F0": {
               "initial": 2110,
-              "views": 2883,
+              "views": 2948,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-EHzedfRXwE": {
               "initial": 3300,
-              "views": 3622,
+              "views": 3643,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "Vgcqcrsyk2o": {
               "initial": 9934,
-              "views": 11091,
+              "views": 11153,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dhdWSOE3sZ4": {
               "initial": 11156,
-              "views": 12472,
+              "views": 12593,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "D7rJmwU4NSA": {
               "initial": 3529,
-              "views": 3687,
+              "views": 3701,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "eTco-uyFoG4": {
               "initial": 8906,
-              "views": 9636,
+              "views": 9688,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LawwB6KDIhE": {
               "initial": 3483,
-              "views": 3634,
+              "views": 3644,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "bnAKuX2-RTI": {
               "initial": 6593,
-              "views": 6674,
+              "views": 6676,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "QeJVJ3F3x2M": {
               "initial": 4276,
-              "views": 4427,
+              "views": 4432,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "ZY5hBMeMdMc": {
               "initial": 11908,
-              "views": 12140,
+              "views": 12158,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "9VL7J9FsH4I": {
               "initial": 7957,
-              "views": 8001,
+              "views": 8018,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "tGYrHzaJ1CE": {
               "initial": 4341,
@@ -862,9 +869,9 @@
             },
             "e4tvvnUflMM": {
               "initial": 85,
-              "views": 146,
+              "views": 227,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-18T16:15:30.871Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4nVU1muzsjI": {
               "initial": 331,
@@ -952,15 +959,15 @@
             },
             "Ct0Ck3t6xlY": {
               "initial": 1212,
-              "views": 1624,
+              "views": 1635,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-wLCnYcla7Y": {
               "initial": 1175,
-              "views": 1187,
+              "views": 1190,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "8s9yCY5L5Ac": {
               "initial": 12845,
@@ -1240,9 +1247,9 @@
             },
             "H-BPAk5RBC0": {
               "initial": 151,
-              "views": 8643,
+              "views": 9092,
               "first": "2026-12-17T16:15:30.559Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4xZ5-fh32Ko": {
               "initial": 2255,
@@ -1342,51 +1349,51 @@
             },
             "OwyfcqJtyro": {
               "initial": 1343,
-              "views": 2285,
+              "views": 2321,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "46rCuCmRiU0": {
               "initial": 1537,
-              "views": 1756,
+              "views": 1777,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AGicYXd-RGk": {
               "initial": 671,
-              "views": 740,
+              "views": 751,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "2i4j2DsDVaY": {
               "initial": 4508,
-              "views": 5305,
+              "views": 5404,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AuQVwREWOSQ": {
               "initial": 2561,
-              "views": 2711,
+              "views": 2741,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "84RwAiMHSj0": {
               "initial": 20350,
-              "views": 21797,
+              "views": 22099,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "CrNkMA3V5qk": {
               "initial": 9412,
-              "views": 9565,
+              "views": 9596,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "PIgDkLN44Q0": {
               "initial": 3626,
-              "views": 3668,
+              "views": 3670,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LshjFJWqllc": {
               "initial": 7271,
@@ -1498,15 +1505,15 @@
             },
             "45eYSTdlQZc": {
               "initial": 607,
-              "views": 1552,
+              "views": 1742,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NIK2O_Evp1c": {
               "initial": 682,
-              "views": 1670,
+              "views": 1910,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "rJwwGyy8pX8": {
               "initial": 541,
@@ -1540,15 +1547,15 @@
             },
             "eLLVj1sJCTY": {
               "initial": 190,
-              "views": 366,
+              "views": 601,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NVFCiUkkfCE": {
               "initial": 134,
-              "views": 1083,
+              "views": 1708,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "I-Gu1Mn7uyc": {
               "initial": 1378,
@@ -1558,25 +1565,25 @@
             },
             "LfRabDBYZNk": {
               "initial": 99,
-              "views": 99,
+              "views": 493,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "1SQ34K5T0c0": {
               "initial": 128,
-              "views": 128,
+              "views": 671,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "znVt92Wwqac": {
               "initial": 642,
-              "views": 642,
+              "views": 861,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             }
           },
           "refs": [],
-          "found": 3,
+          "found": 2,
           "verified": 7,
           "id": "worker",
           "count": 17
@@ -1782,37 +1789,125 @@
       "YouTube"
     ],
     "sourceRules": {
-      "accounts": [
-        "Multicast Games",
-        "multicast_games",
-        "multicastgameslimited",
-        "butcherheroplay",
-        "UCCQfX0E5CQm-JsJxJSO-VZg",
-        "butcherofficialhero",
-        "butcherheroofficial",
-        "butcher_hero_official",
-        "butcherhero",
-        "butcherhero_mod"
-      ],
-      "domains": [
-        "multicastgames.com",
-        "multicast.games",
-        "multicastgames.org",
-        "aimulticast.org"
-      ],
-      "originals": [
-        "store.steampowered.com/news/app/4744010",
-        "steamcommunity.com/games/4744010/announcements",
-        "youtube.com/@butcherheroplay",
-        "youtube.com/channel/uccqfx0e5cqm-jsjxjso-vzg",
-        "t.me/butcherheroofficial",
-        "instagram.com/butcher_official_hero",
-        "tiktok.com/@multicast_games",
-        "discord.gg/vnesabrtff",
-        "x.com/multicast_games",
-        "twitter.com/multicast_games",
-        "reddit.com/r/butcherheroofficial",
-        "facebook.com/butcherheroofficial"
+      "profiles": [
+        {
+          "url": "https://www.youtube.com/@butcherheroplay",
+          "proof": "https://multicastgames.com/",
+          "platform": "YouTube",
+          "scope": "profile",
+          "h": "youtube.com",
+          "path": "/@butcherheroplay",
+          "handle": "butcherheroplay",
+          "id": "UCCQfX0E5CQm-JsJxJSO-VZg"
+        },
+        {
+          "url": "https://t.me/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "Telegram",
+          "scope": "profile",
+          "h": "t.me",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://x.com/multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "X",
+          "scope": "profile",
+          "h": "x.com",
+          "path": "/multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.tiktok.com/@multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "TikTok",
+          "scope": "profile",
+          "h": "tiktok.com",
+          "path": "/@multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.instagram.com/butcher_official_hero/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Instagram",
+          "scope": "profile",
+          "h": "instagram.com",
+          "path": "/butcher_official_hero",
+          "handle": "butcher_official_hero"
+        },
+        {
+          "url": "https://www.facebook.com/ButcherHeroofficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Facebook",
+          "scope": "profile",
+          "h": "facebook.com",
+          "path": "/ButcherHeroofficial",
+          "handle": "ButcherHeroofficial"
+        },
+        {
+          "url": "https://vk.ru/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "VK",
+          "scope": "profile",
+          "h": "vk.ru",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://www.reddit.com/user/multicast-games/",
+          "proof": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/",
+          "platform": "Reddit",
+          "scope": "profile",
+          "h": "reddit.com",
+          "path": "/user/multicast-games",
+          "handle": "multicast-games"
+        },
+        {
+          "url": "https://multicastgames.com/",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Сайт",
+          "scope": "site",
+          "h": "multicastgames.com",
+          "path": "",
+          "handle": ""
+        },
+        {
+          "url": "https://store.steampowered.com/news/app/4744010",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "store.steampowered.com",
+          "path": "/news/app/4744010",
+          "handle": "4744010"
+        },
+        {
+          "url": "https://steamcommunity.com/games/4744010/announcements",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "steamcommunity.com",
+          "path": "/games/4744010/announcements",
+          "handle": "announcements"
+        },
+        {
+          "url": "https://www.reddit.com/r/ButcherHeroOfficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Reddit",
+          "scope": "community",
+          "h": "reddit.com",
+          "path": "/r/ButcherHeroOfficial",
+          "handle": "ButcherHeroOfficial"
+        },
+        {
+          "url": "https://discord.gg/VnESabRtfF",
+          "proof": "https://multicastgames.com/",
+          "platform": "Discord",
+          "scope": "community",
+          "h": "discord.gg",
+          "path": "/VnESabRtfF",
+          "handle": "VnESabRtfF"
+        }
       ]
     },
     "history": [
@@ -1837,6 +1932,76 @@
             "date": "2026-12-17T16:00:17.000Z",
             "source": "YouTube",
             "author": "ViRoMax"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-18",
+        "topic": "reddit-1ynvo1g",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-18T13:35:43.000Z",
+            "source": "Reddit",
+            "author": "sibince1983"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-18",
+        "topic": "reddit-1ynmyw1",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-18T13:34:43.000Z",
+            "source": "Reddit",
+            "author": "protector-q8"
+          },
+          {
+            "date": "2026-12-18T04:50:07.000Z",
+            "source": "Reddit",
+            "author": "Strict-Ad-9637"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-18",
+        "topic": "reddit-1ynad7i",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T23:37:19.000Z",
+            "source": "Reddit",
+            "author": "DeliciousBrick7919"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-18",
+        "topic": "reddit-1ylz7pk",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-18T11:09:55.000Z",
+            "source": "Reddit",
+            "author": "WildProposal6183"
+          },
+          {
+            "date": "2026-12-18T10:14:22.000Z",
+            "source": "Reddit",
+            "author": "LevelFinancial3429"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-18",
+        "topic": "reddit-1yljmbm",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-18T13:26:30.000Z",
+            "source": "Reddit",
+            "author": "KronckTE"
           }
         ]
       },
@@ -1945,6 +2110,52 @@
             "date": "2026-12-18T00:00:00.000Z",
             "source": "BH Wiki",
             "author": "Butcher Hero Wiki"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1yn8sal",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T19:54:54.000Z",
+            "source": "Reddit",
+            "author": "Kiiaru"
+          },
+          {
+            "date": "2026-12-17T18:44:30.000Z",
+            "source": "Reddit",
+            "author": "IceTea0069"
+          },
+          {
+            "date": "2026-12-17T17:47:15.000Z",
+            "source": "Reddit",
+            "author": "sibince1983"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1ym94ug",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T00:11:44.000Z",
+            "source": "Reddit",
+            "author": "vpuma1"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1ykmep4",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T12:54:39.000Z",
+            "source": "Reddit",
+            "author": "sibince1983"
           }
         ]
       },
@@ -2367,6 +2578,120 @@
             "source": "App Store",
             "version": "2.1.3",
             "author": "john;:/-"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ymcjrc",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T15:58:15.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T15:37:39.000Z",
+            "source": "Reddit",
+            "author": "Viktar33"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ym94ug",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T17:19:51.000Z",
+            "source": "Reddit",
+            "author": "Nini506"
+          },
+          {
+            "date": "2026-12-16T13:04:40.000Z",
+            "source": "Reddit",
+            "author": "m1ke_el"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylz7pk",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T07:02:24.000Z",
+            "source": "Reddit",
+            "author": "Abzan_physicist"
+          },
+          {
+            "date": "2026-12-16T03:12:47.000Z",
+            "source": "Reddit",
+            "author": "Da7m-1200"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylc4z0",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:16:31.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:15:43.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:11:41.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykp8yx",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:20:30.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykkthm",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:18:38.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykcvsf",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T16:25:55.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T12:06:51.000Z",
+            "source": "Reddit",
+            "author": "Jeanmcr89"
           }
         ]
       },
@@ -3569,6 +3894,133 @@
         "briefRevision": 2
       },
       {
+        "topic": "reddit-1yoi108",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Новичок не понимает, какие функции уже доступны",
+        "summary": "В ответ на просьбу новичка о помощи Tosaku_7 перечисляет портал на первом острове, шахту и промокоды. Он считает их недоработанными. Версию игры участники не указали.",
+        "brief": "Игрок называет портал, шахту и ввод промокодов недоработанными. Версия игры неизвестна.",
+        "signals": [
+          "complaint",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yoi108/soy_nuevo/19udgbhah6doi/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Tosaku_7",
+            "handle": "Tosaku_7",
+            "kind": "discussion",
+            "date": "2026-12-19T19:56:25.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1yoi108/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "It doesn't work. The portal on…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yoi108/soy_nuevo/",
+            "title": "Soy nuevo",
+            "source": "Reddit",
+            "author": "New_Drummer4",
+            "handle": "New_Drummer4",
+            "kind": "discussion",
+            "date": "2026-12-19T07:27:13.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1yoi108/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1yorfcb",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Ускоряется ли восстановление здоровья перед победой",
+        "summary": "Автор ролика заметил, что при низком запасе здоровья противник быстрее лечится. В ответ ему написали, что такое поведение ожидаемо. Как меняется скорость лечения, участники не измеряли.",
+        "brief": "По наблюдению автора, раненый противник лечится быстрее. Другой игрок считает это обычной механикой.",
+        "signals": [
+          "question",
+          "balance"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yorfcb/is_this_normal/19ud8kga32vxe/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Waste_Recording_9972",
+            "handle": "Waste_Recording_9972",
+            "kind": "discussion",
+            "date": "2026-12-19T17:02:39.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1yorfcb/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Quick answer: Yes Long answer: Yes…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yorfcb/is_this_normal/",
+            "title": "Is this normal ?",
+            "source": "Reddit",
+            "author": "Jazzlike-District213",
+            "handle": "Jazzlike-District213",
+            "kind": "discussion",
+            "date": "2026-12-19T16:21:30.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1yorfcb/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1yo73qm",
+        "kind": "discussion",
+        "label": "report",
+        "title": "На Android не применяются сохранённые фильтры",
+        "summary": "Due_Direction6548 сообщает, что выбранные настройки фильтров не применяются уже больше двух месяцев. О том, что на iOS они работают, автор знает только со слов других игроков.",
+        "brief": "Игрок сообщает о сбое пресетов фильтров на Android. На iOS он сам их не проверял.",
+        "signals": [
+          "bug",
+          "complaint"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yo73qm/filter_presets_wont_apply/",
+            "title": "Filter presets won't apply.",
+            "source": "Reddit",
+            "author": "Due_Direction6548",
+            "handle": "Due_Direction6548",
+            "kind": "discussion",
+            "date": "2026-12-18T21:42:08.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1yo73qm/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Filter presets aren't applying, and this…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
         "topic": "lead-1nwms2c8gp0ay",
         "kind": "video",
         "label": "title",
@@ -3720,6 +4172,225 @@
       "complete": false
     },
     "observations": [
+      {
+        "from": "2026-12-19",
+        "to": "2026-12-19",
+        "source": "Reddit",
+        "method": "web",
+        "checked": "2026-12-19T23:32:12.920Z",
+        "state": "partial",
+        "detail": "Повторная проверка r/ButcherHeroOfficial по открытым данным Reddit. Указаны даты публикаций. Включены ответы игроков. В выпуск попали только сообщения, для которых хватило контекста.",
+        "items": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yoi108/soy_nuevo/19udgbhah6doi/",
+            "date": "2026-12-19T19:56:25.000Z",
+            "title": "Tosaku_7 · Новичок не понимает, какие функции уже доступны"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yoi108/soy_nuevo/",
+            "date": "2026-12-19T07:27:13.000Z",
+            "title": "New_Drummer4 · Новичок не понимает, какие функции уже доступны"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yorfcb/is_this_normal/19ud8kga32vxe/",
+            "date": "2026-12-19T17:02:39.000Z",
+            "title": "Waste_Recording_9972 · Ускоряется ли восстановление здоровья перед победой"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yorfcb/is_this_normal/",
+            "date": "2026-12-19T16:21:30.000Z",
+            "title": "Jazzlike-District213 · Ускоряется ли восстановление здоровья перед победой"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yo73qm/filter_presets_wont_apply/",
+            "date": "2026-12-18T21:42:08.000Z",
+            "title": "Due_Direction6548 · На Android не применяются сохранённые фильтры"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-18",
+        "to": "2026-12-18",
+        "source": "Reddit",
+        "method": "web",
+        "checked": "2026-12-19T23:32:12.920Z",
+        "state": "partial",
+        "detail": "Повторная проверка r/ButcherHeroOfficial по открытым данным Reddit. Указаны даты публикаций. Включены ответы игроков. В выпуск попали только сообщения, для которых хватило контекста.",
+        "items": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/two_movie_posters_for_butcher_a_doomsday_b_dune/19ubmflgley9s/",
+            "date": "2026-12-18T19:19:15.000Z",
+            "title": "Nini506 · Two movie posters for Butcher: A — Doomsday, B — Dune. Vote A or "
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynzw8f/обзор_на_обновление_22_лимит_на_активации/",
+            "date": "2026-12-18T16:36:47.000Z",
+            "title": "ViRoMax · Обзор на обновление 2.2. (лимит на активации промокодов закончили"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynvo1g/am_i_bugged/",
+            "date": "2026-12-18T13:35:43.000Z",
+            "title": "sibince1983 · Игрок просит объяснить разницу в уроне"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynmyw1/обновление_игры_версия_22/19ub72dh2aqlg/",
+            "date": "2026-12-18T13:34:43.000Z",
+            "title": "protector-q8 · В версии 2.2 игрокам не хватает равных условий"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynmyw1/обновление_игры_версия_22/",
+            "date": "2026-12-18T04:50:07.000Z",
+            "title": "Strict-Ad-9637 · В версии 2.2 игрокам не хватает равных условий"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yljmbm/coloquei_alma_caotica_aqui_mais_nao_funciona/19ub6p6lupmsh/",
+            "date": "2026-12-18T13:26:30.000Z",
+            "title": "KronckTE · Когда сработает гарантия зачарования"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19ub0lv539yox/",
+            "date": "2026-12-18T11:09:55.000Z",
+            "title": "WildProposal6183 · Зачем ускорять сбор эпических предметов"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19uay4nskg1cy/",
+            "date": "2026-12-18T10:14:22.000Z",
+            "title": "LevelFinancial3429 · Зачем ускорять сбор эпических предметов"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynad7i/oyunda_sıkışıp_kaldım/19ua5prdciwuc/",
+            "date": "2026-12-17T23:37:19.000Z",
+            "title": "DeliciousBrick7919 · Как вернуться на старт, если персонаж застрял"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykqedb/butchers_raiding_solo_again_drop_your_best_excuse/19ua18jy4ddac/",
+            "date": "2026-12-17T21:56:55.000Z",
+            "title": "Sensitive-Basis-2584 · Butcher’s raiding solo again. Drop your best excuse in the commen"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-17",
+        "to": "2026-12-17",
+        "source": "Reddit",
+        "method": "web",
+        "checked": "2026-12-19T23:32:12.920Z",
+        "state": "partial",
+        "detail": "Повторная проверка r/ButcherHeroOfficial по открытым данным Reddit. Указаны даты публикаций. Включены ответы игроков. В выпуск попали только сообщения, для которых хватило контекста.",
+        "items": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/19u9vsmvag8dd/",
+            "date": "2026-12-17T19:54:54.000Z",
+            "title": "Kiiaru · Куда вложить накопленные души"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/19u9snli2h6ch/",
+            "date": "2026-12-17T18:44:30.000Z",
+            "title": "IceTea0069 · Куда вложить накопленные души"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/",
+            "date": "2026-12-17T17:47:15.000Z",
+            "title": "sibince1983 · Куда вложить накопленные души"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynad7i/oyunda_sıkışıp_kaldım/",
+            "date": "2026-12-17T18:50:10.000Z",
+            "title": "Odd-Application-6926 · Oyunda sıkışıp kaldım"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykmep4/gameplay_rewards/19u9d1twq069u/",
+            "date": "2026-12-17T12:54:39.000Z",
+            "title": "sibince1983 · Где проверить прогресс задания в Township"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/19u8f0tb1n7qc/",
+            "date": "2026-12-17T00:11:44.000Z",
+            "title": "vpuma1 · Что даёт повышение уровня самоцвета"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-16",
+        "to": "2026-12-16",
+        "source": "Reddit",
+        "method": "web",
+        "checked": "2026-12-19T23:32:12.920Z",
+        "state": "partial",
+        "detail": "Повторная проверка r/ButcherHeroOfficial по открытым данным Reddit. Указаны даты публикаций. Включены ответы игроков. В выпуск попали только сообщения, для которых хватило контекста.",
+        "items": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/19u7wnghngq8w/",
+            "date": "2026-12-16T17:19:51.000Z",
+            "title": "Nini506 · На что потратить пыль в начале игры"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/",
+            "date": "2026-12-16T13:04:40.000Z",
+            "title": "m1ke_el · На что потратить пыль в начале игры"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykcvsf/saya_sudh_top_up_tapi_gak_masuk_bagaimna_ini/19u7u8uifr9c5/",
+            "date": "2026-12-16T16:25:55.000Z",
+            "title": "Methos_02 · Покупка оплачена, а предметы не пришли"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykcvsf/saya_sudh_top_up_tapi_gak_masuk_bagaimna_ini/19u7iov859vyd/",
+            "date": "2026-12-16T12:06:51.000Z",
+            "title": "Jeanmcr89 · Покупка оплачена, а предметы не пришли"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykc6gb/чому_характеристиках_не_вказують_що_там_є_ліміт/19u7u376kt88x/",
+            "date": "2026-12-16T16:22:24.000Z",
+            "title": "Methos_02 · Чому характеристиках не вказують що там є ліміт для чого я вклада"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykp8yx/je_nai_pas_accès_aux_gemmes_gratuites/19u7u05tglm04/",
+            "date": "2026-12-16T16:20:30.000Z",
+            "title": "Methos_02 · Почему у части игроков нет заданий на кристаллы"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykkthm/daily_challenge_stuck/19u7tx6b06550/",
+            "date": "2026-12-16T16:18:38.000Z",
+            "title": "Methos_02 · Задание больше недели требует топоры и молоты"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7ttrcw3ptv/",
+            "date": "2026-12-16T16:16:31.000Z",
+            "title": "Methos_02 · Ранний переход в золотую лигу усложнил бои"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7tsgyv8lfk/",
+            "date": "2026-12-16T16:15:43.000Z",
+            "title": "Methos_02 · Ранний переход в золотую лигу усложнил бои"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7tm0aqh1tu/",
+            "date": "2026-12-16T16:11:41.000Z",
+            "title": "Methos_02 · Ранний переход в золотую лигу усложнил бои"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ymcjrc/drop_rate_bug/19u7t0fuepq4i/",
+            "date": "2026-12-16T15:58:15.000Z",
+            "title": "Methos_02 · Почему последний враг даёт меньше предметов"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ymcjrc/drop_rate_bug/",
+            "date": "2026-12-16T15:37:39.000Z",
+            "title": "Viktar33 · Почему последний враг даёт меньше предметов"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19u754142hjhh/",
+            "date": "2026-12-16T07:02:24.000Z",
+            "title": "Abzan_physicist · Улучшение древа душ не даёт ожидаемый заряд"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/",
+            "date": "2026-12-16T03:12:47.000Z",
+            "title": "Da7m-1200 · Улучшение древа душ не даёт ожидаемый заряд"
+          }
+        ]
+      },
       {
         "from": "2026-12-16",
         "to": "2026-12-19",
@@ -4272,7 +4943,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 16,
+        "count": 19,
         "failed": [
           {
             "source": "App Store",
@@ -4297,7 +4968,7 @@
         "day": "2026-12-18",
         "complete": 0,
         "checked": "2026-12-18T05:00:46.025Z",
-        "count": 10,
+        "count": 15,
         "failed": [
           {
             "source": "App Store",
@@ -4322,7 +4993,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -4347,7 +5018,7 @@
         "day": "2026-12-16",
         "complete": 0,
         "checked": "2026-12-16T18:51:50.872Z",
-        "count": 38,
+        "count": 45,
         "failed": [
           {
             "source": "App Store",
@@ -4373,24 +5044,6 @@
     "scout": {
       "channels": [
         {
-          "url": "https://discord.gg/D3pwHpSdX",
-          "platform": "Discord",
-          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
-          "from": "InterestPlay",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
-          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
-          "checked": "2026-12-18T16:15:30.871Z",
-          "name": "Сервер користувача Interestplay",
-          "members": 3,
-          "expires": "2026-12-17T16:52:53+00:00",
-          "guild": "1560702726097342474",
-          "state": "error",
-          "lastOk": "2026-12-16T15:06:39.397Z",
-          "detail": "HTTP 429",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/4A35cCYy",
           "platform": "Discord",
           "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
@@ -4413,102 +5066,6 @@
           "checked": "2026-12-19T04:15:30.804Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/piyaniy_bomzh",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
-          "members": 20,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegemss",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ReDLine Shop 🤑 | Донат в игры",
-          "members": 1891,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 413,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/myzikantbatvinnin",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "МУЗЫЧКА ОТ BATVINNINA",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 366,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/mobilegameyt1",
@@ -4544,7 +5101,7 @@
           "via": "https://www.youtube.com/watch?v=9VL7J9FsH4I",
           "from": "ViRoMax",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "ViRoMax | Butcher hero",
@@ -4560,7 +5117,7 @@
           "via": "https://www.youtube.com/watch?v=45eYSTdlQZc",
           "from": "BethoStudio",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "BethoStudio",
@@ -4647,44 +5204,158 @@
           "lastOk": "2026-12-19T16:15:31.040Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-19T16:15:31.040Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 413,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1892,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 366,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-19T16:15:31.040Z",
+          "checked": "2026-12-19T22:15:30.798Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 10,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 12,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 4,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 5,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
               "found": 14,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 55,
+              "found": 42,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Дневной предел видео",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -4697,35 +5368,35 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Steam Reviews",
@@ -4743,7 +5414,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             },
             {
               "source": "Индекс X и Reddit",
@@ -4752,7 +5424,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             }
           ],
           "samples": {
@@ -4787,74 +5460,79 @@
               "Индекс X и Reddit": null,
               "YouTube · Hook n Chew RPG": 17,
               "YouTube · ButcherHero гайд": 14
+            },
+            "2026-12-20": {
+              "YouTube · Butcher Hero": 12,
+              "YouTube · Butcher Hero discord telegram": 5,
+              "YouTube · Butcher Hero XP Hero": 14
             }
           },
           "reach": {
             "1uBYh_0Eo6w": {
               "initial": 2114,
-              "views": 3236,
+              "views": 3341,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "MU3iNDJ5ivU": {
               "initial": 2315,
-              "views": 3729,
+              "views": 3865,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "h3WvQ-ZhNfc": {
               "initial": 2689,
-              "views": 3690,
+              "views": 3796,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "n1GgKdlgbFM": {
               "initial": 2727,
-              "views": 3292,
+              "views": 3318,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "6siZRHQZLsA": {
               "initial": 21335,
-              "views": 26624,
+              "views": 27041,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "IrZHvXgAy2c": {
               "initial": 13483,
-              "views": 23170,
+              "views": 24092,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dg9K0HIq2Io": {
               "initial": 8853,
-              "views": 11624,
+              "views": 11902,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "hZuJ8UmOuHY": {
               "initial": 2246,
-              "views": 2662,
+              "views": 2690,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "To2sE0K6N3o": {
               "initial": 7957,
-              "views": 9124,
+              "views": 9226,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "jnLfdabB4Ek": {
               "initial": 3277,
-              "views": 3592,
+              "views": 3609,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "aNjMWC1LRbM": {
               "initial": 1616,
-              "views": 1883,
+              "views": 1923,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "TCyT7unvWT0": {
               "initial": 5045,
@@ -4864,75 +5542,75 @@
             },
             "Zp8r2e47IJk": {
               "initial": 2670,
-              "views": 5520,
+              "views": 5592,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "okaowi7y2F0": {
               "initial": 2110,
-              "views": 2883,
+              "views": 2948,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-EHzedfRXwE": {
               "initial": 3300,
-              "views": 3622,
+              "views": 3643,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "Vgcqcrsyk2o": {
               "initial": 9934,
-              "views": 11091,
+              "views": 11153,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dhdWSOE3sZ4": {
               "initial": 11156,
-              "views": 12472,
+              "views": 12593,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "D7rJmwU4NSA": {
               "initial": 3529,
-              "views": 3687,
+              "views": 3701,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "eTco-uyFoG4": {
               "initial": 8906,
-              "views": 9636,
+              "views": 9688,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LawwB6KDIhE": {
               "initial": 3483,
-              "views": 3634,
+              "views": 3644,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "bnAKuX2-RTI": {
               "initial": 6593,
-              "views": 6674,
+              "views": 6676,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "QeJVJ3F3x2M": {
               "initial": 4276,
-              "views": 4427,
+              "views": 4432,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "ZY5hBMeMdMc": {
               "initial": 11908,
-              "views": 12140,
+              "views": 12158,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "9VL7J9FsH4I": {
               "initial": 7957,
-              "views": 8001,
+              "views": 8018,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "tGYrHzaJ1CE": {
               "initial": 4341,
@@ -5128,9 +5806,9 @@
             },
             "e4tvvnUflMM": {
               "initial": 85,
-              "views": 146,
+              "views": 227,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-18T16:15:30.871Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4nVU1muzsjI": {
               "initial": 331,
@@ -5218,15 +5896,15 @@
             },
             "Ct0Ck3t6xlY": {
               "initial": 1212,
-              "views": 1624,
+              "views": 1635,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-wLCnYcla7Y": {
               "initial": 1175,
-              "views": 1187,
+              "views": 1190,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "8s9yCY5L5Ac": {
               "initial": 12845,
@@ -5506,9 +6184,9 @@
             },
             "H-BPAk5RBC0": {
               "initial": 151,
-              "views": 8643,
+              "views": 9092,
               "first": "2026-12-17T16:15:30.559Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4xZ5-fh32Ko": {
               "initial": 2255,
@@ -5608,51 +6286,51 @@
             },
             "OwyfcqJtyro": {
               "initial": 1343,
-              "views": 2285,
+              "views": 2321,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "46rCuCmRiU0": {
               "initial": 1537,
-              "views": 1756,
+              "views": 1777,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AGicYXd-RGk": {
               "initial": 671,
-              "views": 740,
+              "views": 751,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "2i4j2DsDVaY": {
               "initial": 4508,
-              "views": 5305,
+              "views": 5404,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AuQVwREWOSQ": {
               "initial": 2561,
-              "views": 2711,
+              "views": 2741,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "84RwAiMHSj0": {
               "initial": 20350,
-              "views": 21797,
+              "views": 22099,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "CrNkMA3V5qk": {
               "initial": 9412,
-              "views": 9565,
+              "views": 9596,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "PIgDkLN44Q0": {
               "initial": 3626,
-              "views": 3668,
+              "views": 3670,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LshjFJWqllc": {
               "initial": 7271,
@@ -5764,15 +6442,15 @@
             },
             "45eYSTdlQZc": {
               "initial": 607,
-              "views": 1552,
+              "views": 1742,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NIK2O_Evp1c": {
               "initial": 682,
-              "views": 1670,
+              "views": 1910,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "rJwwGyy8pX8": {
               "initial": 541,
@@ -5806,15 +6484,15 @@
             },
             "eLLVj1sJCTY": {
               "initial": 190,
-              "views": 366,
+              "views": 601,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NVFCiUkkfCE": {
               "initial": 134,
-              "views": 1083,
+              "views": 1708,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "I-Gu1Mn7uyc": {
               "initial": 1378,
@@ -5824,25 +6502,25 @@
             },
             "LfRabDBYZNk": {
               "initial": 99,
-              "views": 99,
+              "views": 493,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "1SQ34K5T0c0": {
               "initial": 128,
-              "views": 128,
+              "views": 671,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "znVt92Wwqac": {
               "initial": 642,
-              "views": 642,
+              "views": 861,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             }
           },
           "refs": [],
-          "found": 3,
+          "found": 2,
           "verified": 7,
           "id": "worker",
           "count": 17
@@ -5850,6 +6528,30 @@
       ]
     },
     "studio": [
+      {
+        "topic": "studio-1sha73k1nqol0a",
+        "kind": "studio",
+        "label": "studio",
+        "title": "Студия предложила выбрать кинопостер",
+        "summary": "В официальном сообществе команда предлагает проголосовать за один из двух постеров с героем игры. Варианты отсылают к «Судному дню» и «Дюне».",
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/two_movie_posters_for_butcher_a_doomsday_b_dune/",
+            "title": "Two movie posters for Butcher: A — Doomsday, B — Dune. Vote A or B.",
+            "source": "Reddit",
+            "author": "multicast-games",
+            "handle": "multicast-games",
+            "kind": "discussion",
+            "date": "2026-12-18T12:57:26.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ynuvoa/",
+            "coverage": "title",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 0
+      },
       {
         "title": "Голосование за постер",
         "summary": "Два постера фильма для Butcher: А — Судный день, Б — Дюна. Проголосуйте за А или Б.",
@@ -6069,40 +6771,174 @@
       "YouTube"
     ],
     "sourceRules": {
-      "accounts": [
-        "Multicast Games",
-        "multicast_games",
-        "multicastgameslimited",
-        "butcherheroplay",
-        "UCCQfX0E5CQm-JsJxJSO-VZg",
-        "butcherofficialhero",
-        "butcherheroofficial",
-        "butcher_hero_official",
-        "butcherhero",
-        "butcherhero_mod"
-      ],
-      "domains": [
-        "multicastgames.com",
-        "multicast.games",
-        "multicastgames.org",
-        "aimulticast.org"
-      ],
-      "originals": [
-        "store.steampowered.com/news/app/4744010",
-        "steamcommunity.com/games/4744010/announcements",
-        "youtube.com/@butcherheroplay",
-        "youtube.com/channel/uccqfx0e5cqm-jsjxjso-vzg",
-        "t.me/butcherheroofficial",
-        "instagram.com/butcher_official_hero",
-        "tiktok.com/@multicast_games",
-        "discord.gg/vnesabrtff",
-        "x.com/multicast_games",
-        "twitter.com/multicast_games",
-        "reddit.com/r/butcherheroofficial",
-        "facebook.com/butcherheroofficial"
+      "profiles": [
+        {
+          "url": "https://www.youtube.com/@butcherheroplay",
+          "proof": "https://multicastgames.com/",
+          "platform": "YouTube",
+          "scope": "profile",
+          "h": "youtube.com",
+          "path": "/@butcherheroplay",
+          "handle": "butcherheroplay",
+          "id": "UCCQfX0E5CQm-JsJxJSO-VZg"
+        },
+        {
+          "url": "https://t.me/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "Telegram",
+          "scope": "profile",
+          "h": "t.me",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://x.com/multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "X",
+          "scope": "profile",
+          "h": "x.com",
+          "path": "/multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.tiktok.com/@multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "TikTok",
+          "scope": "profile",
+          "h": "tiktok.com",
+          "path": "/@multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.instagram.com/butcher_official_hero/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Instagram",
+          "scope": "profile",
+          "h": "instagram.com",
+          "path": "/butcher_official_hero",
+          "handle": "butcher_official_hero"
+        },
+        {
+          "url": "https://www.facebook.com/ButcherHeroofficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Facebook",
+          "scope": "profile",
+          "h": "facebook.com",
+          "path": "/ButcherHeroofficial",
+          "handle": "ButcherHeroofficial"
+        },
+        {
+          "url": "https://vk.ru/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "VK",
+          "scope": "profile",
+          "h": "vk.ru",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://www.reddit.com/user/multicast-games/",
+          "proof": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/",
+          "platform": "Reddit",
+          "scope": "profile",
+          "h": "reddit.com",
+          "path": "/user/multicast-games",
+          "handle": "multicast-games"
+        },
+        {
+          "url": "https://multicastgames.com/",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Сайт",
+          "scope": "site",
+          "h": "multicastgames.com",
+          "path": "",
+          "handle": ""
+        },
+        {
+          "url": "https://store.steampowered.com/news/app/4744010",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "store.steampowered.com",
+          "path": "/news/app/4744010",
+          "handle": "4744010"
+        },
+        {
+          "url": "https://steamcommunity.com/games/4744010/announcements",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "steamcommunity.com",
+          "path": "/games/4744010/announcements",
+          "handle": "announcements"
+        },
+        {
+          "url": "https://www.reddit.com/r/ButcherHeroOfficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Reddit",
+          "scope": "community",
+          "h": "reddit.com",
+          "path": "/r/ButcherHeroOfficial",
+          "handle": "ButcherHeroOfficial"
+        },
+        {
+          "url": "https://discord.gg/VnESabRtfF",
+          "proof": "https://multicastgames.com/",
+          "platform": "Discord",
+          "scope": "community",
+          "h": "discord.gg",
+          "path": "/VnESabRtfF",
+          "handle": "VnESabRtfF"
+        }
       ]
     },
     "history": [
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1yn8sal",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T19:54:54.000Z",
+            "source": "Reddit",
+            "author": "Kiiaru"
+          },
+          {
+            "date": "2026-12-17T18:44:30.000Z",
+            "source": "Reddit",
+            "author": "IceTea0069"
+          },
+          {
+            "date": "2026-12-17T17:47:15.000Z",
+            "source": "Reddit",
+            "author": "sibince1983"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1ym94ug",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T00:11:44.000Z",
+            "source": "Reddit",
+            "author": "vpuma1"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-17",
+        "topic": "reddit-1ykmep4",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-17T12:54:39.000Z",
+            "source": "Reddit",
+            "author": "sibince1983"
+          }
+        ]
+      },
       {
         "day": "2026-12-17",
         "topic": "post-utuquj15io1gh",
@@ -6522,6 +7358,120 @@
             "source": "App Store",
             "version": "2.1.3",
             "author": "john;:/-"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ymcjrc",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T15:58:15.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T15:37:39.000Z",
+            "source": "Reddit",
+            "author": "Viktar33"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ym94ug",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T17:19:51.000Z",
+            "source": "Reddit",
+            "author": "Nini506"
+          },
+          {
+            "date": "2026-12-16T13:04:40.000Z",
+            "source": "Reddit",
+            "author": "m1ke_el"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylz7pk",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T07:02:24.000Z",
+            "source": "Reddit",
+            "author": "Abzan_physicist"
+          },
+          {
+            "date": "2026-12-16T03:12:47.000Z",
+            "source": "Reddit",
+            "author": "Da7m-1200"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylc4z0",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:16:31.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:15:43.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:11:41.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykp8yx",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:20:30.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykkthm",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:18:38.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykcvsf",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T16:25:55.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T12:06:51.000Z",
+            "source": "Reddit",
+            "author": "Jeanmcr89"
           }
         ]
       },
@@ -7519,6 +8469,200 @@
         "briefRevision": 2
       },
       {
+        "topic": "reddit-1ynvo1g",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Игрок просит объяснить разницу в уроне",
+        "summary": "Автор сравнивает свой урон в секунду с показателем другого игрока и спрашивает, нет ли ошибки. В тексте нет данных о снаряжении и условиях сравнения, поэтому причину разницы установить нельзя.",
+        "brief": "Игрок подозревает ошибку при сравнении урона двух персонажей. Условия сравнения неизвестны.",
+        "signals": [
+          "question",
+          "balance"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynvo1g/am_i_bugged/",
+            "title": "Am i bugged!?",
+            "source": "Reddit",
+            "author": "sibince1983",
+            "handle": "sibince1983",
+            "kind": "discussion",
+            "date": "2026-12-18T13:35:43.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ynvo1g/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "On picture my DPs is LEFT…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ynmyw1",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "В версии 2.2 игрокам не хватает равных условий",
+        "summary": "Strict-Ad-9637 критикует соревнования с другими игроками. Он считает, что доступ к кузне и дополнительным слотам оружия даёт преимущество части участников, и просит сначала заняться читерами. Другой участник разделяет опасения, хотя обновление ему ещё не пришло.",
+        "brief": "Автора беспокоят читеры и преимущество игроков с кузней. Один из согласившихся с ним ещё не получил обновление.",
+        "signals": [
+          "complaint",
+          "update",
+          "balance"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynmyw1/обновление_игры_версия_22/19ub72dh2aqlg/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "protector-q8",
+            "handle": "protector-q8",
+            "kind": "discussion",
+            "date": "2026-12-18T13:34:43.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ynmyw1/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "***100% with you on this. I…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynmyw1/обновление_игры_версия_22/",
+            "title": "Обновление игры. Версия 2.2",
+            "source": "Reddit",
+            "author": "Strict-Ad-9637",
+            "handle": "Strict-Ad-9637",
+            "kind": "discussion",
+            "date": "2026-12-18T04:50:07.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ynmyw1/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1yljmbm",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Когда сработает гарантия зачарования",
+        "summary": "Игрок спрашивает, почему вложенная душа хаоса не дала ожидаемого результата. В ответ KronckTE советует проверить число попыток и утверждает, что гарантия действует на сотое зачарование.",
+        "brief": "По ответу участника Reddit, гарантия срабатывает именно на сотом зачаровании.",
+        "signals": [
+          "question",
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yljmbm/coloquei_alma_caotica_aqui_mais_nao_funciona/19ub6p6lupmsh/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "KronckTE",
+            "handle": "KronckTE",
+            "kind": "discussion",
+            "date": "2026-12-18T13:26:30.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1yljmbm/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Você já faz 100 encantamentos desde…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ylz7pk",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Зачем ускорять сбор эпических предметов",
+        "summary": "В продолжении спора о древе душ один игрок признаёт, что стал быстрее собирать предметы, но ждал от навыка другого эффекта. Второй объясняет, что в конце игры его эпическое оружие сильнее легендарного и именно с него копируется урон для мифического.",
+        "brief": "Один игрок ждал от навыка большего, чем ускорение сбора. Другому эпическое оружие пригодилось для копирования урона.",
+        "signals": [
+          "tactics",
+          "complaint"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19ub0lv539yox/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "WildProposal6183",
+            "handle": "WildProposal6183",
+            "kind": "discussion",
+            "date": "2026-12-18T11:09:55.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylz7pk/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Yeah that's what I thought. I…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19uay4nskg1cy/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "LevelFinancial3429",
+            "handle": "LevelFinancial3429",
+            "kind": "discussion",
+            "date": "2026-12-18T10:14:22.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylz7pk/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ynad7i",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Как вернуться на старт, если персонаж застрял",
+        "summary": "В ответ на просьбу о помощи участник советует открыть настройки и нажать Unstuck. По его словам, персонаж погибнет и появится в начальной точке. Автор вопроса не сообщил, помогло ли это.",
+        "brief": "Участник советует кнопку Unstuck в настройках. Она возвращает персонажа на старт через гибель.",
+        "signals": [
+          "progress",
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynad7i/oyunda_sıkışıp_kaldım/19ua5prdciwuc/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "DeliciousBrick7919",
+            "handle": "DeliciousBrick7919",
+            "kind": "discussion",
+            "date": "2026-12-17T23:37:19.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ynad7i/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Finns en knapp under inställningar som…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
         "topic": "lead-q3mdfz1wr999d",
         "kind": "video",
         "label": "title",
@@ -7633,7 +8777,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 16,
+        "count": 19,
         "failed": [
           {
             "source": "App Store",
@@ -7658,7 +8802,7 @@
         "day": "2026-12-18",
         "complete": 0,
         "checked": "2026-12-18T05:00:46.025Z",
-        "count": 10,
+        "count": 15,
         "failed": [
           {
             "source": "App Store",
@@ -7683,7 +8827,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -7708,7 +8852,7 @@
         "day": "2026-12-16",
         "complete": 0,
         "checked": "2026-12-16T18:51:50.872Z",
-        "count": 38,
+        "count": 45,
         "failed": [
           {
             "source": "App Store",
@@ -7734,24 +8878,6 @@
     "scout": {
       "channels": [
         {
-          "url": "https://discord.gg/D3pwHpSdX",
-          "platform": "Discord",
-          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
-          "from": "InterestPlay",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
-          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
-          "checked": "2026-12-18T16:15:30.871Z",
-          "name": "Сервер користувача Interestplay",
-          "members": 3,
-          "expires": "2026-12-17T16:52:53+00:00",
-          "guild": "1560702726097342474",
-          "state": "error",
-          "lastOk": "2026-12-16T15:06:39.397Z",
-          "detail": "HTTP 429",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/4A35cCYy",
           "platform": "Discord",
           "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
@@ -7774,102 +8900,6 @@
           "checked": "2026-12-19T04:15:30.804Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/piyaniy_bomzh",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
-          "members": 20,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegemss",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ReDLine Shop 🤑 | Донат в игры",
-          "members": 1891,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 413,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/myzikantbatvinnin",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "МУЗЫЧКА ОТ BATVINNINA",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 366,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/mobilegameyt1",
@@ -7905,7 +8935,7 @@
           "via": "https://www.youtube.com/watch?v=9VL7J9FsH4I",
           "from": "ViRoMax",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "ViRoMax | Butcher hero",
@@ -7921,7 +8951,7 @@
           "via": "https://www.youtube.com/watch?v=45eYSTdlQZc",
           "from": "BethoStudio",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "BethoStudio",
@@ -8008,44 +9038,158 @@
           "lastOk": "2026-12-19T16:15:31.040Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-19T16:15:31.040Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 413,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1892,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 366,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-19T16:15:31.040Z",
+          "checked": "2026-12-19T22:15:30.798Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 10,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 12,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 4,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 5,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
               "found": 14,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 55,
+              "found": 42,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Дневной предел видео",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -8058,35 +9202,35 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Steam Reviews",
@@ -8104,7 +9248,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             },
             {
               "source": "Индекс X и Reddit",
@@ -8113,7 +9258,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             }
           ],
           "samples": {
@@ -8148,74 +9294,79 @@
               "Индекс X и Reddit": null,
               "YouTube · Hook n Chew RPG": 17,
               "YouTube · ButcherHero гайд": 14
+            },
+            "2026-12-20": {
+              "YouTube · Butcher Hero": 12,
+              "YouTube · Butcher Hero discord telegram": 5,
+              "YouTube · Butcher Hero XP Hero": 14
             }
           },
           "reach": {
             "1uBYh_0Eo6w": {
               "initial": 2114,
-              "views": 3236,
+              "views": 3341,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "MU3iNDJ5ivU": {
               "initial": 2315,
-              "views": 3729,
+              "views": 3865,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "h3WvQ-ZhNfc": {
               "initial": 2689,
-              "views": 3690,
+              "views": 3796,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "n1GgKdlgbFM": {
               "initial": 2727,
-              "views": 3292,
+              "views": 3318,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "6siZRHQZLsA": {
               "initial": 21335,
-              "views": 26624,
+              "views": 27041,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "IrZHvXgAy2c": {
               "initial": 13483,
-              "views": 23170,
+              "views": 24092,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dg9K0HIq2Io": {
               "initial": 8853,
-              "views": 11624,
+              "views": 11902,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "hZuJ8UmOuHY": {
               "initial": 2246,
-              "views": 2662,
+              "views": 2690,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "To2sE0K6N3o": {
               "initial": 7957,
-              "views": 9124,
+              "views": 9226,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "jnLfdabB4Ek": {
               "initial": 3277,
-              "views": 3592,
+              "views": 3609,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "aNjMWC1LRbM": {
               "initial": 1616,
-              "views": 1883,
+              "views": 1923,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "TCyT7unvWT0": {
               "initial": 5045,
@@ -8225,75 +9376,75 @@
             },
             "Zp8r2e47IJk": {
               "initial": 2670,
-              "views": 5520,
+              "views": 5592,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "okaowi7y2F0": {
               "initial": 2110,
-              "views": 2883,
+              "views": 2948,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-EHzedfRXwE": {
               "initial": 3300,
-              "views": 3622,
+              "views": 3643,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "Vgcqcrsyk2o": {
               "initial": 9934,
-              "views": 11091,
+              "views": 11153,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dhdWSOE3sZ4": {
               "initial": 11156,
-              "views": 12472,
+              "views": 12593,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "D7rJmwU4NSA": {
               "initial": 3529,
-              "views": 3687,
+              "views": 3701,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "eTco-uyFoG4": {
               "initial": 8906,
-              "views": 9636,
+              "views": 9688,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LawwB6KDIhE": {
               "initial": 3483,
-              "views": 3634,
+              "views": 3644,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "bnAKuX2-RTI": {
               "initial": 6593,
-              "views": 6674,
+              "views": 6676,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "QeJVJ3F3x2M": {
               "initial": 4276,
-              "views": 4427,
+              "views": 4432,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "ZY5hBMeMdMc": {
               "initial": 11908,
-              "views": 12140,
+              "views": 12158,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "9VL7J9FsH4I": {
               "initial": 7957,
-              "views": 8001,
+              "views": 8018,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "tGYrHzaJ1CE": {
               "initial": 4341,
@@ -8489,9 +9640,9 @@
             },
             "e4tvvnUflMM": {
               "initial": 85,
-              "views": 146,
+              "views": 227,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-18T16:15:30.871Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4nVU1muzsjI": {
               "initial": 331,
@@ -8579,15 +9730,15 @@
             },
             "Ct0Ck3t6xlY": {
               "initial": 1212,
-              "views": 1624,
+              "views": 1635,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-wLCnYcla7Y": {
               "initial": 1175,
-              "views": 1187,
+              "views": 1190,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "8s9yCY5L5Ac": {
               "initial": 12845,
@@ -8867,9 +10018,9 @@
             },
             "H-BPAk5RBC0": {
               "initial": 151,
-              "views": 8643,
+              "views": 9092,
               "first": "2026-12-17T16:15:30.559Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4xZ5-fh32Ko": {
               "initial": 2255,
@@ -8969,51 +10120,51 @@
             },
             "OwyfcqJtyro": {
               "initial": 1343,
-              "views": 2285,
+              "views": 2321,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "46rCuCmRiU0": {
               "initial": 1537,
-              "views": 1756,
+              "views": 1777,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AGicYXd-RGk": {
               "initial": 671,
-              "views": 740,
+              "views": 751,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "2i4j2DsDVaY": {
               "initial": 4508,
-              "views": 5305,
+              "views": 5404,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AuQVwREWOSQ": {
               "initial": 2561,
-              "views": 2711,
+              "views": 2741,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "84RwAiMHSj0": {
               "initial": 20350,
-              "views": 21797,
+              "views": 22099,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "CrNkMA3V5qk": {
               "initial": 9412,
-              "views": 9565,
+              "views": 9596,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "PIgDkLN44Q0": {
               "initial": 3626,
-              "views": 3668,
+              "views": 3670,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LshjFJWqllc": {
               "initial": 7271,
@@ -9125,15 +10276,15 @@
             },
             "45eYSTdlQZc": {
               "initial": 607,
-              "views": 1552,
+              "views": 1742,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NIK2O_Evp1c": {
               "initial": 682,
-              "views": 1670,
+              "views": 1910,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "rJwwGyy8pX8": {
               "initial": 541,
@@ -9167,15 +10318,15 @@
             },
             "eLLVj1sJCTY": {
               "initial": 190,
-              "views": 366,
+              "views": 601,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NVFCiUkkfCE": {
               "initial": 134,
-              "views": 1083,
+              "views": 1708,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "I-Gu1Mn7uyc": {
               "initial": 1378,
@@ -9185,25 +10336,25 @@
             },
             "LfRabDBYZNk": {
               "initial": 99,
-              "views": 99,
+              "views": 493,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "1SQ34K5T0c0": {
               "initial": 128,
-              "views": 128,
+              "views": 671,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "znVt92Wwqac": {
               "initial": 642,
-              "views": 642,
+              "views": 861,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             }
           },
           "refs": [],
-          "found": 3,
+          "found": 2,
           "verified": 7,
           "id": "worker",
           "count": 17
@@ -9340,37 +10491,125 @@
       "YouTube"
     ],
     "sourceRules": {
-      "accounts": [
-        "Multicast Games",
-        "multicast_games",
-        "multicastgameslimited",
-        "butcherheroplay",
-        "UCCQfX0E5CQm-JsJxJSO-VZg",
-        "butcherofficialhero",
-        "butcherheroofficial",
-        "butcher_hero_official",
-        "butcherhero",
-        "butcherhero_mod"
-      ],
-      "domains": [
-        "multicastgames.com",
-        "multicast.games",
-        "multicastgames.org",
-        "aimulticast.org"
-      ],
-      "originals": [
-        "store.steampowered.com/news/app/4744010",
-        "steamcommunity.com/games/4744010/announcements",
-        "youtube.com/@butcherheroplay",
-        "youtube.com/channel/uccqfx0e5cqm-jsjxjso-vzg",
-        "t.me/butcherheroofficial",
-        "instagram.com/butcher_official_hero",
-        "tiktok.com/@multicast_games",
-        "discord.gg/vnesabrtff",
-        "x.com/multicast_games",
-        "twitter.com/multicast_games",
-        "reddit.com/r/butcherheroofficial",
-        "facebook.com/butcherheroofficial"
+      "profiles": [
+        {
+          "url": "https://www.youtube.com/@butcherheroplay",
+          "proof": "https://multicastgames.com/",
+          "platform": "YouTube",
+          "scope": "profile",
+          "h": "youtube.com",
+          "path": "/@butcherheroplay",
+          "handle": "butcherheroplay",
+          "id": "UCCQfX0E5CQm-JsJxJSO-VZg"
+        },
+        {
+          "url": "https://t.me/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "Telegram",
+          "scope": "profile",
+          "h": "t.me",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://x.com/multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "X",
+          "scope": "profile",
+          "h": "x.com",
+          "path": "/multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.tiktok.com/@multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "TikTok",
+          "scope": "profile",
+          "h": "tiktok.com",
+          "path": "/@multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.instagram.com/butcher_official_hero/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Instagram",
+          "scope": "profile",
+          "h": "instagram.com",
+          "path": "/butcher_official_hero",
+          "handle": "butcher_official_hero"
+        },
+        {
+          "url": "https://www.facebook.com/ButcherHeroofficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Facebook",
+          "scope": "profile",
+          "h": "facebook.com",
+          "path": "/ButcherHeroofficial",
+          "handle": "ButcherHeroofficial"
+        },
+        {
+          "url": "https://vk.ru/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "VK",
+          "scope": "profile",
+          "h": "vk.ru",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://www.reddit.com/user/multicast-games/",
+          "proof": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/",
+          "platform": "Reddit",
+          "scope": "profile",
+          "h": "reddit.com",
+          "path": "/user/multicast-games",
+          "handle": "multicast-games"
+        },
+        {
+          "url": "https://multicastgames.com/",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Сайт",
+          "scope": "site",
+          "h": "multicastgames.com",
+          "path": "",
+          "handle": ""
+        },
+        {
+          "url": "https://store.steampowered.com/news/app/4744010",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "store.steampowered.com",
+          "path": "/news/app/4744010",
+          "handle": "4744010"
+        },
+        {
+          "url": "https://steamcommunity.com/games/4744010/announcements",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "steamcommunity.com",
+          "path": "/games/4744010/announcements",
+          "handle": "announcements"
+        },
+        {
+          "url": "https://www.reddit.com/r/ButcherHeroOfficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Reddit",
+          "scope": "community",
+          "h": "reddit.com",
+          "path": "/r/ButcherHeroOfficial",
+          "handle": "ButcherHeroOfficial"
+        },
+        {
+          "url": "https://discord.gg/VnESabRtfF",
+          "proof": "https://multicastgames.com/",
+          "platform": "Discord",
+          "scope": "community",
+          "h": "discord.gg",
+          "path": "/VnESabRtfF",
+          "handle": "VnESabRtfF"
+        }
       ]
     },
     "history": [
@@ -9538,6 +10777,120 @@
             "source": "App Store",
             "version": "2.1.3",
             "author": "john;:/-"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ymcjrc",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T15:58:15.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T15:37:39.000Z",
+            "source": "Reddit",
+            "author": "Viktar33"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ym94ug",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T17:19:51.000Z",
+            "source": "Reddit",
+            "author": "Nini506"
+          },
+          {
+            "date": "2026-12-16T13:04:40.000Z",
+            "source": "Reddit",
+            "author": "m1ke_el"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylz7pk",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T07:02:24.000Z",
+            "source": "Reddit",
+            "author": "Abzan_physicist"
+          },
+          {
+            "date": "2026-12-16T03:12:47.000Z",
+            "source": "Reddit",
+            "author": "Da7m-1200"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ylc4z0",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:16:31.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:15:43.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T16:11:41.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykp8yx",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:20:30.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykkthm",
+        "label": "opinion",
+        "links": [
+          {
+            "date": "2026-12-16T16:18:38.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          }
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "topic": "reddit-1ykcvsf",
+        "label": "report",
+        "links": [
+          {
+            "date": "2026-12-16T16:25:55.000Z",
+            "source": "Reddit",
+            "author": "Methos_02"
+          },
+          {
+            "date": "2026-12-16T12:06:51.000Z",
+            "source": "Reddit",
+            "author": "Jeanmcr89"
           }
         ]
       },
@@ -10933,6 +12286,132 @@
         "briefRevision": 2
       },
       {
+        "topic": "reddit-1yn8sal",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Куда вложить накопленные души",
+        "summary": "На вопрос о тратах душ два игрока советуют башню боссов. Один из них объясняет выбор тем, что в первую очередь стоит улучшать всё, что помогает получать больше душ.",
+        "brief": "Два участника рекомендуют башню боссов, чтобы быстрее накапливать души.",
+        "signals": [
+          "tactics",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/19u9vsmvag8dd/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Kiiaru",
+            "handle": "Kiiaru",
+            "kind": "discussion",
+            "date": "2026-12-17T19:54:54.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1yn8sal/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Boss tower, anything to help you…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/19u9snli2h6ch/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "IceTea0069",
+            "handle": "IceTea0069",
+            "kind": "discussion",
+            "date": "2026-12-17T18:44:30.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1yn8sal/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1yn8sal/suggestions_where_to_spand_those_souls_thanks/",
+            "title": "Suggestions where to spand those souls. Thanks",
+            "source": "Reddit",
+            "author": "sibince1983",
+            "handle": "sibince1983",
+            "kind": "discussion",
+            "date": "2026-12-17T17:47:15.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1yn8sal/",
+            "coverage": "title",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ykmep4",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Где проверить прогресс задания в Township",
+        "summary": "Игрок запустил Township ради кристаллов, но не нашёл счётчик прогресса. В ответ ему советуют открыть раздел заданий на кристаллы в Butcher Hero и выбрать там Township.",
+        "brief": "Чтобы увидеть прогресс в Township, игрок советует открыть это задание в разделе кристаллов Butcher Hero.",
+        "signals": [
+          "rewards",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykmep4/gameplay_rewards/19u9d1twq069u/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "sibince1983",
+            "handle": "sibince1983",
+            "kind": "discussion",
+            "date": "2026-12-17T12:54:39.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ykmep4/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Ur butcher hero app track ur…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ym94ug",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Что даёт повышение уровня самоцвета",
+        "summary": "В обсуждении первых улучшений vpuma1 называет главным преимуществом более высокую цену продажи. Влияние на редкость самоцвета и начальные характеристики он считает возможным, но не подтверждает.",
+        "brief": "Игрок ценит рост цены продажи. Влияние на редкость и характеристики остаётся предположением.",
+        "signals": [
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/19u8f0tb1n7qc/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "vpuma1",
+            "handle": "vpuma1",
+            "kind": "discussion",
+            "date": "2026-12-17T00:11:44.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ym94ug/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "I think it increase chances for…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
         "topic": "lead-kazmhb1aviu2d",
         "kind": "video",
         "label": "title",
@@ -11047,7 +12526,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 16,
+        "count": 19,
         "failed": [
           {
             "source": "App Store",
@@ -11072,7 +12551,7 @@
         "day": "2026-12-18",
         "complete": 0,
         "checked": "2026-12-18T05:00:46.025Z",
-        "count": 10,
+        "count": 15,
         "failed": [
           {
             "source": "App Store",
@@ -11097,7 +12576,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -11122,7 +12601,7 @@
         "day": "2026-12-16",
         "complete": 0,
         "checked": "2026-12-16T18:51:50.872Z",
-        "count": 38,
+        "count": 45,
         "failed": [
           {
             "source": "App Store",
@@ -11148,24 +12627,6 @@
     "scout": {
       "channels": [
         {
-          "url": "https://discord.gg/D3pwHpSdX",
-          "platform": "Discord",
-          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
-          "from": "InterestPlay",
-          "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
-          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
-          "checked": "2026-12-18T16:15:30.871Z",
-          "name": "Сервер користувача Interestplay",
-          "members": 3,
-          "expires": "2026-12-17T16:52:53+00:00",
-          "guild": "1560702726097342474",
-          "state": "error",
-          "lastOk": "2026-12-16T15:06:39.397Z",
-          "detail": "HTTP 429",
-          "relevant": false
-        },
-        {
           "url": "https://discord.gg/4A35cCYy",
           "platform": "Discord",
           "via": "https://www.youtube.com/watch?v=WMOViHPus6s",
@@ -11188,102 +12649,6 @@
           "checked": "2026-12-19T04:15:30.804Z",
           "state": "error",
           "detail": "HTTP 429"
-        },
-        {
-          "url": "https://t.me/piyaniy_bomzh",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
-          "members": 20,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/mobilegemss",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T04:15:30.804Z",
-          "name": "ReDLine Shop 🤑 | Донат в игры",
-          "members": 1891,
-          "state": "ok",
-          "lastOk": "2026-12-19T04:15:30.804Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/bratva_888228",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "❗БРАТВА❗",
-          "members": 21,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/n_888_batvinnin_888_n",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "🥷🏿BATVINNIN🥷🏿",
-          "members": 413,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/myzikantbatvinnin",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "from": "NIKITOS▶PLAY",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "МУЗЫЧКА ОТ BATVINNINA",
-          "members": 8,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
-        },
-        {
-          "url": "https://t.me/redlineshopchat",
-          "platform": "Telegram",
-          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
-          "from": "Mobile Games",
-          "first": "2026-12-16T15:11:06.445Z",
-          "last": "2026-12-18T22:15:30.579Z",
-          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
-          "checked": "2026-12-19T10:15:30.776Z",
-          "name": "Отзывы ReDLine Shop",
-          "members": 366,
-          "state": "ok",
-          "lastOk": "2026-12-19T10:15:30.776Z",
-          "detail": "",
-          "relevant": false
         },
         {
           "url": "https://t.me/mobilegameyt1",
@@ -11319,7 +12684,7 @@
           "via": "https://www.youtube.com/watch?v=9VL7J9FsH4I",
           "from": "ViRoMax",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=okaowi7y2F0",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "ViRoMax | Butcher hero",
@@ -11335,7 +12700,7 @@
           "via": "https://www.youtube.com/watch?v=45eYSTdlQZc",
           "from": "BethoStudio",
           "first": "2026-12-16T15:06:39.397Z",
-          "last": "2026-12-19T16:15:31.040Z",
+          "last": "2026-12-19T22:15:30.798Z",
           "firstVia": "https://www.youtube.com/watch?v=q-aiu5XwEH4",
           "checked": "2026-12-19T16:15:31.040Z",
           "name": "BethoStudio",
@@ -11422,44 +12787,158 @@
           "lastOk": "2026-12-19T16:15:31.040Z",
           "detail": "",
           "relevant": false
+        },
+        {
+          "url": "https://discord.gg/D3pwHpSdX",
+          "platform": "Discord",
+          "via": "https://www.youtube.com/watch?v=SrsVIkjPoaA",
+          "from": "InterestPlay",
+          "first": "2026-12-16T15:06:39.397Z",
+          "last": "2026-12-19T16:15:31.040Z",
+          "firstVia": "https://www.youtube.com/watch?v=dKWYbYCF5VM",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Сервер користувача Interestplay",
+          "members": 3,
+          "expires": "2026-12-17T16:52:53+00:00",
+          "guild": "1560702726097342474",
+          "state": "error",
+          "lastOk": "2026-12-16T15:06:39.397Z",
+          "detail": "HTTP 429",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/bratva_888228",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "❗БРАТВА❗",
+          "members": 21,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/n_888_batvinnin_888_n",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/40e87eb27b17a187dd3f61294476b076/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "🥷🏿BATVINNIN🥷🏿",
+          "members": 413,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/piyaniy_bomzh",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ООО \"ПЬЯНЫЙ БОМЖ\"",
+          "members": 20,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/myzikantbatvinnin",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "from": "NIKITOS▶PLAY",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/bd39a0b260921a623270030340d7b565/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "МУЗЫЧКА ОТ BATVINNINA",
+          "members": 8,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/mobilegemss",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "ReDLine Shop 🤑 | Донат в игры",
+          "members": 1892,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
+        },
+        {
+          "url": "https://t.me/redlineshopchat",
+          "platform": "Telegram",
+          "via": "https://rutube.ru/video/249d803e74e7de539655fb7acd630dde/",
+          "from": "Mobile Games",
+          "first": "2026-12-16T15:11:06.445Z",
+          "last": "2026-12-18T22:15:30.579Z",
+          "firstVia": "https://rutube.ru/video/45c7ccb778ca9dba833abb673c08157f/",
+          "checked": "2026-12-19T22:15:30.798Z",
+          "name": "Отзывы ReDLine Shop",
+          "members": 366,
+          "state": "ok",
+          "lastOk": "2026-12-19T22:15:30.798Z",
+          "detail": "",
+          "relevant": false
         }
       ],
       "history": [
         {
-          "checked": "2026-12-19T16:15:31.040Z",
+          "checked": "2026-12-19T22:15:30.798Z",
           "checks": [
             {
               "source": "YouTube · Butcher Hero",
               "state": "ok",
               "detail": "",
-              "found": 10,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 12,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube · Butcher Hero discord telegram",
               "state": "ok",
               "detail": "",
-              "found": 4,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "found": 5,
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
-              "source": "YouTube · ButcherHero гайд",
+              "source": "YouTube · Butcher Hero XP Hero",
               "state": "ok",
               "detail": "",
               "found": 14,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "YouTube RSS",
               "state": "ok",
-              "found": 55,
+              "found": 42,
               "detail": ""
             },
             {
               "source": "Gemini · видео",
-              "state": "error",
-              "detail": "Дневной предел видео",
-              "found": 0
+              "state": "ok",
+              "detail": "",
+              "found": 2
             },
             {
               "source": "Описания YouTube",
@@ -11472,35 +12951,35 @@
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.com · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "butcherhero.ru · ссылки",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Rutube",
               "state": "ok",
               "detail": "",
               "found": 0,
-              "lastOk": "2026-12-19T16:15:31.040Z"
+              "lastOk": "2026-12-19T22:15:30.798Z"
             },
             {
               "source": "Steam Reviews",
@@ -11518,7 +12997,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             },
             {
               "source": "Индекс X и Reddit",
@@ -11527,7 +13007,8 @@
               "found": 0,
               "lastOk": "2026-12-19T04:15:30.804Z",
               "failures": 2,
-              "retryAt": "2026-12-20T04:15:31.040Z"
+              "retryAt": "2026-12-20T04:15:31.040Z",
+              "delayed": true
             }
           ],
           "samples": {
@@ -11562,74 +13043,79 @@
               "Индекс X и Reddit": null,
               "YouTube · Hook n Chew RPG": 17,
               "YouTube · ButcherHero гайд": 14
+            },
+            "2026-12-20": {
+              "YouTube · Butcher Hero": 12,
+              "YouTube · Butcher Hero discord telegram": 5,
+              "YouTube · Butcher Hero XP Hero": 14
             }
           },
           "reach": {
             "1uBYh_0Eo6w": {
               "initial": 2114,
-              "views": 3236,
+              "views": 3341,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "MU3iNDJ5ivU": {
               "initial": 2315,
-              "views": 3729,
+              "views": 3865,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "h3WvQ-ZhNfc": {
               "initial": 2689,
-              "views": 3690,
+              "views": 3796,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "n1GgKdlgbFM": {
               "initial": 2727,
-              "views": 3292,
+              "views": 3318,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "6siZRHQZLsA": {
               "initial": 21335,
-              "views": 26624,
+              "views": 27041,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "IrZHvXgAy2c": {
               "initial": 13483,
-              "views": 23170,
+              "views": 24092,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dg9K0HIq2Io": {
               "initial": 8853,
-              "views": 11624,
+              "views": 11902,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "hZuJ8UmOuHY": {
               "initial": 2246,
-              "views": 2662,
+              "views": 2690,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "To2sE0K6N3o": {
               "initial": 7957,
-              "views": 9124,
+              "views": 9226,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "jnLfdabB4Ek": {
               "initial": 3277,
-              "views": 3592,
+              "views": 3609,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "aNjMWC1LRbM": {
               "initial": 1616,
-              "views": 1883,
+              "views": 1923,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "TCyT7unvWT0": {
               "initial": 5045,
@@ -11639,75 +13125,75 @@
             },
             "Zp8r2e47IJk": {
               "initial": 2670,
-              "views": 5520,
+              "views": 5592,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "okaowi7y2F0": {
               "initial": 2110,
-              "views": 2883,
+              "views": 2948,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-EHzedfRXwE": {
               "initial": 3300,
-              "views": 3622,
+              "views": 3643,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "Vgcqcrsyk2o": {
               "initial": 9934,
-              "views": 11091,
+              "views": 11153,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "dhdWSOE3sZ4": {
               "initial": 11156,
-              "views": 12472,
+              "views": 12593,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "D7rJmwU4NSA": {
               "initial": 3529,
-              "views": 3687,
+              "views": 3701,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "eTco-uyFoG4": {
               "initial": 8906,
-              "views": 9636,
+              "views": 9688,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LawwB6KDIhE": {
               "initial": 3483,
-              "views": 3634,
+              "views": 3644,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "bnAKuX2-RTI": {
               "initial": 6593,
-              "views": 6674,
+              "views": 6676,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "QeJVJ3F3x2M": {
               "initial": 4276,
-              "views": 4427,
+              "views": 4432,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "ZY5hBMeMdMc": {
               "initial": 11908,
-              "views": 12140,
+              "views": 12158,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "9VL7J9FsH4I": {
               "initial": 7957,
-              "views": 8001,
+              "views": 8018,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "tGYrHzaJ1CE": {
               "initial": 4341,
@@ -11903,9 +13389,9 @@
             },
             "e4tvvnUflMM": {
               "initial": 85,
-              "views": 146,
+              "views": 227,
               "first": "2026-12-16T18:51:06.550Z",
-              "checked": "2026-12-18T16:15:30.871Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4nVU1muzsjI": {
               "initial": 331,
@@ -11993,15 +13479,15 @@
             },
             "Ct0Ck3t6xlY": {
               "initial": 1212,
-              "views": 1624,
+              "views": 1635,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "-wLCnYcla7Y": {
               "initial": 1175,
-              "views": 1187,
+              "views": 1190,
               "first": "2026-12-16T22:15:31.006Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "8s9yCY5L5Ac": {
               "initial": 12845,
@@ -12281,9 +13767,9 @@
             },
             "H-BPAk5RBC0": {
               "initial": 151,
-              "views": 8643,
+              "views": 9092,
               "first": "2026-12-17T16:15:30.559Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "4xZ5-fh32Ko": {
               "initial": 2255,
@@ -12383,51 +13869,51 @@
             },
             "OwyfcqJtyro": {
               "initial": 1343,
-              "views": 2285,
+              "views": 2321,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "46rCuCmRiU0": {
               "initial": 1537,
-              "views": 1756,
+              "views": 1777,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AGicYXd-RGk": {
               "initial": 671,
-              "views": 740,
+              "views": 751,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "2i4j2DsDVaY": {
               "initial": 4508,
-              "views": 5305,
+              "views": 5404,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "AuQVwREWOSQ": {
               "initial": 2561,
-              "views": 2711,
+              "views": 2741,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "84RwAiMHSj0": {
               "initial": 20350,
-              "views": 21797,
+              "views": 22099,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "CrNkMA3V5qk": {
               "initial": 9412,
-              "views": 9565,
+              "views": 9596,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "PIgDkLN44Q0": {
               "initial": 3626,
-              "views": 3668,
+              "views": 3670,
               "first": "2026-12-18T04:15:30.725Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "LshjFJWqllc": {
               "initial": 7271,
@@ -12539,15 +14025,15 @@
             },
             "45eYSTdlQZc": {
               "initial": 607,
-              "views": 1552,
+              "views": 1742,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NIK2O_Evp1c": {
               "initial": 682,
-              "views": 1670,
+              "views": 1910,
               "first": "2026-12-18T22:15:30.579Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "rJwwGyy8pX8": {
               "initial": 541,
@@ -12581,15 +14067,15 @@
             },
             "eLLVj1sJCTY": {
               "initial": 190,
-              "views": 366,
+              "views": 601,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "NVFCiUkkfCE": {
               "initial": 134,
-              "views": 1083,
+              "views": 1708,
               "first": "2026-12-19T10:15:30.776Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "I-Gu1Mn7uyc": {
               "initial": 1378,
@@ -12599,25 +14085,25 @@
             },
             "LfRabDBYZNk": {
               "initial": 99,
-              "views": 99,
+              "views": 493,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "1SQ34K5T0c0": {
               "initial": 128,
-              "views": 128,
+              "views": 671,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             },
             "znVt92Wwqac": {
               "initial": 642,
-              "views": 642,
+              "views": 861,
               "first": "2026-12-19T16:15:31.040Z",
-              "checked": "2026-12-19T16:15:31.040Z"
+              "checked": "2026-12-19T22:15:30.798Z"
             }
           },
           "refs": [],
-          "found": 3,
+          "found": 2,
           "verified": 7,
           "id": "worker",
           "count": 17
@@ -12625,6 +14111,30 @@
       ]
     },
     "studio": [
+      {
+        "topic": "studio-25dskqqqulpo",
+        "kind": "studio",
+        "label": "studio",
+        "title": "Голосование о четырёх духах у Короля вампиров",
+        "summary": "Команда спрашивает игроков, что стоит сделать герою, когда четыре духа добираются до Короля вампиров, — броситься в погоню или продолжить бой.",
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ymf3rx/four_spirits_just_reached_vampire_king_chase_them/",
+            "title": "Four spirits just reached Vampire King. Chase them or keep swinging?",
+            "source": "Reddit",
+            "author": "multicast-games",
+            "handle": "multicast-games",
+            "kind": "discussion",
+            "date": "2026-12-16T17:20:42.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ymf3rx/",
+            "coverage": "title",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 0
+      },
       {
         "title": "Преследовать или продолжать?",
         "summary": "Четыре духа только что достигли Короля Вампиров. Преследовать их или продолжать размахивать?",
@@ -12706,37 +14216,125 @@
       "YouTube"
     ],
     "sourceRules": {
-      "accounts": [
-        "Multicast Games",
-        "multicast_games",
-        "multicastgameslimited",
-        "butcherheroplay",
-        "UCCQfX0E5CQm-JsJxJSO-VZg",
-        "butcherofficialhero",
-        "butcherheroofficial",
-        "butcher_hero_official",
-        "butcherhero",
-        "butcherhero_mod"
-      ],
-      "domains": [
-        "multicastgames.com",
-        "multicast.games",
-        "multicastgames.org",
-        "aimulticast.org"
-      ],
-      "originals": [
-        "store.steampowered.com/news/app/4744010",
-        "steamcommunity.com/games/4744010/announcements",
-        "youtube.com/@butcherheroplay",
-        "youtube.com/channel/uccqfx0e5cqm-jsjxjso-vzg",
-        "t.me/butcherheroofficial",
-        "instagram.com/butcher_official_hero",
-        "tiktok.com/@multicast_games",
-        "discord.gg/vnesabrtff",
-        "x.com/multicast_games",
-        "twitter.com/multicast_games",
-        "reddit.com/r/butcherheroofficial",
-        "facebook.com/butcherheroofficial"
+      "profiles": [
+        {
+          "url": "https://www.youtube.com/@butcherheroplay",
+          "proof": "https://multicastgames.com/",
+          "platform": "YouTube",
+          "scope": "profile",
+          "h": "youtube.com",
+          "path": "/@butcherheroplay",
+          "handle": "butcherheroplay",
+          "id": "UCCQfX0E5CQm-JsJxJSO-VZg"
+        },
+        {
+          "url": "https://t.me/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "Telegram",
+          "scope": "profile",
+          "h": "t.me",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://x.com/multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "X",
+          "scope": "profile",
+          "h": "x.com",
+          "path": "/multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.tiktok.com/@multicast_games",
+          "proof": "https://multicastgames.com/",
+          "platform": "TikTok",
+          "scope": "profile",
+          "h": "tiktok.com",
+          "path": "/@multicast_games",
+          "handle": "multicast_games"
+        },
+        {
+          "url": "https://www.instagram.com/butcher_official_hero/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Instagram",
+          "scope": "profile",
+          "h": "instagram.com",
+          "path": "/butcher_official_hero",
+          "handle": "butcher_official_hero"
+        },
+        {
+          "url": "https://www.facebook.com/ButcherHeroofficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Facebook",
+          "scope": "profile",
+          "h": "facebook.com",
+          "path": "/ButcherHeroofficial",
+          "handle": "ButcherHeroofficial"
+        },
+        {
+          "url": "https://vk.ru/butcherheroofficial",
+          "proof": "https://multicastgames.com/",
+          "platform": "VK",
+          "scope": "profile",
+          "h": "vk.ru",
+          "path": "/butcherheroofficial",
+          "handle": "butcherheroofficial"
+        },
+        {
+          "url": "https://www.reddit.com/user/multicast-games/",
+          "proof": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/",
+          "platform": "Reddit",
+          "scope": "profile",
+          "h": "reddit.com",
+          "path": "/user/multicast-games",
+          "handle": "multicast-games"
+        },
+        {
+          "url": "https://multicastgames.com/",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Сайт",
+          "scope": "site",
+          "h": "multicastgames.com",
+          "path": "",
+          "handle": ""
+        },
+        {
+          "url": "https://store.steampowered.com/news/app/4744010",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "store.steampowered.com",
+          "path": "/news/app/4744010",
+          "handle": "4744010"
+        },
+        {
+          "url": "https://steamcommunity.com/games/4744010/announcements",
+          "proof": "https://store.steampowered.com/app/4744010/",
+          "platform": "Steam",
+          "scope": "news",
+          "h": "steamcommunity.com",
+          "path": "/games/4744010/announcements",
+          "handle": "announcements"
+        },
+        {
+          "url": "https://www.reddit.com/r/ButcherHeroOfficial/",
+          "proof": "https://multicastgames.com/",
+          "platform": "Reddit",
+          "scope": "community",
+          "h": "reddit.com",
+          "path": "/r/ButcherHeroOfficial",
+          "handle": "ButcherHeroOfficial"
+        },
+        {
+          "url": "https://discord.gg/VnESabRtfF",
+          "proof": "https://multicastgames.com/",
+          "platform": "Discord",
+          "scope": "community",
+          "h": "discord.gg",
+          "path": "/VnESabRtfF",
+          "handle": "VnESabRtfF"
+        }
       ]
     },
     "history": [],
@@ -14871,6 +16469,321 @@
         "signals": [
           "tactics"
         ],
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ym94ug",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "На что потратить пыль в начале игры",
+        "summary": "m1ke_el выбирает между увеличением запаса геод и бонусом к цене продажи. В ответ участник напоминает о третьем варианте — повышении уровня самоцветов, которое тоже влияет на выручку.",
+        "brief": "Вместо прямого бонуса к продаже игрок предлагает повысить уровень самоцветов, чтобы продавать их дороже.",
+        "signals": [
+          "tactics",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/19u7wnghngq8w/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Nini506",
+            "handle": "Nini506",
+            "kind": "discussion",
+            "date": "2026-12-16T17:19:51.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ym94ug/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "My bad really, but there is…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ym94ug/best_crystal_upgrades_to_start/",
+            "title": "Best crystal upgrades to start?",
+            "source": "Reddit",
+            "author": "m1ke_el",
+            "handle": "m1ke_el",
+            "kind": "discussion",
+            "date": "2026-12-16T13:04:40.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ym94ug/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ykcvsf",
+        "kind": "discussion",
+        "label": "report",
+        "title": "Покупка оплачена, а предметы не пришли",
+        "summary": "Игрок сообщил, что оплатил покупку и ничего не получил. В ответ ему предлагают проверить внутриигровую почту, а если предметов там нет, запросить возврат через историю покупок магазина.",
+        "brief": "При задержке покупки участник советует проверить почту игры, а затем обратиться в магазин.",
+        "signals": [
+          "store",
+          "bug"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykcvsf/saya_sudh_top_up_tapi_gak_masuk_bagaimna_ini/19u7u8uifr9c5/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:25:55.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ykcvsf/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "There is an ad free pack…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykcvsf/saya_sudh_top_up_tapi_gak_masuk_bagaimna_ini/19u7iov859vyd/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Jeanmcr89",
+            "handle": "Jeanmcr89",
+            "kind": "discussion",
+            "date": "2026-12-16T12:06:51.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ykcvsf/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ykp8yx",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Почему у части игроков нет заданий на кристаллы",
+        "summary": "Автор не видит страницу, где можно получать кристаллы за игру в другие приложения. Участник обсуждения объясняет различия возможным A/B-тестом. Подтверждения от студии в ответе нет.",
+        "brief": "Игрок не нашёл задания за кристаллы. Другой участник предполагает, что причина в A/B-тесте.",
+        "signals": [
+          "rewards",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykp8yx/je_nai_pas_accès_aux_gemmes_gratuites/19u7u05tglm04/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:20:30.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ykp8yx/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Because the game is A/B tested,…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ykkthm",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Задание больше недели требует топоры и молоты",
+        "summary": "Игроку больше недели выпадает одно и то же требование к оружию. В ответе предлагают ориентироваться на уязвимость босса, даже если она не указана для самого острова. Причина повтора задания остаётся неясной.",
+        "brief": "Задание на топоры и молоты повторяется больше недели. Игрок советует проверить уязвимость босса.",
+        "signals": [
+          "question",
+          "progress"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ykkthm/daily_challenge_stuck/19u7tx6b06550/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:18:38.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ykkthm/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Even if the island doesn't have…"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ylc4z0",
+        "kind": "discussion",
+        "label": "opinion",
+        "title": "Ранний переход в золотую лигу усложнил бои",
+        "summary": "Methos_02 рассказывает, как с усилителем события и покупкой големов перешёл в золотую лигу вскоре после открытия 11-го острова. Теперь ему едва удаётся одолеть второго босса. Он советует не торопиться с повышением.",
+        "brief": "Усилитель и големы помогли выйти в золотую лигу, но у игрока едва хватает урона на второго босса.",
+        "signals": [
+          "balance",
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7ttrcw3ptv/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:16:31.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylc4z0/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Better than me rushing to gold…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7tsgyv8lfk/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:15:43.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylc4z0/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylc4z0/silver_league/19u7tm0aqh1tu/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T16:11:41.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylc4z0/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ymcjrc",
+        "kind": "discussion",
+        "label": "report",
+        "title": "Почему последний враг даёт меньше предметов",
+        "summary": "Viktar33 получает меньше оружия и брони, чем ожидает по характеристикам, и подозревает ошибку. Другой игрок объясняет это дневным запасом врагов. По его версии, если осталось 13 зарядов, при расходе четырёх за бой после трёх боёв останется только один.",
+        "brief": "Игрок подозревает ошибку в добыче. В ответ ему предлагают проверить остаток дневных зарядов перед последним боем.",
+        "signals": [
+          "bug",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ymcjrc/drop_rate_bug/19u7t0fuepq4i/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Methos_02",
+            "handle": "Methos_02",
+            "kind": "discussion",
+            "date": "2026-12-16T15:58:15.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ymcjrc/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "I think this is just a…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ymcjrc/drop_rate_bug/",
+            "title": "Drop rate bug",
+            "source": "Reddit",
+            "author": "Viktar33",
+            "handle": "Viktar33",
+            "kind": "discussion",
+            "date": "2026-12-16T15:37:39.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ymcjrc/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
+        "briefRevision": 2
+      },
+      {
+        "topic": "reddit-1ylz7pk",
+        "kind": "discussion",
+        "label": "report",
+        "title": "Улучшение древа душ не даёт ожидаемый заряд",
+        "summary": "Da7m-1200 ожидал, что после прокачки в древе душ у эпических предметов появится дополнительный заряд. Автор считает отсутствие прибавки ошибкой, а другой участник полагает, что навык работает по задумке.",
+        "brief": "Игрок не увидел прибавку заряда у эпических предметов. В обсуждении спорят о смысле описания навыка.",
+        "signals": [
+          "bug",
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/19u754142hjhh/",
+            "title": "Ответ в обсуждении",
+            "source": "Reddit",
+            "author": "Abzan_physicist",
+            "handle": "Abzan_physicist",
+            "kind": "discussion",
+            "date": "2026-12-16T07:02:24.000Z",
+            "reply": true,
+            "thread": "https://www.reddit.com/comments/1ylz7pk/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z",
+            "excerpt": "Bet me one Bitcoin it's working…"
+          },
+          {
+            "url": "https://www.reddit.com/r/ButcherHeroOfficial/comments/1ylz7pk/epic_items_charges/",
+            "title": "Epic items charges",
+            "source": "Reddit",
+            "author": "Da7m-1200",
+            "handle": "Da7m-1200",
+            "kind": "discussion",
+            "date": "2026-12-16T03:12:47.000Z",
+            "reply": false,
+            "thread": "https://www.reddit.com/comments/1ylz7pk/",
+            "coverage": "excerpt",
+            "via": "https://www.reddit.com/r/ButcherHeroOfficial/",
+            "rechecked": "2026-12-19T23:32:12.920Z"
+          }
+        ],
+        "rank": 4,
+        "previous": [],
+        "reviewed": true,
         "briefRevision": 2
       },
       {

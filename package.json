@@ -23,6 +23,7 @@
     "wrangler": "^4.151.0"
   },
   "dependencies": {
-    "html-entities": "^2.6.0"
+    "html-entities": "^2.6.0",
+    "jose": "^6.3.1"
   }
 }

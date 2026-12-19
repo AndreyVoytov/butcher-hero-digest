@@ -60,11 +60,12 @@ function entry(l){
     ${l.revision?'<small>Предыдущий текст · '+date(l.revision.date)+'</small><blockquote>'+esc(l.revision.excerpt)+'</blockquote><small>Новая редакция</small>':''}
     ${l.excerpt||l.citation?'<blockquote>'+esc(l.citation||l.excerpt)+'</blockquote>':''}
     ${l.used===true?'<small>Передано модели при последней обработке</small>':''}
+    ${l.rechecked?'<small>Повторная проверка Reddit · '+long(l.rechecked)+'</small>':''}
     ${opinionLink(l)}${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
 }
 function compactSource(l){
   const name=l.title||l.author||'Публикация'
-  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date)].filter(Boolean)
+  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date),l.rechecked&&'Найдено при перепроверке '+date(l.rechecked)].filter(Boolean)
   const title=/^https:\/\//.test(l.url)?'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)
   return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.map(esc).join(' · ')+'</small></div></li>'
 }
@@ -140,8 +141,8 @@ function statusRows(full=false,report=data.report,logs=[]){
   return report.checks.map(s=>{
     const ok=s.state==='ok',label=ok?'Проверен':s.state==='partial'?'Частично':'Недоступен'
     const note=s.source==='X'&&s.detail?.includes('ключ')?' · нет ключа X API':!ok&&s.detail?.startsWith('HTTP')?' · '+s.detail.split(' · ')[0]:''
-    const extra=['browser','rss','range'].map(method=>logs.find(r=>r.source===s.source&&r.method===method)).filter(Boolean)
-    const details=extra.map(r=>'<small class="audit-note">'+({browser:'Браузер',rss:'RSS с ПК',range:'За период'})[r.method]+
+    const extra=['web','browser','rss','range'].map(method=>logs.find(r=>r.source===s.source&&r.method===method)).filter(Boolean)
+    const details=extra.map(r=>'<small class="audit-note">'+({web:'Веб-проверка',browser:'Браузер',rss:'RSS с ПК',range:'За период'})[r.method]+
       ' · '+stamp(r.checked)+' · '+({error:'нет доступа',ok:'проверен',partial:'частично'})[r.state]+'</small>').join('')
     return '<div class="check-row"><div>'+badge(s.source)+esc(s.source)+'<span class="'+(ok?'ok':'warn')+'">'+
       (ok?icon('check',14):'')+label+'</span></div><small class="checked-at">'+stamp(report.checked)+esc(note)+'</small>'+
@@ -150,7 +151,7 @@ function statusRows(full=false,report=data.report,logs=[]){
   }).join('')
 }
 const config=settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,check:refresh})
-const reader=makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
+const reader=makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
 function render(demos,initial){
   if(demo)config.set(demos[0].report,demos[0].observations||[])
   else if(!data.latest||data.day===data.latest)config.set(data.report)

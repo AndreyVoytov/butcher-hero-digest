@@ -9,6 +9,9 @@ preview_urls = false
 AI_PROVIDER = "cloudflare"
 # AI_MODEL = "openrouter/free"
 GEMINI_VIDEO_MODEL = "gemini-3.1-flash-lite"
+# For Workers behind the Cloudflare Access static assets router:
+# ACCESS_TEAM = "your-team"
+# ACCESS_AUD = "application-audience"
 # QWEN_WORKSPACE_ID = "..."
 # ANTHROPIC_WORKSPACE_ID = "..."
 

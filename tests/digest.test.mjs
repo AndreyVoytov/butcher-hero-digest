@@ -80,7 +80,7 @@ test('Краткие тексты архива заполняются по то�
   assert.equal(calls,1)
 })
 test('Официальная публикация и зеркало без вклада исключаются',()=>{
-  for(const i of [official,{...review,url:origin},{...review,handle:'@butcherheroplay'},{...review,author:'@multicast_games'},{...review,text:'RT @multicast_games',repost:true},{...review,text:'Обновление!',origin}])assert.equal(keep(i),false)
+  for(const i of [official,{...review,url:origin},{...review,url:'https://www.youtube.com/watch?v=abcdefghijk',handle:'@butcherheroplay'},{...review,url:'https://x.com/multicast_games/status/1234'},{...review,text:'RT @multicast_games',repost:true},{...review,text:'Обновление!',origin}])assert.equal(keep(i),false)
 })
 test('Независимый разбор того же патча со ссылкой на студию остаётся',()=>{
   assert.deepEqual(select([official,{...review,origin}]),[{...review,origin}])
@@ -354,17 +354,17 @@ test('Публикации студии изолированы от ленты, 
   assert.equal((await read(env.DB)).studio.length,0)
   assert.equal((await read(env.DB,dayOf(now))).studio.length,1)
 })
-test('Общий список меняется только с токеном и влияет на сбор',async()=>{
-  const env={...sqlite(),RUN_TOKEN:'test'}
-  const update=(body,token)=>worker.fetch(new Request('https://demo.test/api/studio',{method:'PUT',
-    headers:{Authorization:'Bearer '+token},body:JSON.stringify(body)}),env)
-  const config={domains:['review.example'],accounts:[],originals:[]}
-  assert.equal((await update(config,'wrong')).status,403)
-  assert.equal((await update({domains:['@']},'test')).status,400)
-  assert.equal((await update(config,'test')).status,200)
+test('Общий список меняется с сайта без токена. Чужой origin отклоняется',async()=>{
+  const env=sqlite()
+  const update=(body,origin='https://demo.test')=>worker.fetch(new Request('https://demo.test/api/studio',{method:'PUT',
+    headers:{Origin:origin,'X-Digest':'settings'},body:JSON.stringify(body)}),env)
+  const config={profiles:[{url:'https://review.example/',proof:'https://demo.test/source'}]}
+  assert.equal((await update(config,'https://elsewhere.example')).status,403)
+  assert.equal((await update({domains:['@']})).status,400)
+  assert.equal((await update(config)).status,200)
   await run(env,{...options,ai:async()=>assert.fail('official in AI')})
   const b=await read(env.DB)
-  assert.deepEqual(b.sourceRules,config)
+  assert.equal(b.sourceRules.profiles[0].url,config.profiles[0].url)
   assert.equal(b.cards.length,0)
   assert.equal(b.studio.length,1)
   const a=await (await worker.fetch(new Request('https://demo.test/api/archive'),env)).json()
@@ -420,8 +420,8 @@ test('Даты проверки включают оба края суток UTC+
 test('Личные и общие ключи изолированы. Секретов нет в журнале и ответах API',async()=>{
   const env={...sqlite(),RUN_TOKEN:'test-owner',KEY_VAULT:btoa('z'.repeat(32))}
   const save=(provider,key,token,remove=false)=>worker.fetch(new Request('https://example.org/api/key',{
-    method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({provider,key,remove})
-  }),env)
+    method:'PUT',headers:{Origin:'https://example.org','X-Digest':'settings','Cf-Access-Jwt-Assertion':'untrusted'},body:JSON.stringify({provider,key,remove})
+  }),env,token===env.RUN_TOKEN?{access:{}}:{})
   assert(!validKeys({constructor:'wrong-key'}))
   assert(!validKeys({gemini:'test-google',qwen:'test-qwen'}))
   assert.equal((await save('gemini','test-google','bad')).status,403)

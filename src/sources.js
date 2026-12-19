@@ -98,13 +98,13 @@ export async function news({now,note,range,since,until}) {
   },note)
 }
 
-function redditItem(d,thread) {
+export function redditItem(d,thread) {
   const reply=!!d.link_id
   const title=d.link_title||d.title||thread?.title||''
   const url='https://www.reddit.com'+d.permalink
   const text=reply?d.body:d.selftext
   return {kind:'discussion',title,text:(!text||['[removed]','[deleted]'].includes(text))?'':text,
-    author:d.author,scoped:/^ButcherHero_HooknChew$/i.test(d.subreddit),url,
+    author:d.author,handle:d.author,scoped:/^(?:ButcherHero_HooknChew|ButcherHeroOfficial)$/i.test(d.subreddit),url,
     thread:'https://www.reddit.com/comments/'+(reply?d.link_id.slice(3):d.id)+'/',
     reply,context:thread?.text?.slice(0,480),origin:d.url_overridden_by_dest,
     repost:!!d.crosspost_parent && !text,date:iso(d.created_utc*1000)}
@@ -114,7 +114,8 @@ export async function reddit({env,note,since}) {
   const headers=env.REDDIT_TOKEN?{Authorization:'Bearer '+env.REDDIT_TOKEN}:{}
   const load=async path=>json(root+path,headers)
   const rows=await parts(['/search.json?sort=new&limit=35&q='+enc(watch.reddit),
-    '/r/ButcherHero_HooknChew/new.json?limit=25','/r/ButcherHero_HooknChew/comments.json?limit=80'],async path=>{
+    '/r/ButcherHero_HooknChew/new.json?limit=25','/r/ButcherHero_HooknChew/comments.json?limit=80',
+    '/r/ButcherHeroOfficial/new.json?limit=25','/r/ButcherHeroOfficial/comments.json?limit=80'],async path=>{
     const page=await load(path)
     return valid(page?.data?.children).map(({data})=>redditItem(data))
   },note)
@@ -204,7 +205,7 @@ async function youtube({env,since,now,note,until}) {
   if(!env.YOUTUBE_KEY) {
     const rows=await parts(['Butcher Hero','Hook n Chew RPG'],async q=>
       ytPublic(await get('https://www.youtube.com/results?hl=en&gl=US&sp=CAISBAgDEAE%3D&search_query='+enc(q)),now),note)
-    const hits=[...new Map(rows.filter(i=>keep(i,{domains:[],accounts:[],originals:[]}) && Date.parse(i.date)>=since&&Date.parse(i.date)<=until).map(i=>[i.url,i])).values()]
+    const hits=[...new Map(rows.filter(i=>keep(i,{profiles:[]}) && Date.parse(i.date)>=since&&Date.parse(i.date)<=until).map(i=>[i.url,i])).values()]
       .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)
     return Promise.all(hits.map(async item=>{
       try {
@@ -224,7 +225,7 @@ async function youtube({env,since,now,note,until}) {
     const handles=new Map(channels.items.map(c=>[c.id,c.snippet.customUrl]))
     return videos.items.map(({id,snippet:s,contentDetails})=>{
       const [,h=0,m=0,sec=0]=contentDetails?.duration?.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/)||[]
-      return {kind:'video',author:s.channelTitle,handle:handles.get(s.channelId),date:iso(s.publishedAt),
+      return {kind:'video',author:s.channelTitle,channelId:s.channelId,handle:handles.get(s.channelId),date:iso(s.publishedAt),
         duration:(h*3600+m*60+Number(sec))||undefined,url:'https://www.youtube.com/watch?v='+id,title:plain(s.title),...videoText(s.description)}
     })
   },note)

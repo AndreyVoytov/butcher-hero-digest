@@ -1,7 +1,7 @@
+import {matchesProfile} from './profiles.js'
 import {rules} from './config.js'
 
 const words = str => (str || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\d]+/gu,' ').trim()
-const account = str => words(str).replaceAll(' ', '')
 const hosts = h => h.replace(/^www\.|^m\./,'').toLowerCase()
 export function canonical(value) {
   try {
@@ -22,20 +22,15 @@ export function canonical(value) {
     return u.href
   } catch { return '' }
 }
-function officialUrl(url, config) {
-  try {
-    const u=new URL(url)
-    const h=hosts(u.hostname)
-    return config.domains.some(d=>h===d || h.endsWith('.'+d)) ||
-      config.originals.some(p=>(h+u.pathname.toLowerCase()+'/').startsWith(p.toLowerCase()+'/'))
-  } catch { return false }
+function officialUrl(url,config){
+  return matchesProfile({url},config)
 }
 export const game = /butcher[\s_-]*hero(?:es)?\b|hook[\s'‘’_-]*n[\s'‘’_-]*chew|бутчер[\s-]*(?:хиро|герой)|com\.multicastgames\.butcher|\bcrystal jar\b.{0,80}\bgem ring\b|\bgem ring\b.{0,80}\bcrystal jar\b/i
 const unrelated = /billy butcher|the boys|dota ?2|diablo|pudge|heroes of the storm|\bhots\b|hero siege|mark butcher|the butcher hero of|mobile legends|warcraft|overwatch/i
 const noise = /unlimited (?:free )?gems|mod apk|apk mod|free gems generator|cracked apk/i
 const stripped = s => (s||'').replace(/https?:\/\/\S+|[@#]\S+/g,'').trim()
 export function isOfficial(item,config=rules){
-  return officialUrl(item.url,config)||config.accounts.some(a=>[item.author,item.handle,item.channelId].some(v=>v&&account(v)===account(a)))
+  return matchesProfile(item,config)
 }
 export function keep(item, config=rules) {
   const {title='',text='',author='',handle='',url,origin='',kind} = item

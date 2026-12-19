@@ -5,7 +5,7 @@ import {sourceRules} from './studio.js'
 
 // Both channels are linked by multicastgames.com. Read these fixed public endpoints
 // independently of the community collector. An editable account name is not a fetch URL.
-const channel='UCCQfX0E5CQm-JsJxJSO-VZg'
+import {videoId as channel} from '../public/profiles.js'
 const toDay=date=>new Date(Date.parse(date)+14400000).toISOString().slice(0,10)
 export function telegramPosts(html){
   const rows=[]

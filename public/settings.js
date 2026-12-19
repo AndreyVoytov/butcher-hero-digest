@@ -5,7 +5,7 @@ import {openDates} from './calendar.js'
 const $=s=>document.querySelector(s)
 const local=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
 export const stamp=s=>local.format(new Date(s)).replace(' г.','')
-const methodName={browser:'Браузер',rss:'RSS с ПК',range:'Проверка за дату'}
+const methodName={web:'Веб-проверка',browser:'Браузер',rss:'RSS с ПК',range:'Проверка за дату'}
 const stateName={ok:'Проверен',partial:'Частично',error:'Недоступен'}
 const session=new Map()
 export async function requestCheck(path,params={}){
@@ -68,7 +68,7 @@ export function settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,c
   function archive(rows=log.rows,tab='range'){
     const both=rows.some(r=>r.method==='range')&&rows.some(r=>r.method!=='range')
     const nav=both?'<div class="buttons tabs"><button data-log="range" aria-pressed="'+(tab==='range')+'">По датам</button>'+
-      '<button data-log="external" aria-pressed="'+(tab==='external')+'">Браузер и RSS</button></div>':''
+      '<button type="button" data-log="external" aria-pressed="'+(tab==='external')+'">Браузер и RSS</button></div>':''
     const visible=both?rows.filter(r=>(r.method==='range')===(tab==='range')):rows
     const list=visible.map(r=>{
       const state=r.state==='error'?'—':(r.items.some(i=>i.approx)?'≈ ':'')+r.items.length
@@ -92,16 +92,12 @@ export function settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,c
     modal('Добавить ключ','<form id="keyForm" autocomplete="off">'+
       '<label>Сервис<select name="provider"><optgroup label="Нейросети">'+select(aiNames)+'</optgroup><optgroup label="Источники">'+select(sourceNames)+'</optgroup></select></label>'+
       '<label><span id="keyLabel">Ключ API</span><input type="password" name="secret" required minlength="8" maxlength="4096" autocomplete="off" spellcheck="false"></label>'+
-      '<label class="shared"><input type="checkbox" name="shared">Для всего сервиса и автосбора</label>'+
-      '<label id="keyOwner" hidden>Токен владельца<input type="password" name="owner" autocomplete="off" placeholder="RUN_TOKEN"></label>'+
+      '<label class="shared" '+(log.canShareKeys?'':'hidden')+'><input type="checkbox" name="shared">Для всего сервиса и автосбора</label>'+
       '<p id="keyHint"></p><p id="keyError" role="alert"></p>'+
       '<div class="buttons"><button type="submit">Добавить ключ</button><button type="button" id="forgetKey" hidden>Удалить ключ</button></div></form>')
-    const form=$('#keyForm'),{secret,shared,owner,provider}=form.elements
+    const form=$('#keyForm'),{secret,shared,provider}=form.elements
     const error=$('#keyError')
     const update=()=>{
-      owner.value=''
-      owner.required=shared.checked
-      $('#keyOwner').hidden=!shared.checked
       $('#forgetKey').hidden=!shared.checked&&!session.has(provider.value)
       $('#keyLabel').textContent=({x:'Bearer-токен X API',reddit:'OAuth-токен Reddit',play:'OAuth-токен Google Play'})[provider.value]||'Ключ API'
       $('#keyHint').textContent=(shared.checked?'Ключ сохранится в базе в зашифрованном виде. Удаление вернёт настройки Cloudflare.':
@@ -118,9 +114,8 @@ export function settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,c
       const all=shared.checked
       try{
         if(all){
-          if(!owner.reportValidity())return
           for(const b of form.querySelectorAll('button'))b.disabled=true
-          const res=await fetch('/api/key',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+owner.value.trim()},
+          const res=await fetch('/api/key',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json','X-Digest':'settings'},
             body:JSON.stringify({provider:id,remove,key:remove?undefined:key})})
           if(!res.ok){error.textContent=(await res.json()).error;return}
         }
@@ -134,7 +129,7 @@ export function settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,c
         toast(providerNames[id]+' · '+(remove?'Ключ удалён':all?'Ключ сохранён':'Ключ добавлен до перезагрузки'))
       }catch{error.textContent='Не удалось сохранить ключ.'}
       finally{
-        secret.value=owner.value=''
+        secret.value=''
         for(const b of form.querySelectorAll('button'))b.disabled=false
       }
     }

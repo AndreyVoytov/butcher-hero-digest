@@ -1,4 +1,4 @@
-import {parseRules,sourceFields} from './studio.js'
+import {parseRules} from './studio.js'
 
 export function pickList(root,label,icon,esc,change){
   const id=root.id+'-list'
@@ -85,28 +85,65 @@ export function pickList(root,label,icon,esc,change){
     for(const input of panel.querySelectorAll('input[value]'))input.checked=chosen.includes(input.value)
   }
 }
-export function editSources({config,esc,modal,apply,demo}){
-  const fields=Object.entries(sourceFields)
-  modal('Наши источники','<form id="studioForm">'+
-    fields.map(([k,name])=>'<label>'+name+'<textarea spellcheck="false" rows="3" name="'+k+'" '+(demo?'readonly':'')+'>'+esc(config[k].join('\n'))+'</textarea></label>').join('')+
-    (demo?'<small>Демо · только просмотр</small>':'<label>Токен владельца<input name="token" type="password" placeholder="RUN_TOKEN" autocomplete="off" required></label><button type="submit" id="publishRules">Сохранить</button>')+
-    '<p id="ruleError" role="alert"></p></form>')
+export function editSources({config,esc,modal,apply,demo,icon,badge}){
+  const rows=[...config.profiles]
+  const anchor=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+icon('arrow',13)+'</a>'
+  const label=p=>p.scope==='site'?p.h:p.scope==='community'?(p.platform==='Discord'?'Сервер Butcher Hero':'r/'+p.handle):
+    p.scope==='news'?(p.h==='steamcommunity.com'?'Анонсы игры':'Новости игры'):
+    (p.platform==='Reddit'?'u/':p.path.startsWith('/channel/')?'':'@')+p.handle
+  const proof=p=>p.proof.startsWith('https://multicastgames.com/')?'Сайт студии':
+    p.proof.startsWith('https://store.steampowered.com/')?'Страница игры':
+    p.proof==='https://www.reddit.com/r/ButcherHeroOfficial/comments/1ynuvoa/'?'Метка Butcher Team':'Подтверждение'
+  modal('Наши источники','<form id="studioForm"><div id="profileRows"></div>'+
+    (demo?'':'<details id="addProfile"><summary>+ Добавить источник</summary>'+
+      '<label>Ссылка на профиль, сайт или сообщество<input type="url" name="url" placeholder="https://…" maxlength="450"></label>'+
+      '<label>Где подтверждена связь со студией<input type="url" name="proof" placeholder="https://…" maxlength="450"></label>'+
+      '<button type="button" id="insertProfile">Добавить в список</button></details>')+
+    '<p id="ruleError" role="alert"></p>'+(demo?'<small>Демо · только просмотр</small>':'<button type="submit" id="publishRules" disabled>Сохранить</button>')+'</form>')
   const form=document.querySelector('#studioForm')
-  const error=form.querySelector('#ruleError')
+  const error=form.querySelector('#ruleError'),publish=form.querySelector('#publishRules')
   const input=k=>form.elements.namedItem(k)
-  const read=()=>parseRules(Object.fromEntries(fields.map(([k])=>[k,input(k).value.split('\n')])))
-  const publish=form.querySelector('#publishRules')
+  function draw(){
+    const section=(community,title)=>{
+      const list=rows.map((p,n)=>{
+        if((p.scope==='community')!==community)return ''
+        return '<div class="profile-row">'+badge(p.platform)+'<div><b>'+esc(p.platform)+'</b> '+anchor(p.url,label(p))+
+          '<small>'+anchor(p.proof,proof(p))+(p.id?' · '+anchor('https://www.youtube.com/channel/'+p.id,'ID канала'):'')+'</small></div>'+
+          (demo?'':'<button type="button" data-remove="'+n+'" aria-label="Убрать '+esc(p.platform+' '+label(p))+'">'+icon('close',16)+'</button>')+'</div>'
+      }).join('')
+      return list?'<h3>'+title+'</h3>'+list:''
+    }
+    form.querySelector('#profileRows').innerHTML=section(false,'Профили и страницы')+section(true,'Сообщества · сообщения игроков остаются в ленте')
+    if(publish)publish.disabled=JSON.stringify(rows)===JSON.stringify(config.profiles)
+  }
+  draw()
+  if(demo)return
+  form.querySelector('#profileRows').onclick=e=>{
+    const button=e.target.closest('[data-remove]')
+    if(!button)return
+    rows.splice(Number(button.dataset.remove),1)
+    error.textContent=''
+    draw()
+  }
+  function insert(){
+    const url=input('url').value.trim(),proof=input('proof').value.trim()
+    if(!url||!proof)throw Error('Укажите обе ссылки.')
+    const next=parseRules({profiles:[...rows,{url,proof}]})
+    rows.push(next.profiles.at(-1))
+    input('url').value=input('proof').value=error.textContent=''
+    form.querySelector('#addProfile').open=false
+    draw()
+  }
+  form.querySelector('#insertProfile').onclick=()=>{try{insert()}catch(err){error.textContent=err.message}}
   form.onsubmit=async e=>{
     e.preventDefault()
-    if(demo)return
     try{
-      const next=read(),token=input('token').value.trim()
-      if(!token)throw Error('Введите токен владельца.')
+      if(input('url').value||input('proof').value)insert()
+      const next=parseRules({profiles:rows})
       publish.disabled=true
-      const res=await fetch('/api/studio',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(next)})
-      if(!res.ok)throw Error(res.status===403?'Проверьте токен владельца.':'Не удалось сохранить список.')
+      const res=await fetch('/api/studio',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json','X-Digest':'settings'},body:JSON.stringify(next)})
+      if(!res.ok)throw Error('Не удалось сохранить список.')
       apply(next)
-    }catch(err){error.textContent=err.message}
-    finally{input('token').value='';publish.disabled=false}
+    }catch(err){error.textContent=err.message;publish.disabled=false}
   }
 }

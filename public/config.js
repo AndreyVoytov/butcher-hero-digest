@@ -1,12 +1,7 @@
-// IDs, channel handles and domains, not mentions in the body of a review.
+import {defaults} from './profiles.js'
+
 export const rules = {
-  domains: ['multicastgames.com','multicast.games','multicastgames.org','aimulticast.org'],
-  accounts: ['Multicast Games','multicast_games','multicastgameslimited','butcherheroplay','UCCQfX0E5CQm-JsJxJSO-VZg',
-    'butcherofficialhero','butcherheroofficial','butcher_hero_official','butcherhero','butcherhero_mod'],
-  originals: ['store.steampowered.com/news/app/4744010','steamcommunity.com/games/4744010/announcements',
-    'youtube.com/@butcherheroplay','youtube.com/channel/uccqfx0e5cqm-jsjxjso-vzg',
-    't.me/butcherheroofficial','instagram.com/butcher_official_hero','tiktok.com/@multicast_games','discord.gg/vnesabrtff','x.com/multicast_games','twitter.com/multicast_games',
-    'reddit.com/r/butcherheroofficial','facebook.com/butcherheroofficial'],
+  ...defaults(),
   days: 7,
   maxCalls: 30,
   model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast',

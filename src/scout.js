@@ -12,12 +12,13 @@ const rotate=(list,n)=>list.length?[...list.slice(n%list.length),...list.slice(0
 const unique=rows=>[...new Map(rows.map(r=>[r.url,r])).values()]
 const gameVideo=v=>v.kind==='video'&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(v.url)&&keep(v)
 export async function scout({cached=[],recent=[],previous={},env={},now=Date.now(),manual=false}={}){
-  const channels=new Map(cached.map(c=>[c.url,c]))
+  const config=env.DB?await sourceRules(env.DB):undefined
+  const channels=new Map(cached.filter(c=>references(c.url,config).length).map(c=>[c.url,c]))
   const found=new Map(),linked=new Map(),checks=[],items=[]
   const since=now-7*24*hour,checked=stamp(now)
   const slot=Math.floor(now/scanAge)
   const inspect=(text,ref)=>{
-    for(const i of references(text)){
+    for(const i of references(text,config)){
       const item={...i,via:ref.url,from:(ref.author||ref.title||'').slice(0,100)}
       if(['Telegram','Discord'].includes(i.platform))found.set(i.url,item)
       else linked.set(i.url,item)
@@ -69,7 +70,6 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
   const targets=unique([...(!previous.checked?start:[]),...rotate(unique(videos),slot*4).slice(0,4),
     ...rotate(archive,slot*3).slice(0,3),...videos,...archive]).filter(i=>!rssRows.some(v=>v.url===i.url&&v.raw)).slice(0,4)
   const reviewed=new Set(archive.filter(i=>i.reviewed).map(i=>i.url))
-  const config=env.DB?await sourceRules(env.DB):undefined
   let missing=0
   await Promise.all(targets.map(async v=>{
     try{
@@ -144,7 +144,7 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
   const updates=[]
   const batch=due.filter(i=>i.platform!=='Discord'||i===due.find(d=>d.platform==='Discord')).slice(0,7)
   await Promise.all(batch.map(async i=>{
-    const item=await verifyChannel(i,now)
+    const item=await verifyChannel(i,now,get,config)
     if(item){channels.set(i.url,item);updates.push(item.url)}else channels.delete(i.url)
   }))
   const ordered=unique([...items.sort((a,b)=>a.text.length-b.text.length),...gemini.items])
@@ -181,14 +181,15 @@ export async function inventory(db){
 }
 export async function persist(db,result,id,now=Date.now()){
   const {items,channels,...stats}=result, writes=[]
+  const config=await sourceRules(db)
   const push=(sql,...args)=>writes.push(query(db,sql,...args))
   for(const c of channels){
-    const i=references(c.url)[0]
+    const i=references(c.url,config)[0]
     if(!i||i.url!==c.url||i.platform!==c.platform)continue
     push('INSERT INTO communities VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET body=excluded.body,checked=excluded.checked WHERE excluded.checked>=communities.checked',c.url,JSON.stringify(c),Date.parse(c.checked)||0)
   }
   for(const item of items){
-    if(!keep(item)||!Date.parse(item.date)||Date.parse(item.date)>now+60000)continue
+    if(!keep(item,config)||!Date.parse(item.date)||Date.parse(item.date)>now+60000)continue
     push("INSERT INTO inbox VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET body=excluded.body,stamp=excluded.stamp WHERE (json_extract(excluded.body,'$.coverage')='gemini' OR (json_extract(inbox.body,'$.coverage')!='gemini' AND length(excluded.body)>=length(inbox.body)))",canonical(item.url),JSON.stringify(item),Date.parse(item.date))
   }
   push('DELETE FROM inbox WHERE stamp<?',now-8*24*hour)

@@ -7,7 +7,7 @@ import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
 import {changes,counts,keyOf,selectLeads,patchDelta,queryPlan} from './insights.js'
 
-export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
+export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
   const store='hero-reader-2'+(demo?'-demo':'')
   let prefs={marks:{},short:false}
@@ -87,7 +87,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
     node.scrollIntoView({block:'start'})
     node.focus({preventScroll:true})
   }
-  const sourceConfig=()=>data?.sourceRules||defaults()
+  const sourceConfig=()=>data?.sourceRules?.profiles?data.sourceRules:defaults()
   const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';scrollTo(0,0);paint()})
   const typePick=pickList($('#types'),'Типы',icon,esc,v=>{
     types=v;pinned=''
@@ -180,7 +180,7 @@ export function makeReader({demo,esc,ext,date,long,icon,topics,plural,entry,card
         return '<button class="archive-row release-row" aria-pressed="'+(selection().range?.version===v.version)+'" data-version="'+esc(v.version)+'"><b>'+esc(v.version)+'</b><small>'+periodText(v)+'</small><span>'+topics(count)+'</span></button>'
       }).join(''))
   }
-  $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,apply:next=>{
+  $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,icon,badge,apply:next=>{
     if(data)data.sourceRules=next
     $('dialog').close()
     if(data)paint()

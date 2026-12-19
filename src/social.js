@@ -1,8 +1,10 @@
+import {knownCommunity} from '../public/profiles.js'
+import {rules} from './config.js'
 import {decode} from 'html-entities'
 import {canonical,keep,game} from './filter.js'
 import {get,plain,tag,reason} from './sources.js'
 
-export function references(text=''){
+export function references(text='',config=rules){
   const found=new Map()
   for(const m of decode(text).matchAll(/(?:^|[^\w@./-])(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|discord\.gg|discord(?:app)?\.com|x\.com|twitter\.com|reddit\.com)\/[\w./-]+/gi)){
     const raw=m[0].trim().replace(/^[^a-z0-9]/i,'').replace(/[.]+$/,'')
@@ -17,7 +19,7 @@ export function references(text=''){
       platform='Telegram'
     }else if(u.hostname.startsWith('discord')){
       const invite=(u.hostname==='discord.gg'?p.match(/^\/([\w-]{3,60})$/):p.match(/^\/invite\/([\w-]{3,60})$/))?.[1]
-      if(!invite||invite==='VnESabRtfF')continue
+      if(!invite)continue
       key='https://discord.gg/'+invite
       platform='Discord'
     }else if(u.hostname==='x.com'&&/^\/\w{1,15}\/status\/\d{16,20}/.test(p)){
@@ -27,7 +29,7 @@ export function references(text=''){
       key=url
       platform='Reddit'
     }
-    if(key&&keep({url:key,author:platform==='X'?p.split('/')[1]:'',scoped:true}))found.set(key,{url:key,platform})
+    if(key&&!knownCommunity(key,config)&&keep({url:key,scoped:true},config))found.set(key,{url:key,platform})
   }
   return [...found.values()]
 }
@@ -38,7 +40,7 @@ export function telegram(html){
   if(!name||!count)throw Error('Нет публичной карточки канала')
   return {name,members:Number(count[1].replace(/\D/g,''))}
 }
-export async function verifyChannel(old,now,fetchText=get){
+export async function verifyChannel(old,now,fetchText=get,config=rules){
   const checked=new Date(now).toISOString(),item={...old,checked}
   try{
     let data
@@ -49,7 +51,7 @@ export async function verifyChannel(old,now,fetchText=get){
       if(!invite.guild?.name||Date.parse(invite.expires_at)<=now)throw Error('HTTP 404')
       data={name:invite.guild.name,members:invite.approximate_member_count,expires:invite.expires_at,guild:invite.guild.id}
     }
-    if(!keep({url:item.url,author:data.name,scoped:true})||/butcher\s*hero.*official|official.*butcher\s*hero|multicast games/i.test(data.name))return null
+    if(knownCommunity(item.url,config)||!keep({url:item.url,scoped:true},config))return null
     return {...item,...data,state:'ok',lastOk:checked,detail:'',relevant:game.test(data.name)}
   }catch(e){
     const gone=e.message==='HTTP 404'

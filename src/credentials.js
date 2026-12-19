@@ -10,7 +10,6 @@ const master=env=>crypto.subtle.importKey('raw',decode(env.KEY_VAULT),'AES-GCM',
 const params=(provider,iv)=>({name:'AES-GCM',additionalData:bytes(provider),iv})
 
 export async function saveKey(req,env){
-  if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return {status:403,error:'Проверьте токен владельца.'}
   if(!env.KEY_VAULT)return {status:503,error:'Владелец должен настроить KEY_VAULT в Cloudflare.'}
   const {provider,key,remove}=await req.json().catch(()=>({}))||{}
   if(typeof provider!=='string'||!Object.hasOwn(bindings,provider))return {status:400,error:'Неизвестный провайдер.'}
