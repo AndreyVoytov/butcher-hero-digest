@@ -6,6 +6,34 @@ import {sourceMarks,coverageNotice} from '../public/coverage.js'
 import {briefFieldsOf} from '../src/briefs.js'
 import {summarize} from '../src/ai.js'
 import {filterFeed} from '../public/studio.js'
+import {originalCard} from '../public/journal.js'
+
+test('До выжимки типы учитывают отзыв на языке оригинала, включая смешанные оценки',()=>{
+  const review=(title,excerpt)=>signalsOf(originalCard({url:'https://example.org/review',kind:'review',coverage:'full',title,excerpt}))
+  assert.deepEqual(review('Fun but takes a while','You have to wait 19 hours for enemies to respawn.'),['complaint','balance'])
+  assert.deepEqual(review('So far so good','Made a small purchase. The wait times are acceptable.'),['praise','store','balance'])
+  assert.deepEqual(review('Кузнец','Почему не доступен кузнец?'),['question'])
+  assert.deepEqual(review('Пожалуйста','Добавьте второй слот'),['idea'])
+  assert.deepEqual(review('Не нравится игра','Долгий респавн'),['complaint','balance'])
+  assert.deepEqual(review("It’s not a great game",'Pay-to-win'),['complaint','store'])
+  assert.deepEqual(review('No ads','No purchases needed'),['store'])
+})
+test('В заголовки уходят только нераспознанные оригиналы. Фрагмент сохраняется, разметка ИИ приоритетна',()=>{
+  const link={kind:'video',coverage:'description',url:'https://example.org/1',title:'The island',excerpt:'Watch the full video'}
+  const pending=originalCard(link)
+  const ready=originalCard(link,{label:'analysis',summary:'Автор показывает остров.',signals:['other']})
+  const walkthrough=originalCard({...link,title:'Walkthrough',excerpt:'Great game! Here are my best builds.'})
+  const headline=originalCard({...link,coverage:'title',title:'Walkthrough',excerpt:''})
+  const cards=[pending,ready,walkthrough,headline]
+  const {rows,byType}=filterFeed(cards,{types:['title']})
+  assert.deepEqual(rows,[pending,headline])
+  assert.equal(rows[0].links[0].excerpt,link.excerpt)
+  assert.equal(byType.title,2)
+  assert.equal(byType.other,1)
+  assert.deepEqual(filterFeed(cards,{types:['other']}).rows,[ready])
+  assert.deepEqual(signalsOf(walkthrough),['progress','tactics'])
+  assert.deepEqual(signalsOf({...walkthrough,signals:['rewards']}),['rewards'])
+})
 
 test('Один ролик можно найти по проблеме и реакции. Смена формата ничего не меняет',()=>{
   const c={kind:'video',signals:['store','complaint'],links:[{source:'Rutube'}]}
