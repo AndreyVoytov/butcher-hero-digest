@@ -1,3 +1,4 @@
+import {bundleReviews} from '../public/reviews.js'
 import {splitHeadlines} from '../public/studio.js'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -32,6 +33,7 @@ try{
     const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width,height:844}})
     await phone.goto(base+'/?demo=1')
     await phone.waitForSelector('article')
+    await phone.evaluate(()=>document.fonts.ready)
     const scroll=async y=>phone.evaluate(async y=>{
       scrollTo(0,y)
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
@@ -44,6 +46,7 @@ try{
       assert(await phone.isVisible('#filterPeek'))
     }
     assert.equal(await phone.locator('#feed').evaluate(el=>el.getBoundingClientRect().top+scrollY),top)
+    await phone.locator('#filterPeek').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)))
     await phone.click('#filterPeek')
     await phone.waitForSelector('#tools')
     await scroll(610)
@@ -118,19 +121,19 @@ try{
     assert.equal(await page.locator('.lead').count(),0)
     assert.equal(await page.locator('footer,.series').count(),0)
     const saved=await (await page.request.get(base+'/demo.json')).json()
-    const countDay=day=>saved.find(s=>s.day===day).cards.length
+    const countDay=day=>bundleReviews(saved.find(s=>s.day===day).cards).length
     const earlier=countDay('2026-12-16')
     const middle=countDay('2026-12-17')+countDay('2026-12-18')
     const latestCount=countDay(saved[0].day)
     const combined=splitHeadlines(saved.flatMap(i=>i.cards))
-    const totalIssues=combined.cards.length+combined.headlines.length
+    const totalIssues=bundleReviews(combined.cards).length+combined.headlines.length
     assert.equal(await page.locator('article').count(),latestCount)
     const leads=saved[0].cards.filter(c=>c.label==='title')
     if(leads.length){
       const titles=page.locator('article[data-signal=title]')
       assert.equal(await titles.count(),leads.length)
-      assert.equal(await titles.first().innerText('.badges .no-summary'),'без выжимки')
-      assert.equal(await titles.first().textContent('.source-drawer .no-summary'),'без выжимки')
+      assert.equal(await titles.first().locator('.badges .no-summary').innerText(),'без выжимки')
+      assert.equal(await titles.first().locator('.source-drawer .no-summary').textContent(),'без выжимки')
       assert.equal(await titles.locator('.source-drawer li a').first().getAttribute('href'),leads[0].links[0].url)
       assert.equal(await titles.locator('.story-body p,.fold').count(),0)
       await selectType('title')

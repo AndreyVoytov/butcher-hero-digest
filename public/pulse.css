@@ -99,6 +99,10 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 
 /* Feed and sources */
 .story{padding:20px 24px 12px;--tone:#bdbecd;scroll-margin-top:12px}
+[data-signal=reviews]{--tone:#e9c376}
+.source-drawer.review-list{max-height:min(55vh,580px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#525265 transparent;padding-right:6px}
+.review-list .review-summary{display:block;margin:12px 0 6px;color:#e4e6ed;line-height:1.5}
+.review-list blockquote{color:#c6cadb;font-size:14px}
 [data-signal=bug]{--tone:#ffa975}
 [data-signal=exploit]{--tone:#ed8eda}
 [data-signal=complaint]{--tone:#ff98ac}

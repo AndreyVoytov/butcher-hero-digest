@@ -6,6 +6,7 @@ import {glyphs} from './glyphs.js'
 import {briefOf} from './signals.js'
 import {kindLabels} from './studio.js'
 import {coverageNotice,sourceMarks} from './coverage.js'
+import {feedCount} from './reviews.js'
 import {makeReader,noSummary} from './reader.js'
 import {analysis} from './panels.js'
 const $=selector=>document.querySelector(selector)
@@ -13,6 +14,7 @@ const params=new URLSearchParams(location.search)
 const localWorker=!!document.querySelector('meta[name=local-worker]')
 let demo=params.has('demo'), data, busy=false, timer, snapshots
 const icons={
+ reviews:'M12 3 14.8 9 21.5 9.8 16.6 14.5 17.9 21 12 17.8 6.1 21 7.4 14.5 2.5 9.8 9.2 9Z',
  key:'M14 12a5.5 5.5 0 1 0-2-2L3 19v3h4v-3h3v-3zM17 6h.1',
  saved:'M6 21V3h12v18l-6-4z',hidden:'M3 3l18 18M9 5.5C14 4 19 7 22 12l-3 4M6 7c-2 1-3 3-4 5 4 6 9 8 14 6M10 10a3 3 0 0 0 4 4',
  retell:'M4 9V6h15l-3-3m3 3-3 3M20 15v3H5l3 3m-3-3 3-3',
@@ -41,9 +43,9 @@ const date=(s,format={day:'numeric',month:'short'})=>new Date(s).toLocaleString(
 const long=s=>date(s,{day:'numeric',month:'long',year:'numeric'})
 const ext=(url,body,cls='')=>/^https:\/\//.test(url)?`<a href="${esc(url)}" class="${cls}" target="_blank" rel="noopener noreferrer">${body}${icon('arrow',15)}</a>`:body
 const sources={YouTube:'youtube',Rutube:'rutube',Steam:'steam',Reddit:'reddit',Telegram:'telegram',Discord:'discord',
-  'Google News':'news','App Store':'appstore',X:'x','Check-App':'check','BH Wiki':'wiki'}
+  'Google News':'news','Google Play':'googleplay','App Store':'appstore',X:'x','Check-App':'check','BH Wiki':'wiki'}
 const badge=name=>Object.hasOwn(sources,name)
-  ?'<img class="brand" alt="'+esc(name)+'" title="'+esc(name)+'" src="/brand-'+sources[name]+'.png" width="22" height="22">'
+  ?'<img class="brand" alt="'+esc(name)+'" title="'+esc(name)+'" src="/brand-'+sources[name]+(name==='Google Play'?'.svg':'.png')+'" width="22" height="22">'
   :'<span class="brand" title="'+esc(name)+'">'+icon(name==='Веб-поиск'?'web':'link',17)+'</span>'
 function moments(l){
   if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
@@ -79,15 +81,19 @@ function entry(l){
 function threadLink(l){
   return l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''
 }
-function compactSource(l){
+function compactSource(l,review,showSummary=false){
   const name=l.title||l.author||'Публикация'
   const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+long(l.date)]
   const description=[l.reply?'Ответ':esc(materialTypes[l.kind]||''),coverageHTML(l)].filter(Boolean).join(' · ')
   const title=/^https:\/\//.test(l.url)?'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)
-  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.filter(Boolean).map(esc).join(' · ')+'</small>'+
+  const used=showSummary&&review.summary?review.links.filter(l=>l.used).length:0
+  const sample=used&&used<review.links.length?'<small>Выжимка по '+used+' из '+review.links.length+' отзывов</small>':''
+  const summary=showSummary&&review.summary?'<div class="review-summary"><strong>'+esc(review.title)+'</strong><br>'+linkedSummary(review)+sample+'</div>':''
+  const excerpt=review&&l.excerpt?'<blockquote>'+esc(l.excerpt)+'</blockquote>':''
+  return '<li>'+badge(l.source)+'<div>'+summary+title+'<small>'+info.filter(Boolean).map(esc).join(' · ')+'</small>'+
     (description?'<small>'+description+'</small>':'')+threadLink(l)+opinionLink(l)+moments(l)+
     (l.original?ext(l.original,'Оригинал студии'):'')+
-    (l.citation||l.excerpt?'<details class="excerpt"><summary>Фрагмент</summary><blockquote>'+esc(l.citation||l.excerpt)+'</blockquote></details>':'')+'</div></li>'
+    (excerpt||(l.citation||l.excerpt?'<details class="excerpt"><summary>Фрагмент</summary><blockquote>'+esc(l.citation||l.excerpt)+'</blockquote></details>':''))+'</div></li>'
 }
 function linkedSummary(c,body=c.summary){
   const sentences=body.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
@@ -97,7 +103,7 @@ function linkedSummary(c,body=c.summary){
 }
 function card(c,index,{tools,meta,primary,short,active,bookmark}){
   const l=c.links[0]
-  const typeName=kindLabels[primary]
+  const typeName=primary==='reviews'?'Отзывы игроков':kindLabels[primary]
   const tip='<button class="kind-mark" aria-label="'+esc(typeName)+'">'+icon(primary,26)+'<span role="tooltip">'+esc(typeName)+'</span></button>'
   const marks=sourceMarks(c.links).map(mark=>mark.more?'<span class="count">+'+mark.more+'</span>':
     badge(mark.name)+(mark.count>1?'<span class="count">'+mark.count+'</span>':'')).join('')
@@ -121,7 +127,9 @@ function card(c,index,{tools,meta,primary,short,active,bookmark}){
       </button>
       <div class="foot-actions"><time datetime="${esc(l.date)}" title="Дата публикации · ${long(l.date)}">${l.approx?'≈ ':''}${date(l.date)}</time>${tools}</div>
     </div>
-    <ul class="source-drawer" id="sources-${index}" hidden>${c.links.map(compactSource).join('')}</ul>
+    <ul class="source-drawer${c.reviews?' review-list':''}" id="sources-${index}" hidden>${c.reviews
+      ?c.reviews.map(review=>review.links.map((link,i)=>compactSource(link,review,i===0)).join('')).join('')
+      :c.links.map(l=>compactSource(l)).join('')}</ul>
   </article>`
 }
 const dismissed=new Set()
@@ -218,7 +226,7 @@ async function load(day,initial=false,signal){
   signal?.throwIfAborted()
   if(demo){
     snapshots=body
-    const archive=body.map(i=>({day:i.day,count:i.cards.length+(i.previews?.length||0),
+    const archive=body.map(i=>({day:i.day,count:feedCount(i),
       checked:i.report.checked,complete:i.report.complete,failed:i.report.checks.filter(c=>c.state!=='ok'),aiProblem:i.report.ai?.detail}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
@@ -235,6 +243,8 @@ async function load(day,initial=false,signal){
       config.set(null)
       return
     }
+    const current=body.archive.find(a=>a.day===body.day)
+    if(current)current.count=feedCount(body)
     try{localStorage.setItem('digest-last',JSON.stringify(data))}catch{}
   }
   await render(demo?body:null,initial)

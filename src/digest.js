@@ -2,6 +2,7 @@ import {sourceRules,officialCards,retellCards} from './studio.js'
 import {fetchReleases} from './releases.js'
 import {combineReleases} from '../public/period.js'
 import {appleReleases} from '../public/apple-releases.js'
+import {storeReview,reviewSubject} from '../public/reviews.js'
 import {collect} from './sources.js'
 import {select,keys,topic,keep,hash,canonical,comparison} from './filter.js'
 import {summarize,failure} from './ai.js'
@@ -21,7 +22,11 @@ async function savedReleases(db){
   return row?.releases?JSON.parse(row.releases):[]
 }
 export async function read(db,day) {
-  const archive=await all(db,"SELECT i.day, i.report, json_extract(i.report,'$.complete') AS complete, i.checked, count(c.topic) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
+  const archive=await all(db,`SELECT i.day, i.report, json_extract(i.report,'$.complete') AS complete, i.checked,
+    count(c.topic) AS count, sum(CASE WHEN json_extract(c.body,'$.kind')='review' AND NOT EXISTS (
+      SELECT 1 FROM json_each(c.body,'$.links') l WHERE json_extract(l.value,'$.kind') IS NOT 'review'
+        OR json_extract(l.value,'$.source') NOT IN ('App Store','Google Play','Steam Reviews')
+    ) THEN 1 ELSE 0 END) AS storeCount FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC`)
   for(const row of archive){
     const {checks,ai}=JSON.parse(row.report)
     row.failed=checks.filter(c=>c.state!=='ok').map(({source,detail})=>({source,detail}))
@@ -51,7 +56,11 @@ export async function read(db,day) {
       if(keep(item,config)&&!published.has(canonical(item.url)))previews.push(link(item))
     }
   }
-  if(day===latest)archive[0].count+=previews.length
+  for(const row of archive){
+    const queued=row.day===day?previews:[]
+    row.count+=queued.length-Math.max(0,row.storeCount+queued.filter(storeReview).length-1)
+    delete row.storeCount
+  }
   const history=previous.map(row=>{
     const {topic,label,links}=JSON.parse(row.body)
     return {
@@ -93,7 +102,8 @@ function prioritize(items) {
 export function groupsFor(items){
   const map=new Map()
   for(const item of prioritize(items)){
-    const id=topic(item)
+    const match=topic(item)
+    const id=storeReview(item)&&match.startsWith('post-')?reviewSubject(item):match
     if(!map.has(id))map.set(id,[])
     map.get(id).push(item)
   }

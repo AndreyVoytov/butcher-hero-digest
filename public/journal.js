@@ -18,27 +18,40 @@ export function originalCard(link,draft){
   const title=draft?.title||link.title||link.author||link.source
   return {topic:'lead-'+hash(canonical(link.url)),kind:link.kind||'article',title,label,
     summary:draft?.summary||'',brief:draft?.brief,signals:draft?.signals,
-    links:[{...link,citation:draft?.citation,sentence:draft?.sentence}]}
+    links:[{...link,used:draft?.used??link.used,citation:draft?.citation,sentence:draft?.sentence}]}
 }
 
 // A historical check uses the original publication dates, not the daily issue dates.
 export function checkView(rows){
   if(!rows.length)return null
   const {checked,from,to}=rows[0]
-  const cards=new Map()
+  const cards=[],groups=new Map(),seen=new Set()
   for(const {source,items} of rows)for(const {draft,revisionKey,...item} of items){
     const key=itemKey(item.url)
-    if(!key||cards.has(key))continue
+    if(!key||seen.has(key))continue
     const card=originalCard({...item,source},draft)
     if(!Number.isFinite(Date.parse(item.date)))continue
     card.day=new Date(Date.parse(item.date)+14400000).toISOString().slice(0,10)
-    if(card.day>=from&&card.day<=to)cards.set(key,card)
+    if(card.day<from||card.day>to)continue
+    seen.add(key)
+    if(draft?.reviewGroup){
+      const id=draft.reviewGroup
+      const group=groups.get(id)
+      if(group){
+        group.links.push(card.links[0])
+        continue
+      }
+      card.topic=id
+      groups.set(id,card)
+    }
+    cards.push(card)
   }
+  for(const group of groups.values())group.links.sort((a,b)=>b.date.localeCompare(a.date))
   const checks=rows.map(({source,state,detail})=>({source,state,detail}))
   const problem=rows.find(r=>r.aiProblem)?.aiProblem
   const report={checked,checks,complete:!problem&&checks.every(c=>c.state==='ok'),
     ai:problem?{state:'partial',detail:problem}:{state:'ok'}}
-  return {checked,from,to,report,cards:[...cards.values()].sort((a,b)=>b.links[0].date.localeCompare(a.links[0].date)||a.topic.localeCompare(b.topic))}
+  return {checked,from,to,report,cards:cards.sort((a,b)=>b.links[0].date.localeCompare(a.links[0].date)||a.topic.localeCompare(b.topic))}
 }
 
 function itemKey(url){

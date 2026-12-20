@@ -1,8 +1,9 @@
 import {acquire,release,dayOf,link,prepareCards} from './digest.js'
+import {storeReview,reviewSubject} from '../public/reviews.js'
 import {validDay} from '../public/period.js'
 import {videoPass} from './gemini.js'
 import {sourceRules} from './studio.js'
-import {fanSite,googlePlay,rutube,steamReviews} from './extra.js'
+import {fanSite,rutube,steamReviews} from './extra.js'
 import {collect,adapters} from './sources.js'
 import {select,canonical,hash} from './filter.js'
 
@@ -24,8 +25,7 @@ async function periodSources(env,now,period){
   return collect(env,now,{},{
     ...adapters,Rutube:rutube,'Steam Reviews':steamReviews,
     'butcher-hero.com':site('butcher-hero.com','/sitemap-en.xml'),
-    'butcherhero.com':site('butcherhero.com','/sitemap-0.xml'),
-    ...(env.PLAY_TOKEN?{'Google Play':()=>googlePlay(env.PLAY_TOKEN)}:{})
+    'butcherhero.com':site('butcherhero.com','/sitemap-0.xml')
   },period)
 }
 
@@ -61,12 +61,35 @@ async function describe(env,rows,now,ai){
   for(const row of past.results)for(const item of JSON.parse(row.body).items){
     if(item.revisionKey&&item.draft)saved.set(item.revisionKey,item.draft)
   }
-  const groups=sources.filter(item=>item.coverage!=='title'&&!saved.has(versions.get(item)))
-    .map(item=>({id:versions.get(item),rank:1,docs:[item]}))
+  // Keep each store separate so a filtered summary never cites a different store.
+  // Cache only an exact set of reviews, including edits and membership changes.
+  const batches=new Map()
+  for(const item of sources){
+    if(item.coverage==='title')continue
+    const key=storeReview(item)?item.source+'/'+reviewSubject(item):item
+    if(!batches.has(key))batches.set(key,[])
+    batches.get(key).push(item)
+  }
+  const groups=[]
+  for(const docs of batches.values()){
+    let id=versions.get(docs[0])
+    if(docs.length>1){
+      id='reviews-'+hash(docs.map(item=>versions.get(item)).join('/'))
+      for(const item of docs)versions.set(item,id+'/'+versions.get(item))
+    }
+    if(docs.some(item=>!saved.has(versions.get(item))))groups.push({id,rank:1,docs})
+  }
+  groups.sort((a,b)=>Number(storeReview(a.docs[0]))-Number(storeReview(b.docs[0])))
   const {cards,waiting,aiStatus}=await prepareCards(env,{now,groups,ai})
+  const inputs=new Map(groups.map(g=>[g.id,g.docs]))
   for(const {topic,title,summary,label,brief,signals,links} of cards){
-    const {citation,sentence}=links[0]
-    saved.set(topic,{title,summary,label,brief,signals,citation,sentence})
+    const docs=inputs.get(topic)
+    const reviewGroup=docs.length>1?topic:undefined
+    const byUrl=new Map(links.map(l=>[l.url,l]))
+    for(const item of docs){
+      const {citation,sentence,used}=byUrl.get(item.url)
+      saved.set(versions.get(item),{title,summary,label,brief,signals,citation,sentence,used,reviewGroup})
+    }
   }
   for(const row of rows){
     row.items=row.items.flatMap(item=>{

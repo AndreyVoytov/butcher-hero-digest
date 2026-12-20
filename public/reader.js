@@ -1,3 +1,4 @@
+import {bundleReviews,matchingReviews} from './reviews.js'
 import {originalCard} from './journal.js'
 import {emptyMessage} from './coverage.js'
 import {signalsOf} from './signals.js'
@@ -75,17 +76,18 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
   }
   function renderCard(c,index){
     if(c.label==='title')c={...c,title:c.links[0].title||c.title,summary:'',brief:'',previous:[]}
+    if(c.reviews)c={...c,title:plural(c.links.length,{one:'отзыв',few:'отзыва',many:'отзывов'})+' '+(new Set(c.links.map(l=>l.source)).size===1?'в '+c.links[0].source:'в магазинах')}
     const active=keyOf(c)===pinned
     const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
     const note=c.label==='report'?'Сообщение игрока · требует проверки':c.label==='opinion'?'Мнение':''
     const original=c.label==='pending'&&c.links[0].excerpt&&c.links[0].coverage!=='search'
-    const missing=c.label==='title'||c.label==='pending'
+    const missing=c.label==='title'||c.label==='pending'||c.reviews?.every(review=>!review.summary)
     const origin=c.links[0].source==='Веб-поиск'?(c.links[0].coverage==='search'?'По фрагменту выдачи · ':'')+c.links[0].author:c.demoOnly?'Только в демо':c.links.some(l=>l.rechecked)?'Повторная проверка Reddit':''
     const meta=[!visible(c)&&'Скрыто',missing&&((original?'Фрагмент оригинала · ':'')+noSummary),note,origin&&esc(origin)]
       .filter(Boolean).map(text=>'<span>'+text+'</span>').join('')
     const saved=bookmark(c)?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
     const categories=signalsOf(c)
-    const primary=categories.find(k=>types.includes(k))||categories[0]
+    const primary=categories.find(k=>types.includes(k))||(c.reviews?'reviews':categories[0])
     return card(c,index,{tools,meta,primary,bookmark:saved,short:prefs.short&&!active&&!!c.summary,active})
   }
   function jump(topic){
@@ -209,7 +211,7 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     const results=$('#results')
     results.replaceChildren()
     if(range?.checked){
-      results.innerHTML='<div class="check-results"><b>'+articleCount(rows.length)+'</b>'+
+      results.innerHTML='<div class="check-results"><b>'+articleCount(rows.reduce((n,c)=>n+(c.reviews?c.links.length:1),0))+'</b>'+
         button('journal',0,'Архив')+button('exit-check',0,data.archive.length?'К выпускам':'На главную')+'</div>'
     }
     if(!search)return
@@ -248,11 +250,13 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     const {cards:stories,headlines}=splitHeadlines(pool)
     const candidates=search.includes('?')?stories.filter(c=>c.label!=='pending'):[...stories,...headlines]
     const plan=queryPlan(search,candidates,range?.report||data.report)
-    const filtered=filterFeed(candidates.filter(plan.match),{types,sites,marks:prefs.marks,pinned})
+    const options={types,sites,marks:prefs.marks,pinned,checkDay:range?.checked}
+    const matched=candidates.filter(plan.match)
+    const filtered=filterFeed(search.includes('?')?matched:bundleReviews(matched,options),options)
     platformPick(sources,sites)
     typePick(kindLabels,types,filtered.byType)
     if(pending)return
-    rows=filtered.rows
+    rows=filtered.rows.map(c=>!visible(c)||bookmark(c)&&types.includes('saved')?c:matchingReviews(c,types))
     showResults(plan,cards,includeExtra)
     const content=rows.map(renderCard).join('')
     $('#feed').innerHTML=content||emptyFeed()

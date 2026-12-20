@@ -45,6 +45,7 @@ const topics=[
 const baseRules=Object.entries(patterns)
 
 export function signalsOf(card){
+  if(card.reviewTypes)return card.reviewTypes
   if(['studio','retell'].includes(card.kind))return [card.kind]
   if(card.label==='title')return ['title']
   const links=card.links||[]

@@ -18,16 +18,6 @@ export async function steamReviews(){
     title:r.voted_up?'Рекомендует игру':'Не рекомендует игру',text:r.review,coverage:'full',
     date:new Date(r.timestamp_created*1000).toISOString(),url:'https://steamcommunity.com/profiles/'+r.author.steamid+'/recommended/4744010/'}))
 }
-export async function googlePlay(token){
-  const data=JSON.parse(await get('https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.multicastgames.butcher/reviews?maxResults=50',{Authorization:'Bearer '+token}))
-  return (data.reviews||[]).flatMap(r=>{
-    const c=r.comments.find(v=>v.userComment)?.userComment
-    return c?[{source:'Google Play',kind:'review',text:c.originalText||c.text,author:r.authorName||'Пользователь Google Play',
-      version:c.appVersionName,coverage:'full',scoped:true,title:'Оценка '+c.starRating+' из 5',
-      url:'https://play.google.com/store/apps/details?id=com.multicastgames.butcher&reviewId='+encodeURIComponent(r.reviewId),
-      date:new Date(+c.lastModified.seconds*1000).toISOString()}]:[]
-  })
-}
 export async function comments(video,key){
   const headers={'X-Goog-Api-Key':key}
   const read=async path=>JSON.parse(await get('https://www.googleapis.com/youtube/v3/'+path+'&textFormat=plainText&maxResults=50',headers))

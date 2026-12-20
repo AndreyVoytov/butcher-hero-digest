@@ -19,7 +19,7 @@
 | [X](https://x.com/search?q=%22Butcher%20Hero%22) | Поиск статусов и веток по API, доступные ссылки из внешних лент через oEmbed | Прямой поиск отключён без ключа. Два сторонних поста в демо и два официальных в «Наших источниках». |
 | [Google News](https://news.google.com/rss/search?q=%22Butcher%20Hero%22) | RSS на английском и русском по названию и механикам | HTTP 503. В демо «За всё время» доступна сохранённая статья GamingonPhone за октябрь. |
 | [Steam Reviews](https://store.steampowered.com/app/4744010/) | Отдельная лента отзывов игры | При проверке за даты данные получить не удалось. |
-| [Google Play](https://play.google.com/store/apps/details?id=com.multicastgames.butcher) | Отзывы через Android Publisher API | Не подключён. Требуются права издателя. |
+| [Google Play](https://play.google.com/store/apps/details?id=com.multicastgames.butcher) | Публичные отзывы США и России по дате, до двух страниц по 100 на регион. При наличии доступа издателя используется Android Publisher API. | Публичная выдача может запаздывать. Ошибка региона и достижение лимита страниц до начала периода отмечаются как неполная проверка. В снимок от 19 декабря этот источник ещё не входил. |
 
 ## Откуда взялись сохранённые материалы
 
@@ -59,7 +59,7 @@
 
 ## Дополнительный доступ
 
-- Для X задайте `X_BEARER_TOKEN`, для Reddit — `REDDIT_TOKEN`, для комментариев YouTube — `YOUTUBE_KEY`, для Google Play — `PLAY_TOKEN`. [Порядок настройки](GUIDE.md#ключи-через-настройки).
+- Для X задайте `X_BEARER_TOKEN`, для Reddit — `REDDIT_TOKEN`, для комментариев YouTube — `YOUTUBE_KEY`, для [доступа издателя Google Play](https://developers.google.com/android-publisher/reply-to-reviews) — необязательный `PLAY_TOKEN`. [Порядок настройки](GUIDE.md#ключи-через-настройки).
 - `GEMINI_API_KEY` включает [анализ публичных видео YouTube](src/gemini.js). Без него остаются данные, которые удалось получить у источника.
 - Через `GOOGLE_ALERTS_RSS` и `TALKWALKER_RSS` можно добавить персональные RSS-ленты. В рабочем экземпляре они не подключены.
 

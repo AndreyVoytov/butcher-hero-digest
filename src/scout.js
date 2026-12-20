@@ -1,10 +1,11 @@
+import {playReviews} from './play.js'
 import {get,ytPublic,news,reason,rssItems,feedVideos} from './sources.js'
 import {game,canonical,keep} from './filter.js'
 import {references,verifyChannel,alertItems,embedX} from './social.js'
 import {sourceRules} from './studio.js'
 import {videoPass} from './gemini.js'
 import {description,enrich} from './video.js'
-import {rutube,comments,steamReviews,googlePlay,fanSite} from './extra.js'
+import {rutube,comments,steamReviews,fanSite} from './extra.js'
 const hour=3600000
 const stamp=n=>new Date(n).toISOString()
 export const scanAge=6*hour
@@ -102,7 +103,7 @@ export async function scout({cached=[],recent=[],previous={},env={},now=Date.now
   for(const v of rt)inspect(v.raw,v)
   push(rt)
   push(await attempt('Steam Reviews',steamReviews))
-  if(env.PLAY_TOKEN)push(await attempt('Google Play',()=>googlePlay(env.PLAY_TOKEN)))
+  if(env.PLAY_TOKEN)push(await attempt('Google Play',note=>playReviews({env,since,note})))
   if(env.YOUTUBE_KEY)for(const v of unique([...archive,...videos]).slice(0,2)){
     const rows=await attempt('Комментарии · '+v.url.slice(-11),()=>comments(v,env.YOUTUBE_KEY))
     for(const r of rows.filter(i=>keep(i)))inspect(r.text,r)

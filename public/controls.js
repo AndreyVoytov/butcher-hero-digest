@@ -2,6 +2,7 @@ import {parseRules} from './studio.js'
 
 const platformGlyph={'Веб-поиск':'web','App Store':'appStore','Google News':'news',Reddit:'reddit',Telegram:'telegram',Discord:'discord',YouTube:'youtube'}
 const platformPath={
+  'Google Play':'M4 3 21 12 4 21Z M4 3 17 14 M4 21 17 10',
   X:'M3 3h5l13 18h-5zM3 21l7.8-9M13.2 10 20 3',
   Rutube:'M4 20V5h10a5 5 0 0 1 0 10H4m9 0 6 5M20 4h.1',
   Steam:'M2 12l7 3m-1 4a3.5 3.5 0 1 0-1.5-5m2.8-1.7 3.3-4.2a5 5 0 1 1 5 5l-4.4 3.5M20 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',

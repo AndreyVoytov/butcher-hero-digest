@@ -1,3 +1,4 @@
+import {playReviews} from './play.js'
 import {webSearch} from './web-search.js'
 import {enrich,videoText,sampleText} from './video.js'
 import {decode} from 'html-entities'
@@ -34,7 +35,7 @@ export async function apple({note}) {
     return feed.entry.slice(0,30).map(e=>({
       kind:'review',author:e.author.name.label,scoped:true,version:e['im:version']?.label,
       url:'https://apps.apple.com/'+region+'/app/id6757722046?see-all=reviews&platform=iphone&reviewId='+e.id.label,
-      title:e.title.label,text:e.content.label,date:iso(e.updated.label)
+      title:e.title?.label||'',text:e.content.label,date:iso(e.updated.label)
     }))
   },note)
 }
@@ -258,7 +259,7 @@ async function wiki({since,note,now}){
     return [{url,date:iso(stamp),title:valid(title),author:'Butcher Hero Wiki',scoped:true,kind:'guide',text:sampleText(valid(text)),coverage:'excerpt',updated:true}]
   },note)
 }
-export const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'Веб-поиск':webSearch,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
+export const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google Play':playReviews,'Google News':news,'Веб-поиск':webSearch,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
 export function reason(e){
   if(e?.cause?.code==='ENOTFOUND')return 'Не удалось найти адрес сайта'
   if(e instanceof SyntaxError)return 'Изменился формат ответа'

@@ -3,7 +3,7 @@ import {keyOf} from './insights.js'
 import {canonical,isOfficial} from './filter.js'
 export {defaults,parseProfiles as parseRules} from './profiles.js'
 
-export const platforms=['Веб-поиск','App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','Telegram','X','YouTube']
+export const platforms=['Веб-поиск','App Store','BH Wiki','Check-App','Google News','Google Play','Reddit','Rutube','Steam','Telegram','X','YouTube']
 export const kindLabels={...signals,title:'Только заголовки',saved:'Закладки',retell:'Пересказ',studio:'Наши источники',hidden:'Скрытые'}
 function variants(row){
   const titles=row.links.map(l=>l.title||'')
