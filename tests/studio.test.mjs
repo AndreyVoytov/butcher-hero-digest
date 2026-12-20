@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {signalNames} from '../public/signals.js'
-import {filterFeed,parseRules,defaults,splitSources} from '../public/studio.js'
+import {filterFeed,parseRules,defaults,splitHeadlines,splitSources} from '../public/studio.js'
 
 test('Логическое И между фильтрами и ИЛИ внутри фильтра',()=>{
   const c={kind:'discussion',signals:['bug','complaint'],links:[{source:'Reddit',version:'2.1.3'},{source:'Steam'}]}
@@ -44,6 +44,16 @@ test('Закладки учитывают площадку и выбор доп�
   assert.equal(byType.bug,1)
   assert.equal(byType.complaint,1)
   assert.equal(byType.studio,1)
+})
+
+test('Голый заголовок доступен за свой день и уступает полному разбору в общем архиве',()=>{
+  const link={url:'https://youtu.be/abcdefghijk',title:'Butcher Hero',coverage:'title'}
+  const lead={label:'title',day:'2026-12-16',links:[link]}
+  const story={label:'analysis',day:'2026-12-17',links:[{url:'https://www.youtube.com/watch?v=abcdefghijk'}]}
+  assert.deepEqual(splitHeadlines([lead,lead]),{cards:[],headlines:[lead]})
+  for(const pair of [[lead,story],[story,lead]]){
+    assert.deepEqual(splitHeadlines(pair),{cards:[story],headlines:[]})
+  }
 })
 
 test('Для профиля обязательны ссылка и подтверждение. Площадку определяет адрес',()=>{

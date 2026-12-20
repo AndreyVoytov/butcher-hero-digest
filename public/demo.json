@@ -4055,6 +4055,7 @@
       },
       {
         "topic": "x-2134284664567464382",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Zayn советует новичкам попробовать Butcher Hero через AppGallery",
@@ -4081,6 +4082,7 @@
       },
       {
         "topic": "reddit-1yovsg8",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Можно ли копить сундуки после окончания события",
@@ -4106,6 +4108,7 @@
       },
       {
         "topic": "reddit-1yovij5",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Засчитываются ли покупки за выигранную валюту в VIP",
@@ -5142,6 +5145,7 @@
     "additional": [
       {
         "topic": "reddit-1yoz32j",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Медаль за 13-й остров за три недели игры",
@@ -5169,6 +5173,7 @@
       },
       {
         "topic": "reddit-1yozfh4",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Даёт ли закрытый VIP-слот бонус зелёному оружию",
@@ -5220,6 +5225,7 @@
       },
       {
         "topic": "reddit-1yp13kb",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Где быстрее получить души хаоса",
@@ -5246,6 +5252,7 @@
       },
       {
         "topic": "ios-map-alpha",
+        "demoOnly": true,
         "kind": "review",
         "label": "publication",
         "title": "Игрок предлагает настраивать прозрачность мини-карты",
@@ -5274,6 +5281,7 @@
       },
       {
         "topic": "gamingonphone-codes",
+        "demoOnly": true,
         "kind": "article",
         "label": "publication",
         "title": "В гайде GamingonPhone нет действующих кодов",
@@ -7079,6 +7087,7 @@
       },
       {
         "topic": "x-2133908478972629425",
+        "demoOnly": true,
         "kind": "studio",
         "label": "studio",
         "title": "Multicast предлагает выбрать киноафишу для героя",
@@ -12852,6 +12861,7 @@
       },
       {
         "topic": "x-2133323107347956112",
+        "demoOnly": true,
         "kind": "discussion",
         "label": "publication",
         "title": "Игрок радуется подарочному коду, но сам код не публикует",
@@ -14598,6 +14608,7 @@
       },
       {
         "topic": "x-2133248978577760417",
+        "demoOnly": true,
         "kind": "studio",
         "label": "studio",
         "title": "Четыре духа добрались до Короля вампиров",

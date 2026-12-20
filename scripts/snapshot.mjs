@@ -1,3 +1,4 @@
+import {writeExamples} from './examples.mjs'
 import {supplement} from './supplement.mjs'
 import {writeFile} from 'node:fs/promises'
 const base=process.env.BASE_URL||'https://butcher-hero-digest.andreyvoytov.workers.dev'
@@ -17,10 +18,4 @@ for(const {day} of full.archive.slice(1)){
 supplement(snapshot)
 await writeFile('public/demo.json',JSON.stringify(snapshot,null,2)+'\n')
 console.log(snapshot.map(s=>[s.day,s.cards.length]))
-const lines=['# Hero Pulse · '+full.day,'','Снимок рабочего выпуска. Статусы относятся ко времени проверки.','']
-for(const c of full.cards){
-  lines.push('## '+c.title,'',c.label==='title'?'Доступен только заголовок.':c.summary,'')
-  for(const i of c.links)lines.push('* ['+i.source+' · '+i.author.replace(/[[\]]/g,'')+']('+i.url+') · '+i.date.slice(0,10))
-  lines.push('')
-}
-await writeFile('examples/'+full.day+'.md',lines.join('\n'))
+await writeExamples(snapshot)

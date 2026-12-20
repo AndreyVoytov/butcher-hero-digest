@@ -249,7 +249,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     const saveCard=card=>push('INSERT OR REPLACE INTO cards VALUES(?,?,?)',day,card.topic,JSON.stringify(card))
     for(const c of studio)push('INSERT OR IGNORE INTO studio_posts VALUES(?,?,?)',canonical(c.links[0].url),day,JSON.stringify(c))
     for(const c of refreshEvidence(prior.values(),rows))push('UPDATE cards SET body=? WHERE day=? AND topic=?',JSON.stringify(c),day,c.topic)
-    // Keep title-only links for retries. They stay out of the feed and the AI budget.
+    // Keep title-only links separate from summaries and retry them without spending text quota.
     for(const item of docs.filter(i=>i.coverage==='title')){
       const id='lead-'+hash(canonical(item.url))
       const card={topic:id,kind:item.kind,label:'title',title:item.title,summary:'',links:[link(item)],rank:0,previous:[]}

@@ -25,7 +25,7 @@ export function supplement(issues){
     if(urls.has(canonical(url)))continue
     urls.add(canonical(url))
     const links=[entry,...(doc.replies||[]).map(r=>({...r,kind,source,reply:true,thread:url,coverage:'full',discoveredAt:extra.checked}))]
-    const card={topic:doc.topic,kind:own?'studio':kind,label:own?'studio':'publication',title,summary,brief,signals,links,rank:0,reviewed:true}
+    const card={topic:doc.topic,demoOnly:true,kind:own?'studio':kind,label:own?'studio':'publication',title,summary,brief,signals,links,rank:0,reviewed:true}
     if(issue)issue[own?'studio':'cards'].push(card)
     else if(!own)outside.push({...card,day})
   }

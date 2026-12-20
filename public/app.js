@@ -27,6 +27,7 @@ const icons={
  link:'M10 13a4.5 4.5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.5 4.5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2'
 }
 const icon=(name,size=17)=>Object.hasOwn(glyphs,name)?`<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${glyphs[name]}</svg>`:`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[name]}"/></svg>`
+const materialTypes={video:'Видео',guide:'Гайд',article:'Статья',discussion:'Обсуждение',review:'Отзыв',comment:'Комментарий'}
 const coverage={chapters:'По главам автора',gemini:'По видео · Gemini',transcript:'По субтитрам',title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const plural=(n,forms)=>n+' '+forms[new Intl.PluralRules('ru').select(n)]
@@ -52,24 +53,41 @@ function opinionLink(l){
   const stamp=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
   return '<small>'+ext(l.url+'&t='+s+'s','Оценка автора · '+stamp)+'</small>'
 }
+function coverageText(link){
+  if(link.sampled)return 'По отдельным кадрам ролика'
+  if(link.coverage==='excerpt'&&(link.reply||link.kind==='discussion'))return 'По фрагменту сообщения'
+  if(link.coverage==='excerpt'&&link.kind==='review')return 'По фрагменту отзыва'
+  return coverage[link.coverage]||''
+}
 function entry(l){
   return `<div class="source-link"><div>${badge(l.source)}<b>${esc(l.source)}</b>
     ${l.author!==l.source?' · '+esc(l.author):''} · ${l.approx?'≈ ':''}${long(l.date)}</div>
-    ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${l.sampled?'По отдельным кадрам ролика':coverage[l.coverage]||''}${l.version?' · v'+esc(l.version):''}</small>
+    ${ext(l.url,esc(l.title||'Публикация'))}<small>${l.reply?'Новый ответ · ':''}${coverageText(l)}${l.version?' · v'+esc(l.version):''}</small>
     ${l.context?'<small>Исходное сообщение</small><blockquote>'+esc(l.context)+'</blockquote>':''}
     ${l.revision?'<small>Предыдущий текст · '+date(l.revision.date)+'</small><blockquote>'+esc(l.revision.excerpt)+'</blockquote><small>Новая редакция</small>':''}
     ${l.excerpt||l.citation?'<blockquote>'+esc(l.citation||l.excerpt)+'</blockquote>':''}
     ${l.used===true?'<small>Передано модели при последней обработке</small>':''}
     ${l.rechecked?'<small>Повторная проверка Reddit · '+long(l.rechecked)+'</small>':''}
-    ${opinionLink(l)}${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''}</div>`
+    ${opinionLink(l)}${moments(l)}${l.via?'<small>Обнаружено через '+ext(l.via,esc(l.via.startsWith('https:')?'ссылку':l.via))+'</small>':''}${threadLink(l)}</div>`
+}
+function threadLink(l){
+  return l.reply&&l.thread&&l.thread!==l.url?ext(l.thread,'Исходная ветка','thread'):''
 }
 function compactSource(l){
   const name=l.title||l.author||'Публикация'
-  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date)].filter(Boolean)
+  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+long(l.date)]
+  const description=[l.reply?'Ответ':materialTypes[l.kind],coverageText(l)].filter(Boolean).join(' · ')
   const title=/^https:\/\//.test(l.url)?'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)
-  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.map(esc).join(' · ')+'</small>'+opinionLink(l)+moments(l)+
+  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.filter(Boolean).map(esc).join(' · ')+'</small>'+
+    (description?'<small>'+esc(description)+'</small>':'')+threadLink(l)+opinionLink(l)+moments(l)+
     (l.original?ext(l.original,'Оригинал студии'):'')+
     (l.citation||l.excerpt?'<details class="excerpt"><summary>Фрагмент</summary><blockquote>'+esc(l.citation||l.excerpt)+'</blockquote></details>':'')+'</div></li>'
+}
+function headlineList(headlines,open){
+  if(!headlines.length)return ''
+  return '<details class="headlines panel"'+(open?' open':'')+'><summary>Только заголовки · '+headlines.length+'</summary>'+
+    '<small>Содержание проверить не удалось. Ссылки не учтены в числе тем.</small>'+
+    '<ul class="source-drawer">'+headlines.map(c=>compactSource(c.links[0])).join('')+'</ul></details>'
 }
 function linkedSummary(c,body=c.summary){
   const sentences=body.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
@@ -148,7 +166,7 @@ function statusRows(checks){
   }).join('')
 }
 const config=settings({demo,esc,ext,icon,long,topics,modal,statusRows,check:refresh})
-const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
+const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,headlineList,modal,toast,navigate,notice})
 function render(demos,initial){
   if(demo)config.set(demos[0].report,demos[0].observations||[])
   else if(!data.latest||data.day===data.latest)config.set(data.report)

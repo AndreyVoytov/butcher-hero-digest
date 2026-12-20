@@ -1,6 +1,6 @@
 import {signals,signalNames,signalsOf} from './signals.js'
 import {keyOf} from './insights.js'
-import {isOfficial} from './filter.js'
+import {canonical,isOfficial} from './filter.js'
 export {defaults,parseProfiles as parseRules} from './profiles.js'
 
 export const platforms=['App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','Telegram','X','YouTube']
@@ -40,6 +40,25 @@ export function splitSources(cards,config){
       label:'studio',links:[l],title:l.title||c.title,summary:l.excerpt||l.citation||'',previous:[]})
   }
   return list
+}
+
+// Preserve each daily snapshot. Within a range, prefer the later full account
+// of a link and never use a bare headline as evidence for an answer.
+export function splitHeadlines(pool){
+  const cards=pool.filter(card=>card.label!=='title')
+  if(cards.length===pool.length)return {cards,headlines:[]}
+  const seen=new Set(cards.flatMap(c=>c.links.map(link=>canonical(link.url))))
+  const headlines=[]
+  for(const card of pool){
+    if(card.label!=='title'||card.kind==='studio')continue
+    for(const link of card.links){
+      const url=canonical(link.url)
+      if(!url||seen.has(url))continue
+      seen.add(url)
+      headlines.push({...card,links:[link]})
+    }
+  }
+  return {cards,headlines}
 }
 
 // Older browser profiles used "irrelevant" for hidden cards.

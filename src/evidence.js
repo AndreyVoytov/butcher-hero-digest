@@ -40,15 +40,22 @@ export async function appleRelease(request=fetch){
   return {version:item.version,date:new Date(value).toISOString(),url:'https://apps.apple.com/us/app/id6757722046'}
 }
 export async function archivePage(db,before){
-  const results=await db.prepare("SELECT day,body FROM cards WHERE day<? AND json_extract(body,'$.label')!='title' ORDER BY day DESC,topic LIMIT 151").bind(before||'9999-99-99').all()
+  const results=await db.prepare("SELECT day,body FROM cards WHERE day<? ORDER BY day DESC,topic LIMIT 151").bind(before||'9999-99-99').all()
   let entries=results.results
   let next=null
   if(entries.length>150){
     const last=entries.at(-1).day
     entries=entries.filter(i=>i.day!==last)
-    if(!entries.length)entries=(await db.prepare("SELECT day,body FROM cards WHERE day=? AND json_extract(body,'$.label')!='title' ORDER BY topic").bind(last).all()).results
+    if(!entries.length)entries=(await db.prepare("SELECT day,body FROM cards WHERE day=? ORDER BY topic").bind(last).all()).results
     next=entries.at(-1).day
   }
   const studio=await db.prepare('SELECT day,body FROM studio_posts WHERE day<? AND day>=? ORDER BY day DESC').bind(before||'9999-99-99',next||'').all()
-  return {next,cards:entries.map(i=>({...JSON.parse(i.body),day:i.day})),studio:studio.results.map(i=>({...JSON.parse(i.body),day:i.day}))}
+  const dated=i=>({...JSON.parse(i.body),day:i.day})
+  const cards=[],headlines=[]
+  for(const item of entries){
+    const card=dated(item)
+    if(card.label==='title')headlines.push(card)
+    else cards.push(card)
+  }
+  return {next,cards,headlines,studio:studio.results.map(dated)}
 }

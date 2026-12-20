@@ -1,13 +1,13 @@
 import {emptyMessage} from './coverage.js'
 import {signalsOf} from './signals.js'
-import {defaults,filterFeed,isHidden,kindLabels,splitSources,platforms} from './studio.js'
+import {defaults,filterFeed,isHidden,kindLabels,splitHeadlines,splitSources,platforms} from './studio.js'
 import {appleReleases} from './apple-releases.js'
 import {periods,combineReleases,validDay,inPeriod,periodText} from './period.js'
 import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
 import {changes,counts,keyOf,patchDelta,queryPlan} from './insights.js'
 
-export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
+export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,headlineList,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
   const store='hero-reader-2'+(demo?'-demo':'')
   let prefs={marks:{},short:false}
@@ -44,7 +44,7 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
         const response=await fetch('/api/archive?before='+encodeURIComponent(before))
         if(!response.ok)throw Error()
         const page=await response.json()
-        result.push(...page.cards,...(page.studio||[]))
+        result.push(...page.cards,...(page.headlines||[]),...(page.studio||[]))
         if(page.next&&before&&page.next>=before)throw Error()
         before=page.next
       }while(before)
@@ -73,7 +73,9 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
   function renderCard(c,index){
     const active=keyOf(c)===pinned
     const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
-    const meta=visible(c)?'':'<span>Скрыто</span>'
+    const note=c.label==='report'?'Сообщение игрока · требует проверки':c.label==='opinion'?'Мнение':''
+    const origin=c.demoOnly?'Только в демо':c.links.some(l=>l.rechecked)?'Повторная проверка Reddit':''
+    const meta=[!visible(c)&&'Скрыто',note,origin].filter(Boolean).map(text=>'<span>'+text+'</span>').join('')
     const saved=bookmark(c)?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
     const categories=signalsOf(c)
     const primary=categories.find(k=>types.includes(k))||categories[0]
@@ -210,7 +212,6 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     if(limited)msg='По этим фильтрам ничего не найдено'
     else if(range)msg='Нет выпусков за выбранный период'
     else if(issue.some(c=>c.kind!=='studio'))msg='Все темы скрыты или исключены'
-    else if(data.cards.length)msg='Пока доступны только заголовки'
     else msg=emptyMessage(data.report)
     return '<div class="panel empty"><h2>'+msg+'</h2>'+
       (types.includes('studio')?'<p>Проверьте список в настройках или выберите другой выпуск.</p>':'')+
@@ -225,14 +226,18 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     if(includeExtra&&all)cards=[...all,...additional].sort((a,b)=>b.day.localeCompare(a.day))
 
     const pool=splitSources(cards.filter(c=>range?.all||inPeriod(c.day,range)),sourceConfig())
-    const plan=queryPlan(search,pool,data.report)
-    const filtered=filterFeed(pool.filter(plan.match),{types,sites,marks:prefs.marks,pinned})
+    const {cards:stories,headlines}=splitHeadlines(pool)
+    const plan=queryPlan(search,stories,data.report)
+    const filtered=filterFeed(stories.filter(plan.match),{types,sites,marks:prefs.marks,pinned})
+    const titles=types.length||search.includes('?')?[]:headlines.filter(c=>
+      (!sites.length||sites.includes(c.links[0].source))&&plan.match(c))
     platformPick(sources,sites)
     typePick(kindLabels,types,filtered.byType)
     if(pending)return
     rows=filtered.rows
     showResults(plan,cards,includeExtra)
-    $('#feed').innerHTML=rows.length?rows.map(renderCard).join(''):emptyFeed()
+    const content=rows.map(renderCard).join('')+headlineList(titles,!rows.length)
+    $('#feed').innerHTML=content||emptyFeed()
   }
   let delay
   const refresh=async()=>{
@@ -297,7 +302,7 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
   window.addEventListener('pagehide',()=>{if(data)remember()})
   const inputTime=t=>new Date(t+14400000).toISOString().slice(0,16)
   async function patch(){
-    const cards=(await archive()).filter(c=>c.kind!=='studio')
+    const cards=(await archive()).filter(c=>c.kind!=='studio'&&c.label!=='title')
     const official=data.report.patch,checked=Date.parse(data.report.checked)
     const earliest=cards.map(c=>Date.parse(c.day+'T00:00:00+04:00')).reduce((a,b)=>Math.min(a,b),checked)
     const start=earliest-6*86400000
@@ -377,7 +382,7 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     data=body;reset(!initial);loadId++
     fetching=null;all=null
     range=null
-    const dated=d=>[...d.cards,...(d.studio||[])].filter(c=>c.label!=='title').map(c=>({...c,day:d.day}))
+    const dated=d=>[...d.cards,...(d.studio||[])].map(c=>({...c,day:d.day}))
     issue=dated(data)
     additional=demos?.[0]?.additional||[]
     historyCards=demos?.flatMap(dated)

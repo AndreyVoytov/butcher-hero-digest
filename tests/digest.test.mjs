@@ -177,6 +177,12 @@ test('Только заголовок остаётся помеченным да
   const [card]=(await read(env.DB)).cards
   assert.equal(card.label,'title')
   assert.equal(card.links[0].coverage,'title')
+  const response=await worker.fetch(new Request('https://demo.test/api/archive'),env)
+  const {cards,headlines}=await response.json()
+  assert.equal(cards.length,0)
+  assert.equal(headlines.length,1)
+  assert.equal(headlines[0].links[0].url,video.url)
+  assert.equal(headlines[0].day,dayOf(now))
 })
 test('Дневной лимит сохраняет все оставшиеся материалы для следующего дня',async()=>{
   const env=sqlite()
