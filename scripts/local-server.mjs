@@ -1,7 +1,8 @@
+import {hash} from 'node:crypto'
+import {once} from 'node:events'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-import {openDatabase} from './sqlite.mjs'
 
 const mime={
   '.png':'image/png','.svg':'image/svg+xml','.html':'text/html; charset=utf-8',
@@ -38,12 +39,36 @@ async function requestBody(req){
   return size?Buffer.concat(chunks):undefined
 }
 
+// Bind directly so another process can't take the port between checking and listening.
+export async function startLocal({port=4173,...options}){
+  if(!Number.isInteger(port)||port<0||port>65535)throw new Error('PORT должен быть целым числом от 0 до 65535.')
+  const id=hash('sha256',options.database)
+  const server=localServer(options,id)
+  const base='http://127.0.0.1:'
+  // Try nearby ports first, then let the OS allocate one.
+  for(let next=port;;next++){
+    const candidate=next<port+10&&next<=65535?next:0
+    try{
+      server.listen(candidate,'127.0.0.1')
+      await once(server,'listening')
+      return {server,url:base+server.address().port+'/'}
+    }catch(error){
+      if(!candidate||!['EADDRINUSE','EACCES'].includes(error.code))throw error
+      if(error.code==='EACCES')continue
+      const url=base+candidate+'/'
+      const response=await fetch(url,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(400)}).catch(()=>null)
+      if(response?.ok&&response.headers.get('x-butcher-pulse')===id)return {server:null,url}
+    }
+  }
+}
+
 // The Worker handles every API route. Only transport, storage and scheduling differ.
-export function localServer({database,config={},loadWorker}){
+function localServer({database,config={},loadWorker},id){
   let ready,db
   const scheduled=config.LOCAL_SCHEDULE==='1'
   async function initialize(){
     const worker=await loadWorker()
+    const {openDatabase}=await import('./sqlite.mjs')
     db=openDatabase(database)
     return {worker,env:{...config,DB:db,LOCAL:true}}
   }
@@ -61,7 +86,9 @@ export function localServer({database,config={},loadWorker}){
     if(url.origin!==base||(origin&&origin!==base))return new Response(null,{status:403})
     if(!url.pathname.startsWith('/api/')){
       if(!['HEAD','GET'].includes(req.method))return new Response(null,{status:405})
-      return asset(url,scheduled)
+      const result=await asset(url,scheduled)
+      if(req.method==='HEAD'&&url.pathname==='/')result.headers.set('X-Butcher-Pulse',id)
+      return result
     }
     if(!['GET','POST','PUT'].includes(req.method))return new Response(null,{status:405})
     const body=req.method==='GET'?undefined:await requestBody(req)
@@ -87,7 +114,7 @@ export function localServer({database,config={},loadWorker}){
     }
   })
   server.once('close',()=>db?.close())
-  if(scheduled){
+  if(scheduled)server.once('listening',()=>{
     let previous=''
     const timer=setInterval(async()=>{
       const now=new Date()
@@ -102,7 +129,7 @@ export function localServer({database,config={},loadWorker}){
     },15000)
     timer.unref()
     server.once('close',()=>clearInterval(timer))
-  }
+  })
   return server
 }
 

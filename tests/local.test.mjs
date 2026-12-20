@@ -3,8 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdtempSync,rmSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {once} from 'node:events'
-import {cronFor,localServer} from '../scripts/local-server.mjs'
+import {cronFor,startLocal} from '../scripts/local-server.mjs'
 import {openDatabase} from '../scripts/sqlite.mjs'
 import {run,read} from '../src/digest.js'
 import {runtime} from '../src/credentials.js'
@@ -16,12 +15,25 @@ function tempDatabase(t){
   return join(folder,'test.sqlite')
 }
 async function listen(database){
-  const server=localServer({database,loadWorker:async()=>worker})
-  server.listen(0,'127.0.0.1')
-  await once(server,'listening')
-  const base='http://127.0.0.1:'+server.address().port
-  return {base,close:()=>new Promise(resolve=>server.close(resolve))}
+  const {server,url}=await startLocal({database,port:0,loadWorker:async()=>worker})
+  return {base:new URL(url).origin,close:()=>new Promise(resolve=>server.close(resolve))}
 }
+
+test('Занятый порт автоматически пропускается, повторный запуск показывает адрес той же копии',async t=>{
+  const first=tempDatabase(t),second=tempDatabase(t)
+  const original=await startLocal({database:first,port:0})
+  t.after(()=>original.server.close())
+  const port=original.server.address().port
+  const other=await startLocal({database:second,port})
+  t.after(()=>other.server.close())
+  assert.notEqual(other.url,original.url)
+  assert.equal((await fetch(other.url+'?demo=1')).status,200)
+  const repeat=await startLocal({database:second,port:other.server.address().port})
+  if(repeat.server)t.after(()=>repeat.server.close())
+  assert.equal(repeat.server,null)
+  assert.equal(repeat.url,other.url)
+  assert(!existsSync(first)&&!existsSync(second))
+})
 
 test('Локальные демо и API работают на одном адресе. Настройки хранятся между запусками',async t=>{
   const database=tempDatabase(t)

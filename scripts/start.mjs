@@ -2,7 +2,7 @@ import {execFile} from 'node:child_process'
 import {existsSync,mkdirSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {parseEnv,promisify} from 'node:util'
-import {localServer} from './local-server.mjs'
+import {startLocal} from './local-server.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const envFile=new URL('../.env.local',import.meta.url)
@@ -22,13 +22,12 @@ async function loadWorker(){
   return (await import('../src/worker.js')).default
 }
 
-const server=localServer({database,config,loadWorker})
-server.on('error',error=>{
-  console.error(error.code==='EADDRINUSE'?'Порт занят. Укажите другой PORT.':error.message)
-  process.exitCode=1
-})
-server.listen(port,'127.0.0.1',()=>{
-  const url='http://127.0.0.1:'+server.address().port+'/'
-  console.log('Butcher pulse · '+url+'\nДемо без ключей · '+url+'?demo=1')
+try{
+  const {url,server}=await startLocal({database,config,loadWorker,port})
+  if(server&&port&&server.address().port!==port)console.log('Порт '+port+' недоступен. Выбран свободный порт '+server.address().port+'.')
+  console.log((server?'Butcher pulse':'Butcher pulse уже запущен')+' · '+url+'\nДемо без ключей · '+url+'?demo=1')
   console.log('SQLite · '+database)
-})
+}catch(error){
+  console.error(error.message)
+  process.exitCode=1
+}
