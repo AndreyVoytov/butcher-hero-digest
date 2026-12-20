@@ -129,6 +129,8 @@ try{
     if(leads.length){
       const titles=page.locator('article[data-signal=title]')
       assert.equal(await titles.count(),leads.length)
+      assert.equal(await titles.first().innerText('.badges .no-summary'),'без выжимки')
+      assert.equal(await titles.first().textContent('.source-drawer .no-summary'),'без выжимки')
       assert.equal(await titles.locator('.source-drawer li a').first().getAttribute('href'),leads[0].links[0].url)
       assert.equal(await titles.locator('.story-body p,.fold').count(),0)
       await selectType('title')
@@ -491,6 +493,7 @@ try{
       await page.click('#backToDates')
       await page.click('#applyDates')
       await page.waitForSelector('article .original-text')
+      assert.equal(await page.innerText('article .no-summary'),'без выжимки')
       assert.match(await page.innerText('.check-results'),/1 публикация/)
       assert.equal(await page.locator('dialog[open]').count(),0)
       await page.click('[data-act=journal]')

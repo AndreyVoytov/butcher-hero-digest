@@ -8,6 +8,8 @@ import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
 import {changes,counts,keyOf,patchDelta,queryPlan} from './insights.js'
 
+export const noSummary='<span class="no-summary">без выжимки</span>'
+
 export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
   const store='hero-reader-2'+(demo?'-demo':'')
@@ -75,9 +77,12 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     if(c.label==='title')c={...c,title:c.links[0].title||c.title,summary:'',brief:'',previous:[]}
     const active=keyOf(c)===pinned
     const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
-    const note=c.label==='title'?'Только заголовок':c.label==='pending'?(c.links[0].excerpt&&c.links[0].coverage!=='search'?'Фрагмент оригинала · без пересказа':'Без пересказа'):c.label==='report'?'Сообщение игрока · требует проверки':c.label==='opinion'?'Мнение':''
+    const note=c.label==='report'?'Сообщение игрока · требует проверки':c.label==='opinion'?'Мнение':''
+    const original=c.label==='pending'&&c.links[0].excerpt&&c.links[0].coverage!=='search'
+    const missing=c.label==='title'||c.label==='pending'
     const origin=c.links[0].source==='Веб-поиск'?(c.links[0].coverage==='search'?'По фрагменту выдачи · ':'')+c.links[0].author:c.demoOnly?'Только в демо':c.links.some(l=>l.rechecked)?'Повторная проверка Reddit':''
-    const meta=[!visible(c)&&'Скрыто',note,origin].filter(Boolean).map(text=>'<span>'+text+'</span>').join('')
+    const meta=[!visible(c)&&'Скрыто',missing&&((original?'Фрагмент оригинала · ':'')+noSummary),note,origin&&esc(origin)]
+      .filter(Boolean).map(text=>'<span>'+text+'</span>').join('')
     const saved=bookmark(c)?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
     const categories=signalsOf(c)
     const primary=categories.find(k=>types.includes(k))||categories[0]
