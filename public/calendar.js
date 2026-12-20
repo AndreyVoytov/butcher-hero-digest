@@ -12,7 +12,7 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose,check
     modal('Выбрать дату','<button id="calendarMode" class="period-switch">'+icon('calendar',17)+'Календарь</button>'+
       '<button class="archive-row" id="allDates" aria-pressed="'+!!active.all+'">За всё время<span>'+topics(archive.reduce((total,a)=>total+a.count,extra))+'</span></button>'+
       '<div class="date-list">'+archive.map(a=>'<button class="archive-row" aria-pressed="'+(!active.all&&inPeriod(a.day,active))+'" data-day="'+a.day+'">'+
-      long(a.day)+(a.sample?' · подборка':'')+'<span>'+topics(a.count)+'</span></button>').join('')+'</div>')
+      long(a.day)+'<span>'+topics(a.count)+'</span></button>').join('')+'</div>')
     $('#allDates').onclick=()=>choose({from:first,to:last,all:true})
     $('#calendarMode').onclick=calendar
   }

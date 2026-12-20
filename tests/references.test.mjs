@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {inlineRefs,passage,videoUrl} from '../public/references.js'
 import {byDate,latestChecks} from '../public/journal.js'
 import {tweets} from '../src/sources.js'
-import {defaults,fits} from '../public/studio.js'
+import {defaults,filterFeed} from '../public/studio.js'
 import {retellCards} from '../src/studio.js'
 import {supplement} from '../scripts/supplement.mjs'
 
@@ -48,8 +48,8 @@ test('Пересказ ведёт к исходному посту студии 
   const [c,...rest]=retellCards(items,defaults())
   assert.equal(rest.length,0)
   assert.equal(c.links[0].original,'https://x.com/multicast_games/status/100')
-  assert(!fits(c,[],[]))
-  assert(fits(c,['retell'],['X']))
+  assert.deepEqual(filterFeed([c]).rows,[])
+  assert.deepEqual(filterFeed([c],{types:['retell'],sites:['X']}).rows,[c])
   const original={source:'Telegram',url:'https://t.me/butcherheroofficial/123',text:'Butcher Hero has a long announcement explaining how the new game works with multiple players.'}
   const copy={...original,url:'https://t.me/players/14',author:'Reader'}
   const results=retellCards([copy,{...copy,url:copy.url+'0',text:copy.text+' My experience was different.'}],defaults(),[original])

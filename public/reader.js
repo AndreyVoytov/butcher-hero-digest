@@ -1,13 +1,13 @@
 import {emptyMessage} from './coverage.js'
 import {signalsOf} from './signals.js'
-import {defaults,fits,kindLabels,splitSources,platforms} from './studio.js'
+import {defaults,filterFeed,isHidden,kindLabels,splitSources,platforms} from './studio.js'
 import {appleReleases} from './apple-releases.js'
 import {periods,combineReleases,validDay,inPeriod,periodText} from './period.js'
 import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
 import {changes,counts,keyOf,patchDelta,queryPlan} from './insights.js'
 
-export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
+export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
   const store='hero-reader-2'+(demo?'-demo':'')
   let prefs={marks:{},short:false}
@@ -15,14 +15,16 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(prefs))}catch{toast('Настройки действуют до закрытия страницы')}}
   const state=c=>prefs.marks[keyOf(c)]||{}
   const bookmark=c=>!!state(c).saved
-  const visible=c=>!state(c).hidden&&!state(c).irrelevant
+  const visible=c=>!isHidden(state(c))
   const articleCount=n=>plural(n,{one:'публикация',few:'публикации',many:'публикаций'})
   const info=c=>{
     const {authors,sites,reviews,items}=counts(c.links)
     return [reviews===items?plural(items,{one:'отзыв',few:'отзыва',many:'отзывов'}):articleCount(items),
       authors&&plural(authors,{one:'автор',few:'автора',many:'авторов'}),sites===1?c.links[0].source:plural(sites,{one:'площадка',few:'площадки',many:'площадок'})].filter(Boolean).join(' · ')
   }
-  let data,issue=[],additional=[],all,fetching,types=[],rows=[],scope='issue',search='',sites=[],version='',pinned='',historyCards,range,releasePeriods,sources,loadId=0
+  let data,issue=[],additional=[],historyCards,all,fetching,loadId=0
+  let rows=[],sources,releasePeriods,range,pending
+  let types=[],sites=[],search='',pinned=''
   const current=()=>new URL(location.href).searchParams.get('topic')
   function link(c){
     const url=new URL('/',location.origin)
@@ -35,7 +37,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     if(all)return all
     const token=loadId
     if(!fetching)fetching=(async()=>{
-      if(demo)return data.sample?[...historyCards,...issue.filter(c=>state(c).saved||state(c).hidden||state(c).error)]:historyCards
+      if(demo)return historyCards
       const result=[]
       let before=''
       do{
@@ -68,14 +70,14 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     const sorted=c.links.slice().sort((a,b)=>Number(!!b.reply)-Number(!!a.reply)||Number(!!b.citation)-Number(!!a.citation))
     return '<p class="tally">'+esc(info(c))+'</p><small><a href="'+esc(link(c))+'">Выпуск за '+long(c.day)+'</a> · '+esc(change)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p>'+(note?'<p>'+esc(note)+'</p>':'')+sorted.map(l=>(l.sentence?'<small>['+(c.links.indexOf(l)+1)+']</small>':'')+entry(l)).join('')
   }
-  function renderCard(c){
-    const index=rows.indexOf(c),m=state(c)
+  function renderCard(c,index){
+    const active=keyOf(c)===pinned
     const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
     const meta=visible(c)?'':'<span>Скрыто</span>'
-    const bookmark=m.saved?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
+    const saved=bookmark(c)?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
     const categories=signalsOf(c)
     const primary=categories.find(k=>types.includes(k))||categories[0]
-    return card(c,index,{tools,meta,primary,bookmark,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
+    return card(c,index,{tools,meta,primary,bookmark:saved,short:prefs.short&&!active,active})
   }
   function jump(topic){
     const index=rows.findIndex(c=>c.topic===topic&&c.day===data.day)
@@ -98,18 +100,17 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     history.replaceState(null,'',url)
     scrollTo(0,0);paint()
   })
-  let pending
   const selection=()=>pending||{range,day:data?.day}
   function caption(){
     const {range:period,day}=selection()
     const selectedVersion=period?.version
-    const global=!pending&&!period&&(search||['saved','hidden','review'].includes(scope))
+    const searchingArchive=!pending&&!period&&search
     const picker=(id,active,kind,title)=>{
       const el=$(id)
       el.setAttribute('aria-pressed',String(active))
       el.innerHTML=icon(kind,16)+'<span>'+esc(title)+'</span>'+icon(active?'check':'down',15)
     }
-    picker('#date',!selectedVersion,'calendar',period?.all?'За всё время':period?periodText(period):global?'За всё время':day?long(day):'Дата выпуска')
+    picker('#date',!selectedVersion,'calendar',period?.all?'За всё время':period?periodText(period):searchingArchive?'За всё время':day?long(day):'Дата выпуска')
     picker('#version',!!selectedVersion,'layers',selectedVersion?'Версия '+selectedVersion:'Версия игры')
     $('#bolt').setAttribute('aria-pressed',String(prefs.short))
     $('#bolt').title=prefs.short?'Показать полные тексты':'Показать краткие тексты'
@@ -153,7 +154,6 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     const apply=async signal=>{
       await archive()
       if(token!==loadId||signal?.aborted||!all)return
-      version=next.version||''
       range=next
       if(initial)return
       reset(true)
@@ -161,7 +161,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
       for(const key of ['day','topic','panel','version','from','to'])url.searchParams.delete(key)
       url.searchParams.delete('all')
       if(next.all)url.searchParams.set('all','1')
-      else if(version)url.searchParams.set('version',version)
+      else if(next.version)url.searchParams.set('version',next.version)
       else{
         url.searchParams.set('from',range.from)
         url.searchParams.set('to',range.to)
@@ -179,7 +179,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     if(!data)return
     modal('Версия игры','<p class="period-help">По датам выпусков дайджеста. История версий из '+ext('https://apps.apple.com/us/app/id6757722046','App Store США')+'.</p>'+
       releasePeriods.map(v=>{
-        const count=data.archive.filter(a=>inPeriod(a.day,v)&&!a.sample).reduce((s,a)=>s+a.count,0)
+        const count=data.archive.filter(a=>inPeriod(a.day,v)).reduce((s,a)=>s+a.count,0)
         return '<button class="archive-row release-row" aria-pressed="'+(selection().range?.version===v.version)+'" data-version="'+esc(v.version)+'"><b>'+esc(v.version)+'</b><small>'+periodText(v)+'</small><span>'+topics(count)+'</span></button>'
       }).join(''))
   }
@@ -189,51 +189,57 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     if(data)paint()
     toast('Список сохранён для всех')
   }})
-  function paint(){
-    caption()
-    const global=range||search||['saved','hidden','review'].includes(scope)
-    if(!pending)notice(range,!!global)
-    const includeExtra=additional.length&&(range?.all||!range&&search)
-    const cards=includeExtra&&all?[...all,...additional].sort((a,b)=>b.day.localeCompare(a.day)):global&&all?all:issue
-    const pool=splitSources(cards.filter(c=>range?.all||inPeriod(c.day,range)),sourceConfig())
-    const plan=queryPlan(search,pool,data.report)
-    const list=pool.filter(c=>(!sites.length||c.links.some(l=>sites.includes(l.source)))&&plan.match(c))
-    platformPick(sources,sites)
-    const byType=Object.fromEntries(Object.keys(kindLabels).map(name=>[name,0]))
-    for(const c of list){
-      if(!visible(c)){byType.hidden++;continue}
-      if(bookmark(c))byType.saved++
-      for(const name of signalsOf(c))byType[name]++
-    }
-    typePick(kindLabels,types,byType)
-    if(pending)return
-    rows=list.filter(c=>{
-      if(!visible(c))return types.includes('hidden')
-      if(pinned===keyOf(c))return true
-      if(bookmark(c)&&types.includes('saved')&&(!['studio','retell'].includes(c.kind)||types.length===1))return true
-      if(bookmark(c)&&!types.includes('saved')&&Object.keys(kindLabels).every(k=>['studio','retell','saved','hidden'].includes(k)||types.includes(k)))return false
-      return fits(c,types,sites)
-    })
-    const searchedPeriod=includeExtra?{from:cards.at(-1)?.day||data.day,to:cards[0]?.day||data.day}:range||(!all?{from:data.day,to:data.day}:{from:data.archive.at(-1).day,to:data.archive[0].day})
-    const context=search?'Поиск за период: '+periodText(searchedPeriod):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
-    $('#results').innerHTML=context?'<div class="results-line"><span>'+esc(context)+'</span><b>'+topics(rows.length)+'</b></div>':''
+  function showResults(plan,cards,includeExtra){
+    const results=$('#results')
+    results.replaceChildren()
+    if(!search)return
+    const period=includeExtra?{from:cards.at(-1)?.day||data.day,to:cards[0]?.day||data.day}:
+      range||(all?{from:data.archive.at(-1).day,to:data.archive[0].day}:{from:data.day,to:data.day})
+    results.innerHTML='<div class="results-line"><span>Поиск за период: '+esc(periodText(period))+'</span><b>'+topics(rows.length)+'</b></div>'
     if(search.includes('?')&&(rows.length||plan.hint)){
       const best=rows.slice().sort((a,b)=>counts(b.links).authors-counts(a.links).authors)[0]
-      $('#results').innerHTML+='<section class="answer panel"><b>'+esc(plan.heading)+'</b>'+
+      results.innerHTML+='<section class="answer panel"><b>'+esc(plan.heading)+'</b>'+
         (best?'<p>'+esc(best.summary)+'</p>'+button('proof',rows.indexOf(best),esc(info(best))):'')+
         (plan.hint?'<p>'+esc(plan.hint)+'</p>':'')+(plan.patch?button('patch',0,'Сравнить периоды'):'')+
         (plan.examples||[]).map(v=>ext(v.url,esc(v.author+' · '+v.game))).join(' · ')+'</section>'
     }
-    const limited=sites.length||search||types.length||scope!=='issue'
-    const msg=limited?'По этим фильтрам ничего не найдено':range?'Нет выпусков за выбранный период':issue.some(c=>c.kind!=='studio')?'Все темы скрыты или исключены':data.cards.length?'Пока доступны только заголовки':emptyMessage(data.report)
-    $('#feed').innerHTML=rows.length?rows.map(renderCard).join(''):'<div class="panel empty"><h2>'+msg+'</h2>'+
+  }
+  function emptyFeed(){
+    const limited=sites.length||search||types.length
+    let msg
+    if(limited)msg='По этим фильтрам ничего не найдено'
+    else if(range)msg='Нет выпусков за выбранный период'
+    else if(issue.some(c=>c.kind!=='studio'))msg='Все темы скрыты или исключены'
+    else if(data.cards.length)msg='Пока доступны только заголовки'
+    else msg=emptyMessage(data.report)
+    return '<div class="panel empty"><h2>'+msg+'</h2>'+
       (types.includes('studio')?'<p>Проверьте список в настройках или выберите другой выпуск.</p>':'')+
       (limited?'':button('archive',0,'Выбрать дату'))+'</div>'
   }
+  function paint(){
+    caption()
+    const acrossArchive=!!(range||search)
+    if(!pending)notice(range,acrossArchive)
+    const includeExtra=additional.length&&(range?.all||!range&&search)
+    let cards=acrossArchive&&all?all:issue
+    if(includeExtra&&all)cards=[...all,...additional].sort((a,b)=>b.day.localeCompare(a.day))
+
+    const pool=splitSources(cards.filter(c=>range?.all||inPeriod(c.day,range)),sourceConfig())
+    const plan=queryPlan(search,pool,data.report)
+    const filtered=filterFeed(pool.filter(plan.match),{types,sites,marks:prefs.marks,pinned})
+    platformPick(sources,sites)
+    typePick(kindLabels,types,filtered.byType)
+    if(pending)return
+    rows=filtered.rows
+    showResults(plan,cards,includeExtra)
+    $('#feed').innerHTML=rows.length?rows.map(renderCard).join(''):emptyFeed()
+  }
   let delay
   const refresh=async()=>{
-    if(search||['saved','hidden','review'].includes(scope))await archive()
-    if(search)scrollTo(0,0)
+    if(search){
+      await archive()
+      if(search)scrollTo(0,0)
+    }
     paint()
   }
   function searchBar(open){
@@ -244,7 +250,6 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
   function reset(keepFilters=false){
     search=$('#query').value=pinned=''
     if(!keepFilters){types=[];sites=[]}
-    scope='issue'
     clearTimeout(delay)
     searchBar(false)
   }
@@ -268,24 +273,18 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
       (visible(c)?button('hide',id,'Скрыть'):button('restore',id,'Вернуть в ленту'))+
       '</div><small>Отметки и закладки хранятся в этом браузере.</small>')
   }
-  async function copy(text){
-    try{await navigator.clipboard.writeText(text);toast('Скопировано')}
-    catch{modal('Скопируйте текст','<textarea readonly>'+esc(text)+'</textarea>');$('#content textarea').select()}
-  }
-  function set(c,k,v){
-    const id=keyOf(c)
-    prefs.marks[id]={...prefs.marks[id],[k]:v}
-  }
-  const place=()=>store+'-scroll-'+(version||(range?range.from+'-'+range.to:data.day))+'-'+(current()||'')+'-'+new URL(location.href).searchParams.getAll('type').join(',')
+  const place=()=>store+'-scroll-'+(range?.version||(range?range.from+'-'+range.to:data.day))+'-'+(current()||'')+'-'+new URL(location.href).searchParams.getAll('type').join(',')
   function remember(){
     const open=[...document.querySelectorAll('article details[open]')].map(d=>[d.closest('article').id,[...d.closest('article').querySelectorAll('details')].indexOf(d)])
-    try{sessionStorage.setItem(place(),JSON.stringify({y:scrollY,types,sites,scope,search,open}))}catch{}
+    try{sessionStorage.setItem(place(),JSON.stringify({y:scrollY,types,sites,search,open}))}catch{}
   }
   async function restore(){
     let position
     try{position=JSON.parse(sessionStorage.getItem(place()));sessionStorage.removeItem(place())}catch{}
     if(!position)return
-    types=(position.types||[]).filter(t=>Object.hasOwn(kindLabels,t)||t==='none');sites=position.sites||[];scope='issue';search=$('#query').value=position.search
+    types=(position.types||[]).filter(t=>Object.hasOwn(kindLabels,t)||t==='none')
+    sites=position.sites||[]
+    search=$('#query').value=position.search
     if(search)searchBar(true)
     await refresh()
     for(const [id,n] of position.open){
@@ -353,31 +352,35 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     if(!c)return
     if(act==='menu')return menu(c,n)
     if(act==='proof')return modal('Первоисточники',proof(c))
-    if(act==='jump')return jump(c.topic)
-    if(act==='share'||act==='export'){
-      $('dialog').close()
-      return copy(act==='share'?link(c):[state(c).error?'Ошибка выжимки':'Нерелевантно',c.title,c.summary,link(c),...c.links.map(l=>l.url)].join('\n'))
-    }
-    if(act==='restore'){set(c,'hidden',false);set(c,'irrelevant',false)}
-    else{
-      const prop={save:'saved',read:'read',error:'error',hide:'hidden',irrelevant:'irrelevant'}[act]
-      if(!prop)return
-      set(c,prop,!state(c)[prop])
-    }
+    const id=keyOf(c)
+    const mark=state(c)
+    let message
+    if(act==='save'){
+      mark.saved=!mark.saved
+      message=mark.saved?'В закладках':'Закладка удалена'
+    }else if(act==='hide'){
+      mark.hidden=true
+      pinned=''
+      message='Карточка перемещена в скрытые'
+    }else if(act==='restore'){
+      delete mark.hidden
+      delete mark.irrelevant
+      message='Карточка возвращена'
+    }else return
+    prefs.marks[id]=mark
     save()
-    if($('dialog').open)$('dialog').close()
-    if(['hide','irrelevant'].includes(act))pinned=''
+    $('dialog').close()
     paint()
-    toast(act==='save'?(bookmark(c)?'В закладках':'Закладка удалена'):act==='irrelevant'||act==='hide'?'Карточка перемещена в скрытые':act==='restore'?'Карточка возвращена':'Отметка сохранена в браузере')
+    toast(message)
   })
   async function render(body,demos,initial){
     data=body;reset(!initial);loadId++
     fetching=null;all=null
-    version='';range=null
+    range=null
     const dated=d=>[...d.cards,...(d.studio||[])].filter(c=>c.label!=='title').map(c=>({...c,day:d.day}))
     issue=dated(data)
     additional=demos?.[0]?.additional||[]
-    historyCards=demos?.filter(d=>!d.sample).flatMap(dated)
+    historyCards=demos?.flatMap(dated)
     const checkNames=(demos||[data]).flatMap(d=>d.report.checks.map(c=>c.source))
     const available=[...new Set([...platforms,...checkNames,...(data.platforms||[]),...(historyCards||issue).flatMap(c=>c.links.map(l=>l.source))])].sort()
     sources=Object.fromEntries(available.map(name=>[name,name]))

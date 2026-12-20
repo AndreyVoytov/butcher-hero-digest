@@ -55,18 +55,3 @@ export async function enrich(item,html,get){
   }
   return {...item,...info}
 }
-
-export function speechSample(segments,chapters=[]){
-  const chunks=[]
-  for(const s of segments){
-    if(!s.text||!Number.isFinite(s.seconds))continue
-    const tail=chunks.at(-1)
-    if(tail&&tail.text.length<200)tail.text+=' '+s.text
-    else chunks.push({...s})
-  }
-  // Spread the evidence budget across the video. Keep chapter headings distinct from speech.
-  const chosen=chunks.length<=15?chunks:Array.from({length:15},(_,i)=>chunks[Math.round(i*(chunks.length-1)/14)])
-  const text=chosen.map(s=>'['+s.seconds+'s] '+s.text.slice(0,240)).join('\n')
-  if(text.length<160||new Set(text.toLowerCase().split(/\s+/)).size<20)return null
-  return {coverage:'speech',text:'Речь, фрагменты Whisper\n'+text,chapters}
-}

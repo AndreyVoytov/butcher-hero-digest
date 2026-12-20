@@ -5,13 +5,13 @@ import {briefOf,signalsOf} from '../public/signals.js'
 import {sourceMarks,coverageNotice} from '../public/coverage.js'
 import {briefFieldsOf} from '../src/briefs.js'
 import {summarize} from '../src/ai.js'
-import {fits} from '../public/studio.js'
+import {filterFeed} from '../public/studio.js'
 
 test('Один ролик можно найти по проблеме и реакции. Смена формата ничего не меняет',()=>{
   const c={kind:'video',signals:['store','complaint'],links:[{source:'Rutube'}]}
-  for(const k of ['store','complaint'])assert(fits(c,[k],['Rutube']))
-  assert(!fits(c,['video'],[]))
-  assert(!fits(c,['praise'],[]))
+  for(const k of ['store','complaint'])assert.deepEqual(filterFeed([c],{types:[k],sites:['Rutube']}).rows,[c])
+  assert.deepEqual(filterFeed([c],{types:['video']}).rows,[])
+  assert.deepEqual(filterFeed([c],{types:['praise']}).rows,[])
   assert.deepEqual(signalsOf({...c,kind:'review'}),signalsOf(c))
   assert.deepEqual(signalsOf({kind:'discussion',summary:'Игрок хвалит бои и предлагает добавить остров.'}),['idea','praise'])
   assert.deepEqual(signalsOf({label:'report',signals:['rewards'],title:'Промокоды уже использованы'}),['rewards'])
@@ -26,7 +26,7 @@ test('Краткий режим опирается на результат, то
   const summary='Автор Серёга. Сборка разобрал эволюцию шлема и щита. Во второй попытке он победил Гидру.'
   const brief='В пылающем сете игрок победил Гидру со второй попытки.'
   const input={title:'Пылающий сет',author:'Серёга. Сборка',kind:'video',source:'Rutube',text:summary}
-  const env={AI:{run:async(model,options)=>{
+  const env={AI:{run:async(_,options)=>{
     const schema=options.response_format.json_schema.properties.topic0
     assert(schema.required.includes('brief')&&schema.required.includes('signals'))
     return {response:{topic0:{title:input.title,summary,brief,signals:['tactics','video','tactics'],label:'analysis'}}}

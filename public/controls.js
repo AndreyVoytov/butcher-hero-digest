@@ -63,7 +63,6 @@ export function pickList(root,label,icon,esc,change){
     selection=[...selected]
     if(prior&&(selected.length!==1||selected[0]!==prior.key||prior.values.some(k=>k!=='none'&&!Object.hasOwn(options,k))))prior=null
     const active=selected.length>0
-    panel.classList.toggle('implicit',!active)
     const names=selected.map(key=>options[key]||label+': нет')
     const caption=active?(names.length===1?names[0]:label+' · '+names.length):label+': все'
     open.querySelector('span').textContent=caption

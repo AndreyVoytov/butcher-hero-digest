@@ -79,7 +79,7 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
     if(!demo&&!log.rows.length)await reload()
     if($('#options').open)archive()
   }
-  $('#addKey').onclick=()=>openKeys({modal,icon,esc})
+  $('#addKey').onclick=()=>openKeys({modal,icon})
   $('#mainDialog').addEventListener('close',()=>{
     for(const input of document.querySelectorAll('#mainDialog input[type=password]'))input.value=''
   })

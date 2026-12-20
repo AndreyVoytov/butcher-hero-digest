@@ -14,8 +14,9 @@ export default {
   async fetch(req,env,ctx) {
     const url=new URL(req.url)
     try{
+      const hasRunToken=!!env.RUN_TOKEN&&req.headers.get('Authorization')==='Bearer '+env.RUN_TOKEN
       if(url.pathname==='/api/studio/sync'&&req.method==='POST'){
-        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        if(!hasRunToken)return reply({error:'Нет доступа'},403)
         return reply(await syncStudio(env))
       }
       if(url.pathname==='/api/studio'&&req.method==='PUT'){
@@ -34,7 +35,7 @@ export default {
         return issue?reply(issue):reply({error:'Выпуск не найден'},404)
       }
       if(url.pathname==='/api/ai-test'&&req.method==='POST'){
-        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        if(!hasRunToken)return reply({error:'Нет доступа'},403)
         try{return reply(await checkProvider(env,url.searchParams.get('provider'),url.searchParams.get('model')))}
         catch(e){
           const safe=/^(config|format|HTTP \d+(?: · [а-яё ]+)?)$/i.test(e.message)
@@ -44,13 +45,13 @@ export default {
         }
       }
       if(url.pathname==='/api/briefs'&&req.method==='POST'){
-        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        if(!hasRunToken)return reply({error:'Нет доступа'},403)
         const provider=url.searchParams.get('provider')==='gemini'?'gemini':'cloudflare'
         try{return reply(await enrichArchive(env,Date.now(),provider))}
         catch(e){return reply({error:/^HTTP \d+/.test(e.message)?e.message.slice(0,72):'Ошибка краткой выжимки'},502)}
       }
       if(url.pathname==='/api/assess'&&req.method==='POST'){
-        if(!env.RUN_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.RUN_TOKEN)return reply({error:'Нет доступа'},403)
+        if(!hasRunToken)return reply({error:'Нет доступа'},403)
         return reply(await measure(env))
       }
       if(url.pathname==='/api/checks'&&req.method==='GET')return reply({...await journal(env.DB),canShareKeys:!!env.KEY_VAULT&&await authorized(req,env,ctx)})
@@ -66,7 +67,7 @@ export default {
       }
       if(['/api/run','/api/scan','/api/checks'].includes(url.pathname) && req.method==='POST'){
         if(req.headers.get('X-Digest')!=='run' || (req.headers.has('Origin') && req.headers.get('Origin')!==url.origin))return reply({error:'Запрос отклонён'},403)
-        const force=!!env.RUN_TOKEN && req.headers.get('Authorization')==='Bearer '+env.RUN_TOKEN
+        const force=hasRunToken
         const input=req.body?await req.json().catch(()=>null):{}
         if(!input||!validKeys(input.keys??{}))return reply({error:'Проверьте ключи и параметры запроса'},400)
         env=await runtime(env,input.keys??{})

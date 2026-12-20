@@ -88,7 +88,7 @@ async function checkApp({since,until,note}) {
     return {...i,kind:'guide',text,coverage}
   }))
 }
-export async function news({now,note,range,since,until}) {
+export async function news({note,range,since,until}) {
   return parts(['en-US','ru-RU'],async lang=>{
     const [l,c]=lang.split('-')
     const when=range?'after:'+iso(since).slice(0,10)+' before:'+iso(until+day).slice(0,10):'when:7d'

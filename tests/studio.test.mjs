@@ -1,16 +1,51 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fits,parseRules,defaults,splitSources} from '../public/studio.js'
+import {signalNames} from '../public/signals.js'
+import {filterFeed,parseRules,defaults,splitSources} from '../public/studio.js'
 
 test('Логическое И между фильтрами и ИЛИ внутри фильтра',()=>{
   const c={kind:'discussion',signals:['bug','complaint'],links:[{source:'Reddit',version:'2.1.3'},{source:'Steam'}]}
-  assert(fits(c,['praise','complaint'],['Steam','Reddit']))
-  assert(!fits(c,['idea','tactics'],['Reddit']))
-  assert(fits(c,[],['Steam']))
-  assert(!fits(c,[],['YouTube']))
-  assert(!fits(c,['summary'],[],''))
-  assert(fits(c,[],[],''))
+  const matches=(types,sites)=>filterFeed([c],{types,sites}).rows.length===1
+  assert(matches(['praise','complaint'],['Steam','Reddit']))
+  assert(!matches(['idea','tactics'],['Reddit']))
+  assert(matches([],['Steam']))
+  assert(!matches([],['YouTube']))
+  assert(!matches(['summary'],[]))
+  assert(matches([],[]))
 })
+
+test('Скрытые карточки не попадают в закладки, обычные счётчики и прямые ссылки',()=>{
+  const card={day:'2026-12-16',topic:'x',signals:['bug'],links:[{source:'Steam'}]}
+  const pinned=card.day+'/'+card.topic
+  for(const flag of ['hidden','irrelevant']){
+    const marks={[pinned]:{saved:true,[flag]:true}}
+    const {rows,byType}=filterFeed([card],{marks,pinned,types:['saved']})
+    assert.deepEqual(rows,[])
+    assert.equal(byType.saved,0)
+    assert.equal(byType.bug,0)
+    assert.equal(byType.hidden,1)
+    assert.deepEqual(filterFeed([card],{marks,types:['hidden']}).rows,[card])
+  }
+})
+
+test('Закладки учитывают площадку и выбор дополнительных типов',()=>{
+  const card={day:'2026-12-16',topic:'x',signals:['bug','complaint'],links:[{source:'Steam'}]}
+  const studio={...card,topic:'y',kind:'studio'}
+  const marks={'2026-12-16/x':{saved:true},'2026-12-16/y':{saved:true}}
+  const feed=(types,sites)=>filterFeed([card,studio],{types,sites,marks})
+  assert.deepEqual(feed([]).rows,[card])
+  assert.deepEqual(feed(['saved']).rows,[card,studio])
+  assert.deepEqual(feed(['saved','bug']).rows,[card])
+  assert.deepEqual(feed(signalNames).rows,[])
+  assert.equal(feed(['saved'],['Reddit']).byType.saved,0)
+  const {byType,rows}=feed(['idea'])
+  assert.deepEqual(rows,[])
+  assert.equal(byType.saved,2)
+  assert.equal(byType.bug,1)
+  assert.equal(byType.complaint,1)
+  assert.equal(byType.studio,1)
+})
+
 test('Для профиля обязательны ссылка и подтверждение. Площадку определяет адрес',()=>{
   const cfg=parseRules({profiles:[{url:'https://x.com/Editor',proof:'https://studio.example/proof'}]})
   assert.equal(cfg.profiles[0].platform,'X')
@@ -18,7 +53,8 @@ test('Для профиля обязательны ссылка и подтве�
   const rows=splitSources([c],cfg)
   assert.equal(rows.length,2)
   assert.equal(rows[0].links[0].source,'Reddit')
-  assert(!fits(rows[1],[],[],''));assert(fits(rows[1],['studio'],[],''))
+  assert.deepEqual(filterFeed(rows).rows,[rows[0]])
+  assert.deepEqual(filterFeed(rows,{types:['studio']}).rows,[rows[1]])
   for(const url of ['https://attacker@example.com','https://www.reddit.com/','https://x.com/','javascript:alert(1)']){
     assert.throws(()=>parseRules({profiles:[{url,proof:'https://publisher.example'}]}))
   }

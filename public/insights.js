@@ -66,21 +66,6 @@ export function queryPlan(q,cards,report){
     match:c=>pay?['review','discussion'].includes(c.kind)&&matches(c,'донат'):matches(c,q)}
 }
 
-export function selectLeads(cards){
-  const result=[]
-  const rank=c=>counts(c.links).authors*5+counts(c.links).sites
-  const sorted=cards.slice().sort((a,b)=>rank(b)-rank(a))
-  function add(label,items){
-    const item=items.find(i=>!result.some(r=>r.item===i))
-    if(item)result.push({label,item})
-  }
-  add('Обсуждают',[...sorted.filter(c=>c.links.some(l=>l.reply)&&counts(c.links).sites>1),...sorted.filter(c=>c.links.length>1)])
-  add('Проверить в игре',sorted.filter(c=>c.label==='report'))
-  add('В отзывах',sorted.filter(c=>counts(c.links).reviews>=2))
-  if(result.length<3)add('Свежий материал',cards.filter(i=>i.kind!=='review').sort((a,b)=>b.links[0].date.localeCompare(a.links[0].date)))
-  while(result.length<Math.min(3,cards.length))add('В выпуске',sorted)
-  return result
-}
 export function changes(c,history=[]){
   const old=history.filter(p=>p.topic===c.topic&&p.label!=='title'&&p.day<c.day)
   const previous=old.flatMap(p=>p.links)

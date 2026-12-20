@@ -6,11 +6,11 @@ import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
 import {keep,select,keys,canonical} from '../src/filter.js'
-import {tweets,steamPosts,collect} from '../src/sources.js'
+import {tweets,steamPosts,collect,feedVideos} from '../src/sources.js'
 import {run,read,dayOf,groupsFor} from '../src/digest.js'
 import worker from '../src/worker.js'
 import {syncStudio,studioVideos,telegramPosts} from '../src/owned.js'
-import {splitSources,defaults,fits} from '../public/studio.js'
+import {splitSources,defaults,filterFeed} from '../public/studio.js'
 import {summarize} from '../src/ai.js'
 
 const now=Date.parse('2026-12-16T12:00Z')
@@ -54,8 +54,8 @@ test('Официальные ленты не попадают в обычный 
   assert.deepEqual(cards,before.cards)
   const list=splitSources(studio,defaults())
   assert.equal(list.length,2)
-  assert.equal(list.filter(c=>fits(c,[],[])).length,0)
-  assert.equal(list.filter(c=>fits(c,['studio'],['Telegram'])).length,1)
+  assert.equal(filterFeed(list).rows.length,0)
+  assert.equal(filterFeed(list,{types:['studio'],sites:['Telegram']}).rows.length,1)
   assert.match(list.find(c=>c.links.length===2).summary,/1920×1080/)
   const down=await syncStudio(env,async()=>{throw Error('HTTP 429')},now)
   assert.equal(down.added,0)
@@ -195,7 +195,6 @@ test('Переход через полночь в Тбилиси и единая
 import {description,videoText,enrich} from '../src/video.js'
 import {references,verifyChannel,alertItems,embedX} from '../src/social.js'
 import {persist,discovery,cache} from '../src/scout.js'
-import {feedVideos} from '../src/sources.js'
 import {understand,videoPass} from '../src/gemini.js'
 import {scoreFilter,simulate} from '../public/bench.js'
 

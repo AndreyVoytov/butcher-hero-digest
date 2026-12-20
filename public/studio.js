@@ -1,4 +1,5 @@
-import {signals,signalsOf} from './signals.js'
+import {signals,signalNames,signalsOf} from './signals.js'
+import {keyOf} from './insights.js'
 import {isOfficial} from './filter.js'
 export {defaults,parseProfiles as parseRules} from './profiles.js'
 
@@ -40,8 +41,35 @@ export function splitSources(cards,config){
   }
   return list
 }
-export function fits(c,types,sites){
-  if(['studio','retell'].includes(c.kind)&&!types.includes(c.kind))return false
-  if(types.length&&!signalsOf(c).some(s=>types.includes(s)))return false
-  return !sites.length||c.links.some(l=>sites.includes(l.source))
+
+// Older browser profiles used "irrelevant" for hidden cards.
+export const isHidden=mark=>!!(mark.hidden||mark.irrelevant)
+
+// Type counters reflect the search and platform selection, before filtering by type.
+export function filterFeed(cards,{types=[],sites=[],marks={},pinned=''}={}){
+  const byType=Object.fromEntries(Object.keys(kindLabels).map(name=>[name,0]))
+  const allSignals=signalNames.every(name=>types.includes(name))
+  const rows=cards.filter(card=>{
+    if(sites.length&&!card.links.some(link=>sites.includes(link.source)))return false
+    const id=keyOf(card)
+    const mark=marks[id]||{}
+    if(isHidden(mark)){
+      byType.hidden++
+      return types.includes('hidden')
+    }
+
+    const categories=signalsOf(card)
+    for(const name of categories)byType[name]++
+    if(mark.saved)byType.saved++
+    if(pinned===id)return true
+
+    const extra=card.kind==='studio'||card.kind==='retell'
+    if(mark.saved){
+      // Bookmarks alone also include saved studio posts and reposts.
+      if(types.includes('saved')&&(!extra||types.length===1))return true
+      if(!types.includes('saved')&&allSignals)return false
+    }
+    return types.length?categories.some(name=>types.includes(name)):!extra
+  })
+  return {rows,byType}
 }

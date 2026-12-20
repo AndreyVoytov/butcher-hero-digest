@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {changes,counts,matches,selectLeads,patchDelta,queryPlan} from '../public/insights.js'
+import {changes,counts,matches,patchDelta,queryPlan} from '../public/insights.js'
 import {appleRelease,refreshEvidence} from '../src/evidence.js'
 import {summarize} from '../src/ai.js'
 import {feedVideos} from '../src/sources.js'
@@ -9,15 +9,12 @@ import {feedVideos} from '../src/sources.js'
 const snapshot=JSON.parse(readFileSync(new URL('../public/demo.json',import.meta.url))).find(b=>b.day==='2026-12-16')
 const cards=snapshot.cards.filter(c=>c.label!=='title')
 const l={author:'Tester',source:'App Store',kind:'review',date:'2026-12-10T04:00Z',url:'https://example.com/1',version:'2.1.3',coverage:'full',title:'Butcher Hero'}
-test('Главное — три разные темы, одна площадка для группы из 23 отзывов',()=>{
-  const topics=selectLeads(cards).map(s=>s.item.topic)
-  assert.deepEqual(topics,['payments','blocked-chest','respawn'])
+test('Подсчёт авторов и площадок в теме из 23 отзывов',()=>{
   const links=cards.find(c=>c.topic==='respawn').links
   assert.equal(counts(links).reviews,23)
   assert.equal(counts(links).sites,1)
   assert.equal(counts([...links,...links]).authors,counts(links).authors)
   assert.equal(links.filter(l=>l.excerpt).length,23)
-  assert.equal(selectLeads([]).length,0)
 })
 test('Варианты языков и формы терминов находятся в заголовке, оригинале и главах',()=>{
   assert(matches({links:[{title:'Blacksmith guide'}]},'кузница'))

@@ -16,15 +16,13 @@ const icons={
  filter:'M3 5h18l-7 8v6l-4 2v-8z',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  search:'M20 20l-5-5M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0',
  studio:'M3 21h18M5 21V4h10v17M15 9h4v12M8 8h3m-3 4h3m-3 4h3',
- dots:'M5 12h.4m6.6 0h.4m6.6 0h.4',compact:'M4 5h16M4 12h16M4 19h16',expand:'M4 4h16v6H4zM4 15h16M4 20h11',
+ dots:'M5 12h.4m6.6 0h.4m6.6 0h.4',compact:'M4 5h16M4 12h16M4 19h16',
  refresh:'M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',
  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 3v4m10-4v4M3 10h18',
  arrow:'M6 18 18 6M7 6h11v11', down:'m6 9 6 6 6-6', next:'m9 6 6 6-6 6', close:'M6 6l12 12M6 18 18 6',
- article:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h4',
- check:'m5 12 5 5L20 7', alert:'M12 7v6m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ check:'m5 12 5 5L20 7',
  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
  clock:'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
- sparkle:'M10 4q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8zM19 2v6m-3-3h6',
  signal:'M4 19v-3m5 3v-7m5 7V8m5 11V4',
  link:'M10 13a4.5 4.5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.5 4.5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2'
 }
@@ -79,7 +77,7 @@ function linkedSummary(c,body=c.summary){
   return sentences.map((sentence,index)=>esc(sentence)+refs[index].map(({url,label,title})=>
     ' <a class="inline-ref" target="_blank" rel="noopener noreferrer" title="'+esc(title)+'" aria-label="'+esc(label+' · '+title)+'" href="'+esc(url)+'">'+esc(label)+'</a>').join('')).join(' ')
 }
-function card(c,index,{tools,meta,primary,short,read,active,bookmark}){
+function card(c,index,{tools,meta,primary,short,active,bookmark}){
   const l=c.links[0]
   const typeName=kindLabels[primary]
   const tip='<button class="kind-mark" aria-label="'+esc(typeName)+'">'+icon(primary,26)+'<span role="tooltip">'+esc(typeName)+'</span></button>'
@@ -87,7 +85,7 @@ function card(c,index,{tools,meta,primary,short,read,active,bookmark}){
     badge(mark.name)+(mark.count>1?'<span class="count">'+mark.count+'</span>':'')).join('')
   const label=refs(c.links.length)+' · '+[...new Set(c.links.map(i=>i.source))].join(', ')
   const preview=briefOf(c)
-  return `<article id="story-${index}" data-kind="${esc(c.kind)}" data-signal="${primary}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
+  return `<article id="story-${index}" data-kind="${esc(c.kind)}" data-signal="${primary}" tabindex="-1" class="panel story${active?' target':''}">
     <div class="story-heading">${tip}
       ${short?'<button class="fold" title="Показать полный текст" aria-expanded="false" aria-controls="body-'+index+'">'+esc(c.title)+'</button>':'<h2>'+esc(c.title)+'</h2>'}
       ${bookmark}
@@ -149,8 +147,8 @@ function statusRows(checks){
       (!ok&&s.lastOk?'<small class="last-ok" title="Последняя успешная проверка">'+stamp(s.lastOk)+'</small>':'')+'</div>'
   }).join('')
 }
-const config=settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,check:refresh})
-const reader=makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
+const config=settings({demo,esc,ext,icon,long,topics,modal,statusRows,check:refresh})
+const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
 function render(demos,initial){
   if(demo)config.set(demos[0].report,demos[0].observations||[])
   else if(!data.latest||data.day===data.latest)config.set(data.report)
@@ -177,7 +175,7 @@ async function load(day,initial=false,signal){
   signal?.throwIfAborted()
   if(demo){
     snapshots=body
-    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,sample:i.sample,
+    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,
       checked:i.report.checked,complete:i.report.complete,failed:i.report.checks.filter(c=>c.state!=='ok'),aiProblem:i.report.ai?.detail}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
@@ -203,7 +201,8 @@ function navigate(day){
     next.searchParams.delete('all')
     next.searchParams.delete('from')
     next.searchParams.delete('to')
-    day?next.searchParams.set('day',day):next.searchParams.delete('day')
+    if(day)next.searchParams.set('day',day)
+    else next.searchParams.delete('day')
     history.replaceState(null,'',next)
   })
 }
@@ -251,7 +250,7 @@ $('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
 $('#searchToggle').innerHTML=icon('search',19)
 $('#searchClose').innerHTML=icon('close',18)
 $('.logo').onclick=e=>{e.preventDefault();navigate(null)}
-$('#sources').onclick=()=>data&&show('lab',data,demo)
+$('#sources').onclick=()=>data&&show('lab',data)
 $('#close').innerHTML=icon('close',22)
 $('#close').onclick=()=>$('dialog').close()
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
@@ -276,8 +275,8 @@ document.addEventListener('click',e=>{
   }
   const {day,open}=el.dataset
   if(day)navigate(day)
-  if(open&&data)show(open,data,demo)
-  if(el.dataset.sim)show('lab',data,demo,el.dataset.sim)
+  if(open&&data)show(open,data)
+  if(el.dataset.sim)show('lab',data,el.dataset.sim)
   if(el.dataset.copy!==undefined){
     const c=data.cards[el.dataset.copy]
     const draft=['Проверить · '+c.title,'Сообщения игроков, требуется воспроизведение.',c.summary,...c.links.map(l=>[l.source,l.author,l.version, l.url].filter(Boolean).join(' · '))].join('\n')
@@ -369,7 +368,7 @@ try{
   if(params.get('panel')==='journal'){
     await config.reload()
     config.archive()
-  }else if(params.has('panel'))await show(params.get('panel'),data,demo)
+  }else if(params.has('panel'))await show(params.get('panel'),data)
 }catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}

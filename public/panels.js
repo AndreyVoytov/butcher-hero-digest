@@ -112,7 +112,7 @@ export function panels({modal,esc,ext,date,stamp}){
         creators.map(({name,docs,stats,views,delta})=>'<section class="community">'+ext(docs[0].url,esc(name))+' · '+docs.length+
           (stats.length?'<small>Просмотры · '+views.toLocaleString('ru')+(delta==null?' · первый замер':' · изменение '+(delta>=0?'+':'')+delta.toLocaleString('ru'))+'</small>':'')+'</section>').join(''))
   }
-  return async function show(name,data,demo,action){
+  return async function show(name,data,action){
     if(!Object.hasOwn(titles,name)||!data)return
     const nav=name==='analysis'?'':'<div class="buttons tabs">'+Object.entries(tabs).map(([k,t])=>'<button data-open="'+k+'" aria-pressed="'+(k===name)+'">'+t+'</button>').join('')+'</div>'
     const body=name==='quality'?await quality():name==='communities'?directory(data):name==='analysis'?analysis(data):lab(data,action)

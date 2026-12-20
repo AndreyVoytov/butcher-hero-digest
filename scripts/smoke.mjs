@@ -44,7 +44,7 @@ try{
     const options=async()=>page.click('#settings')
     const toggle=async(id,value)=>{
       if(!await page.locator('#'+id+'-list').isVisible())await page.click('#'+id+' .pick-button')
-      if(await page.locator('#'+id+'-list').evaluate(el=>el.classList.contains('implicit')))await page.click('#'+id+' [data-all]')
+      if(await page.locator('#'+id+' [data-clear]').isDisabled())await page.click('#'+id+' [data-all]')
       await page.locator('#'+id+' input[value="'+value+'"]').check()
     }
     const selectType=v=>toggle('types',v)
