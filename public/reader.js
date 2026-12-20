@@ -82,7 +82,10 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     const node=index<0?null:$('#story-'+index)
     if(!node){toast('Карточка не найдена в выпуске');return}
     node.querySelector('.fold[aria-expanded=false]')?.click()
-    node.scrollIntoView({block:'start'})
+    // The notice may have changed height in this same paint. ResizeObserver
+    // has not yet updated the document's scroll-padding for deep links.
+    const top=scrollY+node.getBoundingClientRect().top
+    scrollTo(0,Math.max(0,top-$('#mast').getBoundingClientRect().bottom-8))
     node.focus({preventScroll:true})
   }
   const sourceConfig=()=>data?.sourceRules?.profiles?data.sourceRules:defaults()
@@ -388,8 +391,10 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     else if(initial&&params.has('from'))await choosePeriod({from:params.get('from'),to:params.get('to')},true)
     if(initial&&current()&&!range)pinned=data.day+'/'+current()
     if(!pending)paint()
-    if(pinned&&!pending)jump(current())
-    if(initial)await restore()
+    if(pinned&&!pending){
+      await document.fonts.ready
+      if(pinned&&!pending)jump(current())
+    }else if(initial)await restore()
   }
   return {render,transition}
 }

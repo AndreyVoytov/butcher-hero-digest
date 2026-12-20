@@ -401,6 +401,7 @@ try{
     await page.keyboard.press('Escape')
     await page.goto(base+'/?demo=1&day=2026-12-16&topic=respawn')
     await page.waitForSelector('article.target')
+    assert(await page.locator('article.target').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('#mast').getBoundingClientRect().bottom-1))
     assert.equal(await page.locator('article.target .count').first().innerText(),'23')
     await checkSources(page.locator('article.target'),23)
     assert.equal(await page.locator('article.target .source-drawer li').count(),23)
