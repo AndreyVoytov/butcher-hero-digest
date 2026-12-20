@@ -111,6 +111,7 @@ h1{font-size:initial;line-height:1;width:auto;margin:0}
 [data-signal=progress]{--tone:#ab89ff}
 [data-signal=rewards]{--tone:#ffd064}
 [data-signal=update]{--tone:#5ddbd5}
+[data-signal=title]{--tone:#86d4e9}
 [data-signal=retell]{--tone:#abb5ff}
 [data-signal=saved]{--tone:var(--accent)}
 [data-signal=hidden]{--tone:#adaec4}
@@ -243,6 +244,14 @@ img.brand{object-fit:contain;border-radius:5px;background:none;vertical-align:mi
 #sidebar .last-ok{color:#9395a5}
 #sidebar .check-row div{overflow-wrap:anywhere}
 #sidebar .check-row span:last-child{flex:none}
+#checking{text-align:center;padding-bottom:18px}
+#checking .feed-loader{min-height:92px}
+#content [data-snapshot],#results .check-results button{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#content [data-snapshot]{float:right}
+.check-results{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
+.check-results b{margin-right:auto}
+@media(max-width:360px){.check-results{gap:4px;font-size:12px}#results .check-results button{font-size:12px;margin-left:3px}}
+.story .original-text{color:#c6cadb;overflow-wrap:anywhere}
 .audit-table .period-title th{color:#e0e2ed;font-size:15px;padding:20px 0 7px}
 .audit-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
 .audit-table th{text-align:left;font-size:12px;color:#aaaabd;font-weight:600}
@@ -339,6 +348,9 @@ main.wrap{display:flow-root;padding-bottom:25px}
 .cal-day:not(:disabled):hover,.cal-head button:not(:disabled):hover{background:#ffffff14}
 .cal-caption{margin:14px 0 12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .cal-caption small{margin-top:4px}
+#calendar #googleSearch{color:var(--accent);font-weight:650;font-size:13px;display:block;margin:12px auto 0;padding:5px}
+#content .google-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:#eeeef6}
+#content .google-answer a{color:#b1c7df;font-size:12px;padding:3px}
 #applyDates{padding:10px 15px;width:100%;border-radius:10px;font-size:14px;font-weight:800}
 #calendar #applyDates:disabled{background:#282834;color:var(--muted)}
 .story .preview{font-size:14px;margin-top:7px;line-height:1.48}

@@ -21,7 +21,7 @@ async function savedReleases(db){
   return row?.releases?JSON.parse(row.releases):[]
 }
 export async function read(db,day) {
-  const archive=await all(db,"SELECT i.day, i.report, json_extract(i.report,'$.complete') AS complete, i.checked, count(CASE WHEN json_extract(c.body,'$.label')!='title' THEN c.topic END) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
+  const archive=await all(db,"SELECT i.day, i.report, json_extract(i.report,'$.complete') AS complete, i.checked, count(c.topic) AS count FROM issues i LEFT JOIN cards c USING(day) GROUP BY i.day ORDER BY i.day DESC")
   for(const row of archive){
     const {checks,ai}=JSON.parse(row.report)
     row.failed=checks.filter(c=>c.state!=='ok').map(({source,detail})=>({source,detail}))
@@ -42,6 +42,16 @@ export async function read(db,day) {
   const platforms=(await all(db,`SELECT DISTINCT json_extract(l.value,'$.source') AS source FROM cards c,json_each(c.body,'$.links') l
     UNION SELECT DISTINCT json_extract(l.value,'$.source') FROM studio_posts s,json_each(s.body,'$.links') l
     UNION SELECT DISTINCT json_extract(p.value,'$.source') FROM issues i,json_each(i.report,'$.checks') p`)).map(r=>r.source).filter(Boolean)
+  // A queued text has an original, but no approved summary. Never expose the raw queue.
+  const previews=[]
+  if(day===latest&&JSON.parse(issue.report).pending){
+    const published=new Set(cards.flatMap(c=>c.links.map(l=>canonical(l.url))))
+    for(const row of await all(db,'SELECT item FROM pending ORDER BY json_extract(item,\'$.date\') DESC')){
+      const item=JSON.parse(row.item)
+      if(keep(item,config)&&!published.has(canonical(item.url)))previews.push(link(item))
+    }
+  }
+  if(day===latest)archive[0].count+=previews.length
   const history=previous.map(row=>{
     const {topic,label,links}=JSON.parse(row.body)
     return {
@@ -50,7 +60,7 @@ export async function read(db,day) {
     }
   })
   cards.sort((a,b)=>b.rank-a.rank||b.links[0].date.localeCompare(a.links[0].date))
-  return {day,archive,latest,scout,studio,releases,platforms,sourceRules:config,history,cards,report:JSON.parse(issue.report)}
+  return {day,archive,latest,scout,studio,releases,platforms,sourceRules:config,history,cards,previews,report:JSON.parse(issue.report)}
 }
 
 export async function acquire(db,now,force) {
@@ -71,7 +81,7 @@ const linkFields=[
   'thread','reply','updated','duration','opinionSecond','chapters','authorChapters',
   'channelId','authorId','model','via','discoveredAt','views','used','citation','sentence','revision'
 ]
-function link(item){
+export function link(item){
   const result={...excerpt(item)}
   for(const field of linkFields)result[field]=item[field]
   return result
@@ -203,6 +213,81 @@ function summaryCard(group,old,inputs,{proofs,...draft}){
   return {...draft,label,kind,topic:group.id,links,rank,previous}
 }
 
+// Daily issues and date checks share the provider, daily quota and evidence rules.
+export async function prepareCards(env,{now,groups,prior=new Map(),retry=false,ai=summarize}){
+  const db=env.DB,day=dayOf(now)
+  const accepted=[],waiting=[],cards=[]
+  const saveCard=card=>cards.push(card)
+  const budgetDay=(env.TEXT_BUDGET||'')+day
+  const quota=await query(db,'SELECT calls FROM budget WHERE day=?',budgetDay).first()
+  let calls=quota?.calls||0
+  const aiStatus={state:'ok',processed:0,detail:'',videos:0}
+  const localWithoutModel=env.LOCAL===true&&(!env.AI_PROVIDER||env.AI_PROVIDER==='cloudflare')
+  if(!localWithoutModel){
+    try{
+      const {name,model}=engine(env)
+      Object.assign(aiStatus,{provider:name,model})
+    }catch(e){
+      aiStatus.state='error'
+      aiStatus.detail=failure(e)
+    }
+  }
+  // A single verified video already includes Russian editorial text. Publish it even
+  // when the independent text quota is exhausted. Mixed topics still need synthesis.
+  const remaining=[]
+  for(const g of groups){
+    const v=g.docs[0],old=prior.get(g.id)
+    if(g.docs.length!==1||v.coverage!=='gemini'||!v.aiTitle||old?.links.some(l=>l.url!==v.url)){
+      remaining.push(g)
+      continue
+    }
+    const prev=old?.links[0]
+    const authorChapters=v.authorChapters?.length?v.authorChapters:prev?.coverage==='chapters'?prev.chapters:prev?.authorChapters
+    const card={title:v.aiTitle,summary:v.text,brief:v.brief,signals:v.signals,briefRevision:v.briefRevision,kind:'video',topic:g.id,links:[link({...v,authorChapters})],
+      label:/\bglitch\b|глитч|сбой/i.test(v.title+' '+v.text)?'report':'analysis',rank:Math.max(g.rank,old?.rank||0,11),
+      previous:old&&old.label!=='title'?[old.summary,...(old.previous||[])].slice(0,2):[]}
+    accepted.push(v)
+    saveCard(card)
+    aiStatus.videos++
+  }
+  if(localWithoutModel&&remaining.length){
+    aiStatus.state='error'
+    waiting.push(...remaining.flatMap(group=>group.docs))
+    aiStatus.detail='В очереди на пересказ — '+waiting.length+'. Добавьте ключ ИИ в настройках и повторите проверку'
+    remaining.length=0
+  }
+  const step=retry&&remaining.length<=4?1:3
+  for(let offset=0;offset<remaining.length;offset+=step){
+    const batch=remaining.slice(offset,offset+step)
+    try{
+      if(!aiStatus.provider)throw Error('config')
+      if(calls>=rules.maxCalls)throw Error('quota')
+      await query(db,'INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1',budgetDay).run()
+      calls++
+      const inputs=batch.map(group=>summaryInput(group,prior.get(group.id)))
+      const summaries=await ai(env,inputs)
+      for(const [idx,g] of batch.entries()){
+        const draft=summaries[idx]
+        if(!draft){
+          aiStatus.state='partial';aiStatus.detail='Часть ответов ИИ требует повтора'
+          waiting.push(...g.docs); continue
+        }
+        accepted.push(...g.docs)
+        if(draft.skip)continue
+        saveCard(summaryCard(g,prior.get(g.id),inputs[idx],draft))
+        aiStatus.processed++
+      }
+    }catch(e){
+      console.warn('digest ai',e.name)
+      aiStatus.state='error';aiStatus.detail=failure(e)
+      waiting.push(...remaining.slice(offset).flatMap(g=>g.docs))
+      break
+    }
+  }
+
+  return {accepted,waiting,cards,aiStatus}
+}
+
 // One D1 batch publishes the issue, deduplication keys and retry queue together.
 export async function run(env,{now=Date.now(),force=false,load=collect,ai=summarize}={}) {
   const db=env.DB, day=dayOf(now),token=await acquire(db,now,force)
@@ -244,7 +329,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     const related=docs.filter(i=>comparison(i))
     const groups=groupsWithUpdates(docs,rows,prior)
 
-    const accepted=[], waiting=[], writes=[]
+    const accepted=[],writes=[]
     const push=(sql,...args)=>writes.push(query(db,sql,...args))
     const saveCard=card=>push('INSERT OR REPLACE INTO cards VALUES(?,?,?)',day,card.topic,JSON.stringify(card))
     for(const c of studio)push('INSERT OR IGNORE INTO studio_posts VALUES(?,?,?)',canonical(c.links[0].url),day,JSON.stringify(c))
@@ -267,73 +352,10 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       return {source,state,detail,found:items.filter(independent).length,lastOk:state==='ok'?date(now):last[source]}
     })
 
-    const budgetDay=(env.TEXT_BUDGET||'')+day
-    const quota=await query(db,'SELECT calls FROM budget WHERE day=?',budgetDay).first()
-    let calls=quota?.calls||0
-    const aiStatus={state:'ok',processed:0,detail:'',videos:0}
-    const localWithoutModel=env.LOCAL===true&&(!env.AI_PROVIDER||env.AI_PROVIDER==='cloudflare')
-    if(!localWithoutModel){
-      try{
-        const {name,model}=engine(env)
-        Object.assign(aiStatus,{provider:name,model})
-      }catch(e){
-        aiStatus.state='error'
-        aiStatus.detail=failure(e)
-      }
-    }
-    // A single verified video already includes Russian editorial text. Publish it even
-    // when the independent text quota is exhausted. Mixed topics still need synthesis.
-    const remaining=[]
-    for(const g of groups){
-      const v=g.docs[0],old=prior.get(g.id)
-      if(g.docs.length!==1||v.coverage!=='gemini'||!v.aiTitle||old?.links.some(l=>l.url!==v.url)){
-        remaining.push(g)
-        continue
-      }
-      const prev=old?.links[0]
-      const authorChapters=v.authorChapters?.length?v.authorChapters:prev?.coverage==='chapters'?prev.chapters:prev?.authorChapters
-      const card={title:v.aiTitle,summary:v.text,brief:v.brief,signals:v.signals,briefRevision:v.briefRevision,kind:'video',topic:g.id,links:[link({...v,authorChapters})],
-        label:/\bglitch\b|глитч|сбой/i.test(v.title+' '+v.text)?'report':'analysis',rank:Math.max(g.rank,old?.rank||0,11),
-        previous:old&&old.label!=='title'?[old.summary,...(old.previous||[])].slice(0,2):[]}
-      accepted.push(v)
-      saveCard(card)
-      aiStatus.videos++
-    }
-    if(localWithoutModel&&remaining.length){
-      aiStatus.state='error'
-      waiting.push(...remaining.flatMap(group=>group.docs))
-      aiStatus.detail='В очереди на пересказ — '+waiting.length+'. Добавьте ключ ИИ в настройках и повторите проверку'
-      remaining.length=0
-    }
-    const step=queued.length&&remaining.length<=4?1:3
-    for(let offset=0;offset<remaining.length;offset+=step){
-      const batch=remaining.slice(offset,offset+step)
-      try{
-        if(!aiStatus.provider)throw Error('config')
-        if(calls>=rules.maxCalls)throw Error('quota')
-        await query(db,'INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1',budgetDay).run()
-        calls++
-        const inputs=batch.map(group=>summaryInput(group,prior.get(group.id)))
-        const summaries=await ai(env,inputs)
-        for(const [idx,g] of batch.entries()){
-          const draft=summaries[idx]
-          if(!draft){
-            aiStatus.state='partial';aiStatus.detail='Часть ответов ИИ требует повтора'
-            waiting.push(...g.docs); continue
-          }
-          accepted.push(...g.docs)
-          if(draft.skip)continue
-          saveCard(summaryCard(g,prior.get(g.id),inputs[idx],draft))
-          aiStatus.processed++
-        }
-      }catch(e){
-        console.warn('digest ai',e.name)
-        aiStatus.state='error';aiStatus.detail=failure(e)
-        waiting.push(...remaining.slice(offset).flatMap(g=>g.docs))
-        break
-      }
-    }
-
+    const prepared=await prepareCards(env,{now,groups,prior,retry:queued.length>0,ai})
+    const {waiting,aiStatus}=prepared
+    accepted.push(...prepared.accepted)
+    for(const card of prepared.cards)saveCard(card)
     push('DELETE FROM pending')
     for(const item of waiting.filter(i=>!known.has(keys(i)[0]))) push('INSERT OR REPLACE INTO pending VALUES(?,?)',keys(item)[0],JSON.stringify(item))
     for(const item of accepted)for(const k of keys(item))push('INSERT OR IGNORE INTO seen VALUES(?,?)',k,day)

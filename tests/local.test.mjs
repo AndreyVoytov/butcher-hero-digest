@@ -87,7 +87,11 @@ test('SQLite сохраняет очередь без ключа. Повтор �
   }finally{first.close()}
   const db=openDatabase(path)
   try{
-    assert.equal((await read(db)).report.pending,1)
+    const before=await read(db)
+    assert.equal(before.report.pending,1)
+    assert.equal(before.previews[0].excerpt,item.text)
+    assert.equal(before.previews[0].text,undefined)
+    assert.equal(before.archive[0].count,1)
     const env=await runtime({DB:db,LOCAL:true},{gemini:'test-only-input'})
     let calls=0
     const ai=async(env,groups)=>{
@@ -100,6 +104,7 @@ test('SQLite сохраняет очередь без ключа. Повтор �
     assert.equal(calls,1)
     const digest=await read(db)
     assert.equal(digest.cards.length,1)
+    assert.deepEqual(digest.previews,[])
     assert.equal(digest.archive.length,1)
     assert(!JSON.stringify(digest).includes('test-only-input'))
     assert.equal(db.prepare('SELECT COUNT(*) n FROM provider_secrets').bind().first().n,0)

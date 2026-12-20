@@ -1,11 +1,13 @@
 import {inlineRefs,videoUrl} from './references.js'
 import {settings,stamp,requestCheck} from './settings.js'
+import {checkView} from './journal.js'
+import {periodText} from './period.js'
 import {glyphs} from './glyphs.js'
 import {briefOf} from './signals.js'
 import {kindLabels} from './studio.js'
 import {coverageNotice,sourceMarks} from './coverage.js'
 import {makeReader} from './reader.js'
-import {panels} from './panels.js'
+import {analysis} from './panels.js'
 const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
 const localWorker=!!document.querySelector('meta[name=local-worker]')
@@ -24,7 +26,8 @@ const icons={
  check:'m5 12 5 5L20 7',
  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
  clock:'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
- signal:'M4 19v-3m5 3v-7m5 7V8m5 11V4',
+ web:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18',
+ title:'M3 4h18v16H3zM7 8h10M7 12h10M7 16h5',
  link:'M10 13a4.5 4.5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.5 4.5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2'
 }
 const icon=(name,size=17)=>Object.hasOwn(glyphs,name)?`<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${glyphs[name]}</svg>`:`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[name]}"/></svg>`
@@ -32,7 +35,7 @@ const materialTypes={video:'Видео',guide:'Гайд',article:'Статья',
 const coverage={chapters:'По главам автора',gemini:'По видео · Gemini',transcript:'По субтитрам',title:'Только заголовок',description:'По описанию видео',excerpt:'По фрагменту статьи',article:'По тексту статьи',full:'По тексту публикации'}
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const plural=(n,forms)=>n+' '+forms[new Intl.PluralRules('ru').select(n)]
-const topics=n=>plural(n,{one:'тема',few:'темы',many:'тем'})
+const topics=n=>plural(n,{one:'карточка',few:'карточки',many:'карточек'})
 const refs=n=>plural(n,{one:'публикация',few:'публикации',many:'публикаций'})
 const date=(s,format={day:'numeric',month:'short'})=>new Date(s).toLocaleString('ru-RU',{...format,timeZone:'Asia/Tbilisi'}).replace(' г.','')
 const long=s=>date(s,{day:'numeric',month:'long',year:'numeric'})
@@ -41,7 +44,7 @@ const sources={YouTube:'youtube',Rutube:'rutube',Steam:'steam',Reddit:'reddit',T
   'Google News':'news','App Store':'appstore',X:'x','Check-App':'check','BH Wiki':'wiki'}
 const badge=name=>Object.hasOwn(sources,name)
   ?'<img class="brand" alt="'+esc(name)+'" title="'+esc(name)+'" src="/brand-'+sources[name]+'.png" width="22" height="22">'
-  :'<span class="brand" title="'+esc(name)+'">'+icon('link',15)+'</span>'
+  :'<span class="brand" title="'+esc(name)+'">'+icon(name==='Веб-поиск'?'web':'link',17)+'</span>'
 function moments(l){
   if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
   if(!l.chapters?.length)return ''
@@ -55,6 +58,7 @@ function opinionLink(l){
   return '<small>'+ext(l.url+'&t='+s+'s','Оценка автора · '+stamp)+'</small>'
 }
 function coverageText(link){
+  if(link.coverage==='search')return 'Фрагмент выдачи '+(link.via||'поиска')+' · дата приблизительная'
   if(link.sampled)return 'По отдельным кадрам ролика'
   if(link.coverage==='excerpt'&&(link.reply||link.kind==='discussion'))return 'По фрагменту сообщения'
   if(link.coverage==='excerpt'&&link.kind==='review')return 'По фрагменту отзыва'
@@ -84,12 +88,6 @@ function compactSource(l){
     (l.original?ext(l.original,'Оригинал студии'):'')+
     (l.citation||l.excerpt?'<details class="excerpt"><summary>Фрагмент</summary><blockquote>'+esc(l.citation||l.excerpt)+'</blockquote></details>':'')+'</div></li>'
 }
-function headlineList(headlines,open){
-  if(!headlines.length)return ''
-  return '<details class="headlines panel"'+(open?' open':'')+'><summary>Только заголовки · '+headlines.length+'</summary>'+
-    '<small>Содержание проверить не удалось. Ссылки не учтены в числе тем.</small>'+
-    '<ul class="source-drawer">'+headlines.map(c=>compactSource(c.links[0])).join('')+'</ul></details>'
-}
 function linkedSummary(c,body=c.summary){
   const sentences=body.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
   const refs=inlineRefs(c,sentences)
@@ -112,6 +110,7 @@ function card(c,index,{tools,meta,primary,short,active,bookmark}){
     ${meta?'<div class="badges">'+meta+'</div>':''}
     ${short&&preview?'<p class="preview">'+linkedSummary(c,preview)+'</p>':''}
     <div id="body-${index}" class="story-body${short?' short':''}"${short?' hidden':''}>
+      ${c.label==='pending'&&l.excerpt?'<p class="original-text">'+esc(l.excerpt)+'</p>':''}
       ${c.summary?'<p>'+linkedSummary(c)+'</p>':''}
       ${c.previous?.length?'<details><summary>Ранее в выпуске</summary>'+c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':''}
     </div>
@@ -155,6 +154,12 @@ function showNotice(item){
   }
 }
 function notice(range,global){
+  if(range?.checked){
+    const {report,checked}=range
+    const missing=report.checks.filter(c=>c.state!=='ok').map(c=>c.source==='X'&&c.detail?.includes('ключ')?'X (нет ключа)':c.source)
+    const text=[missing.length?'Нет полных данных из '+missing.join(', '):'',report.ai.detail].filter(Boolean).join('. ')
+    return showNotice(text?{text,key:'check-'+checked,days:[range]}:null)
+  }
   showNotice(data.local?{text:'Нет связи. Локальная копия за '+long(data.day),key:'offline-'+data.day}:coverageNotice(data,range,global,demo?Date.parse(snapshots[0].report.checked):Date.now()))
 }
 function statusRows(checks){
@@ -166,8 +171,19 @@ function statusRows(checks){
       (!ok&&s.lastOk?'<small class="last-ok" title="Последняя успешная проверка">'+stamp(s.lastOk)+'</small>':'')+'</div>'
   }).join('')
 }
-const config=settings({demo,esc,ext,icon,long,topics,modal,statusRows,check:refresh})
-const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,headlineList,modal,toast,navigate,notice})
+const config=settings({demo,esc,ext,icon,long,topics,modal,statusRows,check:refresh,openCheck})
+const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,modal,toast,navigate,notice})
+async function openCheck(rows,initial=false){
+  const view=checkView(rows)
+  if(!view){toast('Проверки уже нет в архиве.');return}
+  $('#mainDialog').close()
+  $('#options').close()
+  $('#mast').classList.remove('no-issue')
+  $('#tools').inert=$('#tools').hidden
+  if(!initial)history.replaceState(null,'','/?check='+encodeURIComponent(view.checked))
+  scrollTo(0,0)
+  await reader.render(data,null,initial,view)
+}
 function render(demos,initial){
   $('#mast').classList.remove('no-issue')
   if(demo)config.set(demos[0].report,demos[0].observations||[])
@@ -182,7 +198,6 @@ function modal(title,html,keepOptions=false){
   $('dialog').showModal()
   $('#content').scrollTop=0
 }
-const show=panels({modal,esc,ext,date,stamp})
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
   clearTimeout(timer);timer=setTimeout(()=>$('.toast').hidden=true,5500)
@@ -202,10 +217,11 @@ async function load(day,initial=false,signal){
   signal?.throwIfAborted()
   if(demo){
     snapshots=body
-    const archive=body.map(i=>({day:i.day,count:i.cards.filter(c=>c.label!=='title').length,
+    const archive=body.map(i=>({day:i.day,count:i.cards.length+(i.previews?.length||0),
       checked:i.report.checked,complete:i.report.complete,failed:i.report.checks.filter(c=>c.state!=='ok'),aiProblem:i.report.ai?.detail}))
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
+    data=body
     if(!body.report){
       $('#mast').classList.add('no-issue')
       reader.setRules(body.sourceRules)
@@ -218,7 +234,6 @@ async function load(day,initial=false,signal){
       config.set(null)
       return
     }
-    data=body
     try{localStorage.setItem('digest-last',JSON.stringify(data))}catch{}
   }
   await render(demo?body:null,initial)
@@ -230,6 +245,7 @@ function navigate(day){
     const next=new URL(location.href)
     next.searchParams.delete('topic')
     next.searchParams.delete('panel')
+    next.searchParams.delete('check')
     next.searchParams.delete('version')
     next.searchParams.delete('all')
     next.searchParams.delete('from')
@@ -251,13 +267,17 @@ async function refresh(range){
   try{
     const step=msg=>{ $('#refresh').innerHTML=icon('refresh')+'<span>Проверяем…</span>'; toast(msg);clearTimeout(timer) }
     if(range){
-      step('Проверяем источники…')
+      modal('Проверка за дату','<div id="checking" role="status"><div class="feed-loader"><span></span></div><b>'+esc(periodText(range))+'</b><p>Ищем публикации и готовим карточки…</p></div>',true)
       const res=await requestCheck('/api/checks',range)
       const result=await res.json()
-      if(!res.ok){modal('Проверка за дату','<p>'+esc(result.error)+'</p>',true);return}
+      const watching=$('#mainDialog').open&&$('#checking')
+      if(!res.ok){
+        if(watching)modal('Проверка за дату','<p>'+esc(result.error)+'</p>',true)
+        else toast(result.error)
+        return
+      }
       config.append(result.rows)
-      $('.toast').hidden=true
-      if(!$('#mainDialog').open)config.archive(result.rows)
+      if(watching)await openCheck(result.rows)
       else toast('Результаты доступны в архиве проверок')
       return
     }
@@ -270,7 +290,7 @@ async function refresh(range){
     if(!res.ok){if(latest)await navigate(null);toast(r.error);return}
     await navigate(null)
     toast((latest?'Проверено каналов · '+latest.verified+'. ':'Поиск каналов пропущен. ')+(r.complete?'Проверка завершена':'Часть данных недоступна.'))
-  }catch{if(range&&$('#options').open&&!$('#mainDialog').open)modal('Проверка за дату','<p>Сбор прерван. Последний выпуск сохранён.</p>',true)
+  }catch{if(range&&$('#options').open&&(!$('#mainDialog').open||$('#checking')))modal('Проверка за дату','<p>Сбор прерван. Последний выпуск сохранён.</p>',true)
     else toast('Сбор прерван. Последний выпуск сохранён.')}
   finally{busy=false;button()}
 }
@@ -282,8 +302,7 @@ $('#optionsClose').onclick=()=>$('#options').close()
 $('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
 $('#searchToggle').innerHTML=icon('search',19)
 $('#searchClose').innerHTML=icon('close',18)
-$('.logo').onclick=e=>{e.preventDefault();navigate(null)}
-$('#sources').onclick=()=>data&&show('lab',data)
+$('.logo').onclick=e=>{if(data?.report){e.preventDefault();navigate(null)}}
 $('#close').innerHTML=icon('close',22)
 $('#close').onclick=()=>$('dialog').close()
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
@@ -306,10 +325,8 @@ document.addEventListener('click',e=>{
     el.title=body.hidden?'Показать полный текст':'Показать краткий текст'
     return
   }
-  const {day,open}=el.dataset
+  const {day}=el.dataset
   if(day)navigate(day)
-  if(open&&data)show(open,data)
-  if(el.dataset.sim)show('lab',data,el.dataset.sim)
   if(el.dataset.copy!==undefined){
     const c=data.cards[el.dataset.copy]
     const draft=['Проверить · '+c.title,'Сообщения игроков, требуется воспроизведение.',c.summary,...c.links.map(l=>[l.source,l.author,l.version, l.url].filter(Boolean).join(' · '))].join('\n')
@@ -354,13 +371,17 @@ function foldFilters(fold){
 }
 peek.onclick=()=>{foldFilters(false);$('#searchToggle').focus({preventScroll:true})}
 new ResizeObserver(()=>document.documentElement.style.setProperty('--mast-height',mast.offsetHeight+'px')).observe(mast)
-const touch=matchMedia('(pointer:coarse)')
+const mobile=matchMedia('(pointer:coarse) and (hover:none) and (max-width:1024px)')
+mobile.addEventListener('change',()=>{
+  if(!mobile.matches)foldFilters(false)
+  scrollOrigin=scrollY
+})
 const viewport=window.visualViewport
 let minHeight=viewport?.height,maxHeight=minHeight,lastWidth=innerWidth
 // Observe a real change of usable height where possible. Do not treat zoom,
 // keyboard, orientation changes or overscroll bounce as a toolbar gesture.
 function trackBars(){
-  if(!touch.matches||!viewport||viewport.scale!==1||document.querySelector('dialog[open],input:focus,textarea:focus'))return
+  if(!mobile.matches||!viewport||viewport.scale!==1||document.querySelector('dialog[open],input:focus,textarea:focus'))return
   const h=viewport.height
   if(lastWidth!==innerWidth||Math.abs(h-maxHeight)>165){
     lastWidth=innerWidth
@@ -378,18 +399,18 @@ function trackBars(){
 viewport?.addEventListener('resize',trackBars,{passive:true})
 window.addEventListener('scroll',()=>{
   if(document.querySelector('dialog[open]')||viewport&&Math.abs(viewport.scale-1)>.02)return
+  const focused=document.activeElement?.closest('.kind-mark')
+  if(focused)placeTip(focused)
+  if(!mobile.matches)return
   const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight))
-  const phone=touch.matches
-  const up=phone?Math.max(112,Math.min(170,innerHeight*.17)):56
+  const up=Math.max(112,Math.min(170,innerHeight*.17))
   if(tools.hidden){
     scrollOrigin=Math.max(scrollOrigin,y)
     if(y<24||scrollOrigin-y>=up)foldFilters(false)
   }else{
     scrollOrigin=Math.min(scrollOrigin,y)
-    if(y>95&&y-scrollOrigin>=(phone?82:56)&&!document.querySelector('.pick-list:not([hidden])')&&document.activeElement!==$('#query'))foldFilters(true)
+    if(y>95&&y-scrollOrigin>=82&&!document.querySelector('.pick-list:not([hidden])')&&document.activeElement!==$('#query'))foldFilters(true)
   }
-  const focused=document.activeElement?.closest('.kind-mark')
-  if(focused)placeTip(focused)
 },{passive:true})
 function placeTip(target){
   const mark=target.closest('.kind-mark')
@@ -399,10 +420,13 @@ for(const event of ['focusin','pointerover','pointerdown'])document.addEventList
 try{
   if(localWorker&&!demo)$('#mast').classList.add('no-issue')
   await load(params.has('all')||params.has('version')||params.has('from')?null:params.get('day'),true)
-  if(params.get('panel')==='journal'){
+  if(!demo&&params.has('check')){
+    await config.reload()
+    await openCheck(config.at(params.get('check')),true)
+  }else if(params.get('panel')==='journal'){
     await config.reload()
     config.archive()
-  }else if(params.has('panel'))await show(params.get('panel'),data)
+  }else if(params.get('panel')==='analysis'&&data?.report)modal('Разбор выпуска',analysis(data,{esc,ext}))
 }catch(e){
   let saved
   try{saved=JSON.parse(localStorage.getItem('digest-last'))}catch{}

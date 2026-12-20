@@ -1,4 +1,5 @@
 import {openKeys,personalKeys} from './keys.js'
+import {openSearch} from './google-search.js'
 import {byDate,latestChecks} from './journal.js'
 import {periodText} from './period.js'
 import {openDates} from './calendar.js'
@@ -12,7 +13,7 @@ export async function requestCheck(path,params={}){
     body:JSON.stringify({...params,keys:await personalKeys()})})
 }
 
-export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check}){
+export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check,openCheck}){
   let log={rows:[],report:null},revision=0
   const runAt=new Date()
   runAt.setUTCHours(5,0,0,0)
@@ -27,17 +28,15 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
   for(const id of ['refresh','checkDates','addKey'])$('#'+id).hidden=demo
   $('#journal').insertAdjacentHTML('afterbegin',icon('clock'))
   $('#editSources').insertAdjacentHTML('afterbegin',icon('studio'))
-  $('#sources').insertAdjacentHTML('afterbegin',icon('signal'))
   $('#addKey').insertAdjacentHTML('afterbegin',icon('key'))
   $('#checkDates').onclick=()=>openDates({archive:[],day:new Date(Date.now()+14400000).toISOString().slice(0,10),
-    check:true,modal:(title,html)=>modal(title,html,true),icon,long,topics,choose:range=>{$('#mainDialog').close();check(range)}})
+    check:true,google:(range,back)=>openSearch({range,back,modal,icon}),modal:(title,html)=>modal(title,html,true),icon,long,topics,choose:range=>{$('#mainDialog').close();check(range)}})
 
   function draw(){
     const {rows,report}=log
     const checks=latestChecks(report,rows)
     const latest=[report?.checked,...checks.map(c=>c.checked)].filter(Boolean).sort().at(-1)
     $('#checked').textContent=(demo?'Демо · ':'')+(latest?'Последняя проверка '+stamp(latest):'Проверок пока не было')
-    $('#sources').disabled=!report
     $('#sidebar .rows').innerHTML=checks.length?statusRows(checks):'<small>Проверок пока не было</small>'
   }
   function set(report,rows=[]){
@@ -55,8 +54,14 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
       if(id===revision){log={rows:next.rows||[],report:next.report||null};draw()}
     }catch{if(id===revision)$('#checked').textContent='Журнал недоступен'+(log.report?' · Последний выпуск '+stamp(log.report.checked):'')}
   }
+  const at=checked=>log.rows.filter(r=>r.method==='range'&&r.checked===checked)
   function archive(rows=log.rows){
-    const list=byDate(rows).map(period=>'<tr class="period-title"><th colspan="2">'+periodText(period)+'</th></tr>'+
+    const showLatest=period=>{
+      if(demo)return ''
+      const recent=rows.filter(r=>r.method==='range'&&r.from===period.from&&r.to===period.to).map(r=>r.checked).sort().at(-1)
+      return recent?'<button data-snapshot="'+esc(recent)+'">Открыть в ленте</button>':''
+    }
+    const list=byDate(rows).map(period=>'<tr class="period-title"><th colspan="2">'+periodText(period)+showLatest(period)+'</th></tr>'+
       period.sources.map(r=>{
         const count=r.state==='error'&&!r.items.length?'—':(r.items.some(i=>i.approx)?'≈ ':'')+r.items.length
         const notes=r.attempts.map(a=>(r.attempts.length>1?stamp(a.checked)+' · '+stateName[a.state]:'')+
@@ -69,6 +74,7 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
     modal('Архив проверок',!rows.length?'<p>Проверок за выбранные даты пока нет.</p>':
       '<small>Раскройте источник, чтобы увидеть ссылки и результаты проверок. ≈ означает приблизительную дату.</small>'+
       '<table class="audit-table"><tbody>'+list+'</tbody></table>',true)
+    for(const button of document.querySelectorAll('[data-snapshot]'))button.onclick=()=>openCheck(at(button.dataset.snapshot))
   }
   $('#journal').onclick=async()=>{
     if(!demo&&!log.rows.length)await reload()
@@ -79,5 +85,5 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
     for(const input of document.querySelectorAll('#mainDialog input[type=password]'))input.value=''
   })
   draw()
-  return {set,reload,archive,append:rows=>set(log.report,[...rows,...log.rows])}
+  return {set,reload,archive,at,append:rows=>set(log.report,[...rows,...log.rows])}
 }

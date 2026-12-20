@@ -3,8 +3,8 @@ import {keyOf} from './insights.js'
 import {canonical,isOfficial} from './filter.js'
 export {defaults,parseProfiles as parseRules} from './profiles.js'
 
-export const platforms=['App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','Telegram','X','YouTube']
-export const kindLabels={...signals,saved:'Закладки',retell:'Пересказ',studio:'Наши источники',hidden:'Скрытые'}
+export const platforms=['Веб-поиск','App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','Telegram','X','YouTube']
+export const kindLabels={...signals,title:'Только заголовки',saved:'Закладки',retell:'Пересказ',studio:'Наши источники',hidden:'Скрытые'}
 function variants(row){
   const titles=row.links.map(l=>l.title||'')
   const sizes=[...new Set(titles.map(t=>t.match(/(\d{3,4})x(\d{3,4})/i)?.slice(1).join('×')).filter(Boolean))]

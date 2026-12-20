@@ -72,9 +72,7 @@ test('Ошибки внешнего API не раскрывают содержи
   await assert.rejects(summarize({AI_PROVIDER:'openrouter',OPENROUTER_API_KEY:key},input,
     async()=>Response.json({choices:[{message:{content:text.replace('Игрок',key)}}]})),/format/)
 })
-test('Диагностика и проверка отдельного видео требуют токена владельца',async()=>{
-  for(const route of ['ai-test?provider=codex','scan?video=Zp8r2e47IJk']){
-    const req=new Request('https://demo.example/api/'+route,{method:'POST',headers:{'X-Digest':'run'}})
-    assert.equal((await worker.fetch(req,{RUN_TOKEN:'secret'})).status,403)
-  }
+test('Проверка отдельного видео требует токена владельца',async()=>{
+  const req=new Request('https://demo.example/api/scan?video=Zp8r2e47IJk',{method:'POST',headers:{'X-Digest':'run'}})
+  assert.equal((await worker.fetch(req,{RUN_TOKEN:'secret'})).status,403)
 })

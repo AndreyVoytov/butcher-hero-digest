@@ -77,9 +77,8 @@ dialog::backdrop{background:#06060dbf;backdrop-filter:blur(5px)}
 .buttons button,.copy{border-radius:9px;background:#2d2d3a;font-size:13px;padding:7px 11px}
 .copy{margin:8px 0 12px}
 .buttons button[aria-pressed=true]{color:#e4e6ed;background:#484958}
-.result{background:#17171e;border-radius:12px;padding:5px 16px 16px;margin:14px 0}
-@media(max-width:475px){.buttons{gap:5px}.buttons button{font-size:12px;padding:7px 8px}.tabs{justify-content:space-between}.tabs button{padding-inline:6px}}
-@media(max-width:355px){.tabs button{font-size:11px;padding-inline:5px}#content{padding-inline:13px}}
+@media(max-width:475px){.buttons{gap:5px}.buttons button{font-size:12px;padding:7px 8px}}
+@media(max-width:355px){#content{padding-inline:13px}}
 
 #refresh[aria-busy=true] svg{animation:turn 1.5s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}

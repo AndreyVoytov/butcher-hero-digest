@@ -15,7 +15,7 @@ export function videoUrl(l,seconds){
 }
 export function passage(l){
   const u=safe(l.url)
-  if(!u||!['article','guide'].includes(l.kind))return ''
+  if(!u||l.coverage==='search'||!['article','guide'].includes(l.kind))return ''
   const raw=l.citation||l.passage||l.excerpt
   if(!raw)return ''
   const phrase=raw.split(/…|\.\.\./)[0].replace(/\s+([,.;!?:])/g,'$1').trim().split(/\s+/).slice(0,13).join(' ').replace(/[.,…:;]+$/,'')

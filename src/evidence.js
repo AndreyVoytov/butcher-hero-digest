@@ -1,7 +1,7 @@
 import {canonical,keep} from './filter.js'
 const clean=value=>String(value||'').replace(/\s+/g,' ').trim()
 export function excerpt(item){
-  if(!['full','article','excerpt','description','transcript'].includes(item.coverage)||!keep(item))return {}
+  if(!['full','article','excerpt','description','transcript','search'].includes(item.coverage)||!keep(item))return {}
   const text=clean(item.text)
   if(!text||text===clean(item.title))return {}
   const snippet=text.slice(0,180)

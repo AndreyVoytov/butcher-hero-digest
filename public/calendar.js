@@ -1,7 +1,7 @@
 import {monthGrid,shiftDay,inPeriod,periodText} from './period.js'
 const $=s=>document.querySelector(s)
 
-export function openDates({archive,range,day,modal,icon,long,topics,choose,check=false,extra=0}){
+export function openDates({archive,range,day,modal,icon,long,topics,choose,check=false,google,extra=0}){
   const first=check?'1970-01-01':archive.at(-1).day,last=check?day:archive[0].day
   const actual=new Map(archive.map(row=>[row.day,row]))
   const active=range||{from:day,to:day}
@@ -17,7 +17,7 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose,check
     $('#calendarMode').onclick=calendar
   }
   function calendar(){
-    if(check)modal('Проверка за дату','<div id="calendar"></div><small class="check-caption">Даты публикаций по UTC+4. Проверим доступные ленты и сохраним ссылки в архиве проверок. Выпуски останутся без изменений.</small>')
+    if(check)modal('Проверка за дату','<div id="calendar"></div><small class="check-caption">Даты публикаций по UTC+4. «Проверить» покажет карточки и сохранит их в архиве проверок. Для новых пересказов используется квота ИИ. Поиск через Gemini расходует квоту Google и показывает ответ без сохранения.</small>')
     else modal('Выбрать дату','<button id="listMode" class="period-switch">'+icon('compact',17)+'Список</button><div id="calendar"></div>')
     if(!check)$('#listMode').onclick=list
     $('#calendar').onclick=e=>{
@@ -34,6 +34,8 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose,check
         else to=cell
         draw()
         $('#calendar [data-cell="'+cell+'"]')?.focus({preventScroll:true})
+      }else if(button.id==='googleSearch'&&from&&google){
+        google({from,to:to||from},calendar)
       }else if(button.id==='applyDates'&&from){
         choose({from,to:to||from})
       }
@@ -44,17 +46,18 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose,check
     const monthName=new Date(month+'-01').toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,'')
     const buttons=monthGrid(month).map(val=>{
       if(!val.startsWith(month))return '<span></span>'
-      const label=actual.has(val)?topics(actual.get(val).count):'Выпуска нет'
+      const label=check?'':actual.has(val)?topics(actual.get(val).count):'Выпуска нет'
       const selected=val===from||val===to
       const mid=val>from&&val<to
-      return '<button class="cal-day'+(mid?' between':'')+'" aria-pressed="'+selected+'" aria-label="'+long(val)+' · '+label+'" data-cell="'+val+'" '+(val<first||val>last?'disabled':'')+'>'+Number(val.slice(-2))+'</button>'
+      return '<button class="cal-day'+(mid?' between':'')+'" aria-pressed="'+selected+'" aria-label="'+long(val)+(label?' · '+label:'')+'" data-cell="'+val+'" '+(val<first||val>last?'disabled':'')+'>'+Number(val.slice(-2))+'</button>'
     })
     const current=from?periodText({from,to:to||from}):'Начало периода'
     const total=archive.filter(a=>a.day>=from&&a.day<=(to||from)).reduce((s,a)=>s+a.count,0)
     $('#calendar').innerHTML='<div class="cal-head"><button aria-label="Предыдущий месяц" data-month-step="-1" '+(month<=first.slice(0,7)?'disabled':'')+'>'+icon('next',18)+'</button><b>'+monthName+'</b><button aria-label="Следующий месяц" data-month-step="1" '+(month>=last.slice(0,7)?'disabled':'')+'>'+icon('next',18)+'</button></div>'+
       '<div class="cal-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>'<span>'+w+'</span>').join('')+buttons.join('')+'</div>'+
       '<div class="cal-caption" aria-live="polite"><b>'+current+'</b><small>'+(from&&!to?'Выберите конец интервала или оставьте один день.':'Выберите начало и конец интервала.')+'</small></div>'+
-      '<button id="applyDates" '+(!from||!check&&!total&&!archive.some(a=>a.day>=from&&a.day<=(to||from))?'disabled':'')+'>'+(check?'Проверить':'Показать · '+topics(total))+'</button>'
+      '<button id="applyDates" '+(!from||!check&&!total&&!archive.some(a=>a.day>=from&&a.day<=(to||from))?'disabled':'')+'>'+(check?'Проверить':'Показать · '+topics(total))+'</button>'+
+      (check&&google?'<button id="googleSearch" '+(!from?'disabled':'')+'>Поиск в Google через Gemini</button>':'')
   }
   if(check)calendar()
   else list()

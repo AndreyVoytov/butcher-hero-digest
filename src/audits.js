@@ -1,9 +1,10 @@
-import {acquire,release,dayOf} from './digest.js'
+import {acquire,release,dayOf,link,prepareCards} from './digest.js'
 import {validDay} from '../public/period.js'
+import {videoPass} from './gemini.js'
 import {sourceRules} from './studio.js'
 import {fanSite,googlePlay,rutube,steamReviews} from './extra.js'
 import {collect,adapters} from './sources.js'
-import {select} from './filter.js'
+import {select,canonical,hash} from './filter.js'
 
 export function validRange({from,to},now){
   return validDay(from)&&validDay(to)&&from<=to&&to<=dayOf(now)
@@ -28,18 +29,69 @@ async function periodSources(env,now,period){
   },period)
 }
 
-// Inspect publication dates without advancing the daily feed's cursor or its AI queue.
-export async function recheck(env,{from,to},now,force=false,load=periodSources){
+async function videosForCheck(env,row,now){
+  if(!row?.items.length)return
+  const {results}=await env.DB.prepare("SELECT url,body FROM inbox WHERE json_extract(body,'$.coverage')='gemini'").bind().all()
+  const cached=new Map(results.map(r=>[r.url,JSON.parse(r.body)]))
+  if(env.GEMINI_API_KEY){
+    const {items,check}=await videoPass(env,row.items,now)
+    if(items.length)await env.DB.batch(items.map(item=>{
+      const key=canonical(item.url)
+      cached.set(key,item)
+      return env.DB.prepare('INSERT OR REPLACE INTO inbox VALUES(?,?,?)').bind(key,JSON.stringify(item),Date.parse(item.date))
+    }))
+    if(check.detail)row.detail=[row.detail,check.detail].filter(Boolean).join(' · ')
+  }
+  row.items=row.items.map(item=>{
+    const video=cached.get(canonical(item.url))
+    return video?{...video,date:item.date,approx:item.approx}:item
+  })
+}
+
+// A check is a snapshot by publication date. Keep daily issues and their queue intact.
+async function describe(env,rows,now,ai){
+  const sources=rows.flatMap(row=>row.items)
+  const versions=new Map(sources.map(item=>[item,hash(JSON.stringify([canonical(item.url),item.title,item.text,item.coverage,item.chapters]))]))
+  const saved=new Map()
+  // Only reuse a summary of the same original. Multi-source daily stories can
+  // include other dates and aren't valid evidence for a single publication.
+  const past=await env.DB.prepare(`SELECT body FROM source_audits WHERE method='range'
+    AND checked IN (SELECT DISTINCT checked FROM source_audits WHERE method='range' ORDER BY checked DESC LIMIT 10)
+    ORDER BY checked`).bind().all()
+  for(const row of past.results)for(const item of JSON.parse(row.body).items){
+    if(item.revisionKey&&item.draft)saved.set(item.revisionKey,item.draft)
+  }
+  const groups=sources.filter(item=>item.coverage!=='title'&&!saved.has(versions.get(item)))
+    .map(item=>({id:versions.get(item),rank:1,docs:[item]}))
+  const {cards,waiting,aiStatus}=await prepareCards(env,{now,groups,ai})
+  for(const {topic,title,summary,label,brief,signals,links} of cards){
+    const {citation,sentence}=links[0]
+    saved.set(topic,{title,summary,label,brief,signals,citation,sentence})
+  }
+  for(const row of rows){
+    row.items=row.items.flatMap(item=>{
+      const revisionKey=versions.get(item)
+      const draft=saved.get(revisionKey)
+      if(!draft&&item.coverage!=='title'&&!waiting.includes(item))return [] // rejected by the model
+      return [{...link(item),revisionKey,draft}]
+    })
+    if(row.items.some(i=>!i.draft&&i.coverage!=='title')){
+      row.aiProblem=env.LOCAL&&!aiStatus.provider?'Для пересказа добавьте ключ ИИ и повторите проверку':aiStatus.detail
+    }
+  }
+}
+export async function recheck(env,{from,to},now,force=false,load=periodSources,ai){
   const db=env.DB,token=await acquire(db,now,force)
   if(!token)return null
   try{
     const checked=new Date(now).toISOString()
     const results=await load(env,now,{from,to})
     const config=await sourceRules(db)
-    const rows=results.map(({source,state,detail,items})=>{
-      const links=select(items,new Set(),config).map(({title,date,url,approx})=>({title,date,url,approx}))
-      return {source,state,detail,items:links}
-    })
+    const rows=results.map(({source,state,detail,items})=>({
+      source,state,detail,items:select(items,new Set(),config)
+    }))
+    await videosForCheck(env,rows.find(r=>r.source==='YouTube'),now)
+    await describe(env,rows,now,ai)
     await db.batch(rows.map(({source,...body})=>db.prepare('INSERT OR REPLACE INTO source_audits VALUES(?,?,?,?,?,?)')
       .bind(from,to,source,'range',checked,JSON.stringify(body))))
     return {checked,rows:rows.map(row=>({...row,from,to,method:'range',checked}))}

@@ -17,9 +17,6 @@
 .mini:hover{background:#ffffff0d;color:white}
 .badges{flex-wrap:wrap;gap:5px 12px;margin-top:6px}
 .badges>*{font-weight:650;font-size:12px;color:var(--muted)}
-.headlines{padding:13px 18px;margin:0 0 16px}
-.headlines summary{font-weight:700}
-.headlines>small{margin-top:6px}
 .source-drawer .thread{display:block;margin-top:4px;color:#b2c8df}
 .tally{color:#b8b8cd;font:650 13px/1.6 Manrope,Arial;margin-top:12px}
 #content blockquote{padding:5px 12px;border-left:2px solid #665579;color:#d0d0e1;margin:10px 0;overflow-wrap:anywhere}

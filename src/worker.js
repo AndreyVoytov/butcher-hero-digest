@@ -1,13 +1,14 @@
+import {googleSearch} from './google.js'
 import {authorized} from './access.js'
 import {syncStudio} from './owned.js'
 import {enrichArchive} from './briefs.js'
-import {checkProvider,measure} from './quality.js'
 import {scan,analyzeKnownVideo} from './scout.js'
 import {saveRules} from './studio.js'
 import {archivePage} from './evidence.js'
 import {runtime,saveKey,validKeys} from './credentials.js'
 import {journal,recheck,validRange} from './audits.js'
-import {read,run} from './digest.js'
+import {read,run,dayOf} from './digest.js'
+import {rules} from './config.js'
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
 export default {
@@ -34,25 +35,11 @@ export default {
         const issue=await read(env.DB,day)
         return issue?reply(issue):reply({error:'Выпуск не найден'},404)
       }
-      if(url.pathname==='/api/ai-test'&&req.method==='POST'){
-        if(!hasRunToken)return reply({error:'Нет доступа'},403)
-        try{return reply(await checkProvider(env,url.searchParams.get('provider'),url.searchParams.get('model')))}
-        catch(e){
-          const safe=/^(config|format|HTTP \d+(?: · [а-яё ]+)?)$/i.test(e.message)
-          const type=/redirect/i.test(e.message)?'redirect':/illegal invocation/i.test(e.message)?'binding':
-            /fetch|network|connection|DNS|TLS/i.test(e.message)?'network':/token|unexpected|parse/i.test(e.message)?'parse':e.name
-          return reply({ok:false,error:safe?e.message:'Провайдер не ответил',type},502)
-        }
-      }
       if(url.pathname==='/api/briefs'&&req.method==='POST'){
         if(!hasRunToken)return reply({error:'Нет доступа'},403)
         const provider=url.searchParams.get('provider')==='gemini'?'gemini':'cloudflare'
         try{return reply(await enrichArchive(env,Date.now(),provider))}
         catch(e){return reply({error:/^HTTP \d+/.test(e.message)?e.message.slice(0,72):'Ошибка краткой выжимки'},502)}
-      }
-      if(url.pathname==='/api/assess'&&req.method==='POST'){
-        if(!hasRunToken)return reply({error:'Нет доступа'},403)
-        return reply(await measure(env))
       }
       if(url.pathname==='/api/checks'&&req.method==='GET')return reply({...await journal(env.DB),canShareKeys:!!env.KEY_VAULT&&await authorized(req,env,ctx)})
       if(url.pathname==='/api/key'&&req.method==='GET'){
@@ -65,11 +52,27 @@ export default {
         const {status,...result}=await saveKey(req,env)
         return reply(result,status)
       }
-      if(['/api/run','/api/scan','/api/checks'].includes(url.pathname) && req.method==='POST'){
+      if(['/api/run','/api/scan','/api/checks','/api/google-search'].includes(url.pathname) && req.method==='POST'){
         if(req.headers.get('X-Digest')!=='run' || (req.headers.has('Origin') && req.headers.get('Origin')!==url.origin))return reply({error:'Запрос отклонён'},403)
         const force=hasRunToken||env.LOCAL===true
         const input=req.body?await req.json().catch(()=>null):{}
         if(!input||!validKeys(input.keys??{}))return reply({error:'Проверьте ключи и параметры запроса'},400)
+        if(url.pathname==='/api/google-search'){
+          if(!validRange(input,Date.now()))return reply({error:'Проверьте даты периода'},400)
+          const key=input.keys?.gemini||(await runtime(env)).GEMINI_API_KEY
+          if(!key)return reply({error:'Добавьте ключ Gemini в настройках.'},400)
+          if(!input.keys?.gemini&&!env.LOCAL){
+            const usage=await env.DB.prepare('INSERT INTO budget VALUES(?,1) ON CONFLICT(day) DO UPDATE SET calls=calls+1 WHERE calls<? RETURNING calls')
+              .bind('google-search-'+dayOf(Date.now()),rules.maxCalls).first()
+            if(!usage)return reply({error:'Исчерпан дневной лимит поиска с ключом сервиса.'},429)
+          }
+          try{return reply(await googleSearch({key,from:input.from,to:input.to}))}
+          catch(e){
+            const reason=e.message==='no_search'?'Gemini не подтвердил поиск в Google.':e.message==='HTTP 429'?'Исчерпана квота Gemini.':
+              /^HTTP \d+(?: · [а-яё ]+)?$/i.test(e.message)?'Gemini · '+e.message:'Не удалось получить ответ с поиском Google.'
+            return reply({error:reason},502)
+          }
+        }
         env=await runtime(env,input.keys??{})
         if(url.pathname==='/api/checks'){
           const now=Date.now()

@@ -41,9 +41,9 @@ async function read(){
   const ai=list.find(k=>aiNames[k.provider])
   return {temporary,list:list.map(k=>({...k,active:!aiNames[k.provider]||k===ai}))}
 }
-export async function personalKeys(){
+export async function personalKeys(only){
   const output={}
-  for(const k of (await read()).list)if(k.active){
+  for(const k of (await read()).list)if(only?k.provider===only:k.active){
     output[k.provider]=k.value||new TextDecoder().decode(await crypto.subtle.decrypt(cipher(k.provider,k.iv),k.handle,k.sealed))
   }
   return output

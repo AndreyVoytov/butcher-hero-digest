@@ -21,6 +21,7 @@ const patterns={
 }
 export function signalsOf(card){
   if(['studio','retell'].includes(card.kind))return [card.kind]
+  if(card.label==='title')return ['title']
   const text=[card.title,card.summary,...(card.links||[]).flatMap(l=>[l.title,l.excerpt,l.citation])].join(' ')
   const picked=new Set((Array.isArray(card.signals)?card.signals:[]).filter(s=>Object.hasOwn(signals,s)))
   if(!picked.size){

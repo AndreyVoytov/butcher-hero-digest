@@ -1,3 +1,4 @@
+import {webSearch} from './web-search.js'
 import {enrich,videoText,sampleText} from './video.js'
 import {decode} from 'html-entities'
 import {watch,rules} from './config.js'
@@ -10,7 +11,7 @@ const iso = n => new Date(n).toISOString()
 const valid = (v,msg='Изменился формат ответа')=>{if(!v) throw Error(msg);return v}
 const day=86400000
 export async function get(url,headers={}) {
-  const r=await fetch(url,{redirect:Object.keys(headers).some(k=>/authorization|key/i.test(k))?'error':'follow',signal:AbortSignal.timeout(10500),headers:{'user-agent':'BHCommunityDigest/1.0 (independent game digest)','accept-language':'en-US,en;q=0.8',...headers}})
+  const r=await fetch(url,{redirect:Object.keys(headers).some(k=>/authorization|key/i.test(k))?'manual':'follow',signal:AbortSignal.timeout(10500),headers:{'user-agent':'BHCommunityDigest/1.0 (independent game digest)','accept-language':'en-US,en;q=0.8',...headers}})
   if(!r.ok) {r.body?.cancel();throw Error('HTTP '+r.status)}
   const text=await r.text()
   valid(text && text.length<5e6)
@@ -203,13 +204,19 @@ export function feedVideos(xml,include=keep){
     return include(item)?[item]:[]
   })
 }
-async function youtube({env,since,now,note,until}) {
+async function youtube({env,since,now,note,until,range}) {
   if(!env.YOUTUBE_KEY) {
-    const rows=await parts(['Butcher Hero','Hook n Chew RPG'],async q=>
-      ytPublic(await get('https://www.youtube.com/results?hl=en&gl=US&sp=CAISBAgDEAE%3D&search_query='+enc(q)),now),note)
+    // Keep the regular search for recent uploads. For older checks, also
+    // request the interval directly rather than relying on the newest page.
+    const searches=['Butcher Hero','Hook n Chew RPG']
+    if(range&&since<now-6*day)searches.push('Butcher Hero after:'+iso(since-day).slice(0,10)+' before:'+iso(until+day).slice(0,10))
+    const rows=await parts(searches,async q=>
+      ytPublic(await get('https://www.youtube.com/results?hl=en&gl=US&'+(q.includes('after:')?'':'sp=CAISBAgDEAE%3D&')+'search_query='+enc(q)),now),note)
     const hits=[...new Map(rows.filter(i=>keep(i,{profiles:[]}) && Date.parse(i.date)>=since&&Date.parse(i.date)<=until).map(i=>[i.url,i])).values()]
-      .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)
-    return Promise.all(hits.map(async item=>{
+      .sort((a,b)=>b.date.localeCompare(a.date))
+    // Limit watch-page requests, not the number of matching search results.
+    return Promise.all((range?hits:hits.slice(0,6)).map(async (item,index)=>{
+      if(index>=6)return {...item,...videoText(item.text)}
       try {
         const html=await get(item.url+'&hl=en')
         return await enrich(item,html,get)
@@ -251,8 +258,10 @@ async function wiki({since,note,now}){
     return [{url,date:iso(stamp),title:valid(title),author:'Butcher Hero Wiki',scoped:true,kind:'guide',text:sampleText(valid(text)),coverage:'excerpt',updated:true}]
   },note)
 }
-export const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
+export const adapters={'Check-App':checkApp,'Steam':steam,'BH Wiki':wiki,'App Store':apple,'Google News':news,'Веб-поиск':webSearch,'YouTube':youtube,'Reddit':reddit,'X':xSearch}
 export function reason(e){
+  if(e?.cause?.code==='ENOTFOUND')return 'Не удалось найти адрес сайта'
+  if(e instanceof SyntaxError)return 'Изменился формат ответа'
   return e?.name==='TimeoutError'?'Время ожидания истекло':
     /^(HTTP \d+|Нужен |Прямой |Нет |Изменился )/.test(e.message)?e.message.slice(0,80):'Не удалось получить данные'
 }

@@ -1,7 +1,7 @@
 import {aiNames} from '../public/providers.js'
 
 const bindings={gemini:'GEMINI_API_KEY',qwen:'DASHSCOPE_API_KEY',openrouter:'OPENROUTER_API_KEY',openai:'OPENAI_API_KEY',codex:'OPENAI_API_KEY',claude:'ANTHROPIC_API_KEY',
-  x:'X_BEARER_TOKEN',reddit:'REDDIT_TOKEN',youtube:'YOUTUBE_KEY',play:'PLAY_TOKEN'}
+  x:'X_BEARER_TOKEN',reddit:'REDDIT_TOKEN',youtube:'YOUTUBE_KEY',play:'PLAY_TOKEN',tavily:'TAVILY_API_KEY'}
 const bytes=s=>new TextEncoder().encode(s)
 const valid=(id,value)=>Object.hasOwn(bindings,id)&&typeof value==='string'&&/^[!-~]{8,4096}$/.test(value)
 const encode=a=>btoa(String.fromCharCode(...new Uint8Array(a)))
@@ -42,7 +42,7 @@ async function install(env,id,value){
 export async function runtime(base,keys={}){
   const env={...base}
   if(base.KEY_VAULT){
-    const rows=await base.DB.prepare('SELECT * FROM provider_secrets WHERE active=1 OR provider IN (?,?,?,?)').bind('x','reddit','youtube','play').all()
+    const rows=await base.DB.prepare('SELECT * FROM provider_secrets WHERE active=1 OR provider IN (?,?,?,?,?)').bind('x','reddit','youtube','play','tavily').all()
     for(const {provider,sealed} of rows.results){
       const [iv,body]=sealed.split('.')
       const decoded=await crypto.subtle.decrypt(params(provider,decode(iv)),await master(base),decode(body))

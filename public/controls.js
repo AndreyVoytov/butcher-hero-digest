@@ -1,6 +1,6 @@
 import {parseRules} from './studio.js'
 
-const platformGlyph={'App Store':'appStore','Google News':'news',Reddit:'reddit',Telegram:'telegram',Discord:'discord',YouTube:'youtube'}
+const platformGlyph={'Веб-поиск':'web','App Store':'appStore','Google News':'news',Reddit:'reddit',Telegram:'telegram',Discord:'discord',YouTube:'youtube'}
 const platformPath={
   X:'M3 3h5l13 18h-5zM3 21l7.8-9M13.2 10 20 3',
   Rutube:'M4 20V5h10a5 5 0 0 1 0 10H4m9 0 6 5M20 4h.1',
@@ -65,7 +65,7 @@ export function pickList(root,label,icon,esc,change){
     const active=selected.length>0
     const names=selected.map(key=>options[key]||label+': нет')
     const caption=active?(names.length===1?names[0]:label+' · '+names.length):label+': все'
-    open.querySelector('span').textContent=caption
+    open.querySelector('span').textContent=root.id==='types'&&selected.length===1&&selected[0]==='title'?'Заголовки':caption
     open.setAttribute('aria-label',active?label+': '+names.join(', '):caption)
     open.title=open.getAttribute('aria-label')
     open.querySelector('i').innerHTML=active?'':icon('down',15)

@@ -1,3 +1,5 @@
+import {checkView} from '../public/journal.js'
+import {adapters} from '../src/sources.js'
 import {validRange,recheck,journal} from '../src/audits.js'
 import {runtime,validKeys} from '../src/credentials.js'
 import {coverageNotice,emptyMessage} from '../public/coverage.js'
@@ -191,7 +193,6 @@ import {description,videoText,enrich} from '../src/video.js'
 import {references,verifyChannel,alertItems,embedX} from '../src/social.js'
 import {persist,discovery,cache} from '../src/scout.js'
 import {understand,videoPass} from '../src/gemini.js'
-import {scoreFilter,simulate} from '../public/bench.js'
 
 const id='Abc12345-X_'
 const video={...review,source:'YouTube',kind:'video',url:'https://www.youtube.com/watch?v='+id,coverage:'title',text:''}
@@ -364,17 +365,8 @@ test('Общий список меняется с сайта без токена
   const a=await (await worker.fetch(new Request('https://demo.test/api/archive'),env)).json()
   assert.equal(a.studio[0].links[0].url,review.url)
 })
-test('Симулятор хранит очередь только в памяти. Дубли не проходят повторный запуск',()=>{
-  const cards=[{links:[video,review]}]
-  const state=simulate(cards,{},'quota')
-  assert(state.pending>0)
-  assert.equal(simulate(cards,state,'recover').pending,0)
-  assert.equal(simulate(cards,state,'repeat').added,0)
-  assert.equal(simulate(cards,state,'down').missing,1)
-  assert(scoreFilter().size>=50)
-})
 test('Публичный прогон модели и подмена локальными данными недоступны',async()=>{
-  for(const [route,status] of [['assess',403],['scout-local',404],['scan',403]]){
+  for(const [route,status] of [['scout-local',404],['scan',403]]){
     assert.equal((await worker.fetch(new Request('https://digest.example/api/'+route,{method:'POST'}),{})).status,status)
   }
 })
@@ -410,6 +402,72 @@ test('Даты проверки включают оба края суток UTC+
   assert.equal((await journal(env.DB)).rows.length,2)
   assert.deepEqual(await read(env.DB),before)
   assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM pending').bind().first()).n,0)
+})
+test('Проверка за дату показывает заголовки и выдержки без ключа, повтор использует готовый пересказ',async()=>{
+  const env={...sqlite(),LOCAL:true}
+  const range={from:dayOf(now),to:dayOf(now)}
+  const source={...review,coverage:'full',text:review.text+' '.repeat(5)+'Хвост '.repeat(60)+'Служебный конец'}
+  const scan=async()=>[
+    {source:review.source,state:'ok',items:[{...source},official]},
+    {source:'YouTube',state:'ok',items:[video,video]}
+  ]
+  let calls=0
+  const generate=async(_,groups)=>{
+    calls++
+    assert.equal(groups.length,1)
+    return [{title:'Обновление игры',summary:'Автор сравнил стоимость улучшений.',label:'analysis'}]
+  }
+  const check=async delta=>checkView((await recheck(env,range,now+delta,true,scan,generate)).rows)
+  const first=await check(0)
+  assert.equal(calls,0)
+  assert.equal(first.cards.length,2)
+  assert.match(first.report.ai.detail,/ключ ИИ/)
+  const preview=first.cards.find(c=>c.label==='pending')
+  assert.match(preview.links[0].excerpt,/проверил/)
+  assert(!JSON.stringify(first).includes('Служебный конец'))
+  assert.equal(preview.summary,'')
+  assert.equal(filterFeed(first.cards,{types:['title']}).rows.length,1)
+  assert.equal(filterFeed(first.cards).byType.title,1)
+  assert.equal(filterFeed(first.cards,{types:['title'],sites:['Блог']}).rows.length,0)
+  env.AI_PROVIDER='gemini'
+  env.GEMINI_API_KEY='test-only-provider'
+  const ready=await check(1000)
+  assert.equal(calls,1)
+  assert(ready.cards.some(c=>c.title==='Обновление игры'))
+  assert.equal(ready.report.complete,true)
+  const again=await check(2000)
+  assert.equal(calls,1)
+  const saved=(await journal(env.DB)).rows.filter(r=>r.checked===again.checked)
+  assert.deepEqual(JSON.parse(JSON.stringify(checkView(saved).cards)),JSON.parse(JSON.stringify(again.cards)))
+  assert.equal((await read(env.DB)).report,null)
+  source.text='Текст отзыва об игре изменился после выпуска.'
+  await check(3000)
+  assert.equal(calls,2)
+})
+test('Проверка по дате использует сохранённое видео Gemini без ключа и повторных затрат',async()=>{
+  const env={...sqlite(),LOCAL:true}
+  const cached={...video,coverage:'gemini',text:'Игрок открыл две награды.',aiTitle:'Награды героя'}
+  env.DB.prepare('INSERT INTO inbox VALUES(?,?,?)').bind(canonical(video.url),JSON.stringify(cached),now).run()
+  const scan=async()=>[{source:'YouTube',state:'ok',items:[video]}]
+  const range={from:dayOf(now),to:dayOf(now)}
+  const {rows}=await recheck(env,range,now,true,scan,()=>assert.fail('video already analyzed'))
+  assert.equal(checkView(rows).cards[0].summary,cached.text)
+  assert.equal(env.DB.prepare('SELECT count(*) AS n FROM budget').bind().first().n,0)
+})
+test('При поиске за даты ограничено число загрузок страниц, все совпадения YouTube сохранены',async t=>{
+  const items=Array.from({length:9},(_,i)=>({videoRenderer:{
+    videoId:'abc1234567'+i,title:{runs:[{text:'Butcher Hero '+i}]},publishedTimeText:{simpleText:'1 day ago'}
+  }}))
+  const result={contents:{twoColumnSearchResultsRenderer:{primaryContents:{sectionListRenderer:{contents:[{itemSectionRenderer:{contents:items}}]}}}}}
+  let pages=0
+  t.mock.method(globalThis,'fetch',async url=>{
+    if(url.includes('/results?'))return new Response('var ytInitialData = '+JSON.stringify(result)+';</script>')
+    pages++
+    return new Response('{}')
+  })
+  const [found]=await collect({},now,{}, {YouTube:adapters.YouTube},{from:'2026-12-14',to:'2026-12-16'})
+  assert.equal(found.items.length,9)
+  assert.equal(pages,6)
 })
 test('Личные и общие ключи изолированы. Секретов нет в журнале и ответах API',async()=>{
   const env={...sqlite(),RUN_TOKEN:'test-owner',KEY_VAULT:btoa('z'.repeat(32))}

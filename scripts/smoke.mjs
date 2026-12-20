@@ -1,3 +1,4 @@
+import {splitHeadlines} from '../public/studio.js'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
@@ -11,7 +12,7 @@ try{
   if(await local.locator('meta[name=local-worker]').count()){
     await local.waitForSelector('article')
     await local.click('#mode')
-    await local.waitForSelector('#feed .empty h2, #feed .story, #feed .headlines',{timeout:60000})
+    await local.waitForSelector('#feed .empty h2, #feed .story',{timeout:60000})
     assert.equal(await local.getAttribute('#mode','aria-checked'),'false')
     if(await local.locator('#startSettings').isVisible()){
       assert(await local.locator('.filter-area').isHidden())
@@ -35,12 +36,18 @@ try{
       scrollTo(0,y)
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
     },y)
+    const top=await phone.locator('#feed').evaluate(el=>el.getBoundingClientRect().top+scrollY)
     await scroll(490)
     await phone.waitForSelector('#filterPeek')
     for(const y of [450,490,410,482,419]){
       await scroll(y)
       assert(await phone.isVisible('#filterPeek'))
     }
+    assert.equal(await phone.locator('#feed').evaluate(el=>el.getBoundingClientRect().top+scrollY),top)
+    await phone.click('#filterPeek')
+    await phone.waitForSelector('#tools')
+    await scroll(610)
+    await phone.waitForSelector('#filterPeek')
     await scroll(270)
     assert(await phone.isVisible('#tools'))
     await scroll(510)
@@ -89,6 +96,11 @@ try{
       assert(await page.locator('#'+id+'-list').isVisible())
       assert.deepEqual(await selectedValues(id),original)
     }
+    const checkPinned=async()=>{
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+      assert(await page.locator('#filterPeek').isHidden())
+      assert(await page.locator('#tools').isVisible())
+    }
     const feedPosition=()=>page.locator('#feed').evaluate(el=>el.getBoundingClientRect().top+scrollY)
     const checkSources=async(story,min)=>{
       const by=story.locator('.by')
@@ -106,20 +118,24 @@ try{
     assert.equal(await page.locator('.lead').count(),0)
     assert.equal(await page.locator('footer,.series').count(),0)
     const saved=await (await page.request.get(base+'/demo.json')).json()
-    const countDay=day=>saved.find(s=>s.day===day).cards.filter(c=>c.label!=='title').length
+    const countDay=day=>saved.find(s=>s.day===day).cards.length
     const earlier=countDay('2026-12-16')
     const middle=countDay('2026-12-17')+countDay('2026-12-18')
     const latestCount=countDay(saved[0].day)
+    const combined=splitHeadlines(saved.flatMap(i=>i.cards))
+    const totalIssues=combined.cards.length+combined.headlines.length
     assert.equal(await page.locator('article').count(),latestCount)
     const leads=saved[0].cards.filter(c=>c.label==='title')
     if(leads.length){
-      const summary=page.locator('.headlines summary')
-      assert.match(await summary.innerText(),/Только заголовки/)
-      await summary.evaluate(el=>el.click())
-      assert.equal(await page.locator('.headlines li').count(),leads.length)
-      assert.equal(await page.locator('.headlines li a').first().getAttribute('href'),leads[0].links[0].url)
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-      await summary.evaluate(el=>el.click())
+      const titles=page.locator('article[data-signal=title]')
+      assert.equal(await titles.count(),leads.length)
+      assert.equal(await titles.locator('.source-drawer li a').first().getAttribute('href'),leads[0].links[0].url)
+      assert.equal(await titles.locator('.story-body p,.fold').count(),0)
+      await selectType('title')
+      assert.equal(await page.locator('article').count(),leads.length)
+      await page.keyboard.press('Escape')
+      await checkSources(titles.first(),1)
+      await clearFilter('types')
     }
     assert.equal(await page.locator('article [data-act=save], .format, .issue-date, .story-heading time').count(),0)
     assert.equal(await page.locator('article .more').count(),0)
@@ -130,7 +146,7 @@ try{
     }
     const platforms=await page.locator('#platform input[value]').evaluateAll(els=>els.map(e=>e.value))
     assert.equal(platforms.length,await page.locator('#platform input[value]:checked').count())
-    assert.equal(await page.locator('#types input[value]:checked').count(),14)
+    assert.equal(await page.locator('#types input[value]:checked').count(),15)
     assert.equal(await page.locator('#platform-list .option label svg').count(),platforms.length)
     assert(await page.locator('#types input[value=saved]').isChecked())
     assert(!await page.locator('#types input[value=hidden]').isChecked())
@@ -151,15 +167,14 @@ try{
     await page.click('#bolt')
     const top=await feedPosition()
     await page.evaluate(()=>scrollTo(0,440))
-    await page.waitForSelector('#filterPeek')
+    await checkPinned()
     assert(await page.evaluate(()=>document.querySelector('.hero').getBoundingClientRect().top===0))
     assert.equal(await feedPosition(),top)
     await page.evaluate(async()=>{
       scrollTo(0,402)
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
     })
-    assert(await page.locator('#filterPeek').isVisible())
-    await page.click('#filterPeek')
+    await checkPinned()
     assert.equal(await feedPosition(),top)
     await page.click('#types .pick-button')
     await checkUndo('types','studio')
@@ -174,7 +189,7 @@ try{
     await page.keyboard.press('Escape')
     const beforeFold=await feedPosition()
     await page.evaluate(()=>scrollTo(0,440))
-    await page.waitForSelector('#filterPeek')
+    await checkPinned()
     const offsets=await page.evaluate(async()=>{
       const measurements=[]
       for(let i=0;i<22;i++){
@@ -193,7 +208,7 @@ try{
     await page.focus('#date')
     const searchPosition=await feedPosition()
     await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
-    await page.waitForSelector('#filterPeek')
+    await checkPinned()
     assert.equal(await feedPosition(),searchPosition)
     assert(await page.evaluate(()=>Math.abs(scrollY+innerHeight-document.documentElement.scrollHeight)<=1))
     await page.evaluate(()=>scrollTo(0,0))
@@ -205,9 +220,9 @@ try{
     assert.equal(await page.locator('.date-list svg').count(),0)
     await page.click('#allDates')
     await page.waitForSelector('#feed:not([aria-busy]) article')
-    assert.equal(await page.locator('article').count(),earlier+middle+latestCount+(saved[0].additional||[]).length)
+    assert.equal(await page.locator('article').count(),totalIssues+(saved[0].additional||[]).length)
     assert.match(await page.locator('#date').innerText(),/За всё время/)
-    assert.equal(await page.locator('.headlines a[href*="otd0QczLPBM"]').count(),0)
+    assert.equal(await page.locator('article[data-signal=title] a[href*="otd0QczLPBM"]').count(),0)
     assert(await page.locator('article .source-drawer a.thread').count()>0)
     await page.click('#date')
     await page.click('#calendarMode')
@@ -227,7 +242,7 @@ try{
     await page.fill('#query','does-not-match-anything')
     await page.waitForSelector('#results .results-line')
     assert.match(await page.locator('#results').innerText(),/17–18 дек/)
-    assert.equal(await page.locator('#results b').innerText(),'0 тем')
+    assert.equal(await page.locator('#results b').innerText(),'0 карточек')
     assert.equal(await page.locator('[data-act=reset]').count(),0)
     assert.equal(await page.locator('#query').getAttribute('type'),'text')
     await page.click('#searchClose')
@@ -257,7 +272,7 @@ try{
     assert.equal(await page.getAttribute('#date','aria-pressed'),'false')
     await page.reload()
     await page.waitForSelector('#version[aria-pressed=true]')
-    assert.equal(await page.locator('.story').count(),earlier+middle+countDay('2026-12-19'))
+    assert.equal(await page.locator('.story').count(),totalIssues)
     assert((await page.locator('#date').innerText()).includes('12 нояб'))
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     // Hold a response so we can check the pending UI, a competing choice and a failure.
@@ -412,21 +427,7 @@ try{
     await page.waitForSelector('.story')
     assert(await page.locator('.story').count()>1)
     await options()
-    await page.click('#sources')
-    assert(await page.locator('[data-sim=quota]').isVisible())
-    assert.equal(await page.locator('[data-open=sources]').count(),0)
-    await page.click('[data-open="communities"]')
-    await page.waitForSelector('.community')
-    assert(await page.locator('#content a[href*="t.me/viromaxbh111"]').count()>0)
-    await page.screenshot({path:'.local/communities-'+width+'.png'})
-    await page.click('[data-open="quality"]')
-    await page.waitForSelector('#content .metric')
-    assert((await page.locator('#content').innerText()).includes('Верно определён тип'))
-    await page.click('[data-open="lab"]')
-    for(const sim of ['down','quota','recover','repeat','reset']){
-      await page.click('[data-sim="'+sim+'"]')
-      assert(await page.evaluate(()=>document.querySelector('#content').scrollWidth<=document.querySelector('#content').clientWidth+1))
-    }
+    assert.equal(await page.locator('#options .setting-group button').count(),3)
     await page.keyboard.press('Escape')
     await page.goto(base+'/?demo=1&panel=analysis')
     await page.waitForSelector('.unit')
@@ -441,11 +442,17 @@ try{
     await page.keyboard.press('Escape')
     if(width===390||width===1360){
       const latest=saved[0],calls=[]
+      const checks=[{from:'2026-12-17',to:'2026-12-20',checked:'2026-12-20T01:29:48Z',method:'range',source:'Блог',state:'ok',
+        items:[{title:'Butcher Hero',url:'https://example.org/test',date:'2026-12-18T05:00:00Z',coverage:'full',excerpt:'Фрагмент материала об игре'}]}]
       await page.route('**/api/**',async route=>{
         const req=route.request(),path=new URL(req.url()).pathname
-        if(req.method()==='GET')return route.fulfill({json:path.endsWith('/key')?{authorized:true,providers:[{provider:'reddit',active:0}]}:path.endsWith('checks')?{rows:latest.observations,report:latest.report,canShareKeys:true}:latest})
+        if(req.method()==='GET')return route.fulfill({json:path.endsWith('/key')?{authorized:true,providers:[{provider:'reddit',active:0}]}:path.endsWith('checks')?{rows:checks,report:latest.report,canShareKeys:true}:latest})
         calls.push([path,req.postDataJSON()])
-        return route.fulfill({json:path.endsWith('checks')?{rows:latest.observations}:{ok:true}})
+        if(path==='/api/google-search')return route.fulfill({json:{
+          content:[{text:'Проверка ссылки. <b>Текст</b>',annotations:[{url:'https://example.org/guide',title:'Тест',end_index:16}]}],
+          suggestions:['<style>.test{color:#fff}</style><div class="test"><a href="https://www.google.com/search?q=game">Игра</a></div>']
+        }})
+        return route.fulfill({json:path.endsWith('checks')?{rows:checks}:{ok:true}})
       })
       await page.goto(base+'/?live-test=1')
       if(page.url().includes('demo'))await page.goto(base+'/index.html')
@@ -474,16 +481,32 @@ try{
       const cells=page.locator('#calendar button[data-cell]:enabled')
       await cells.first().click()
       await cells.last().click()
+      await page.click('#googleSearch')
+      await page.waitForSelector('.google-answer a')
+      assert.equal(await page.getAttribute('.google-answer a','href'),'https://example.org/guide')
+      assert.equal(await page.locator('.google-answer b').count(),0)
+      const [googlePath,query]=calls.pop()
+      assert.equal(googlePath,'/api/google-search')
+      assert.deepEqual(query.keys,{gemini:'test-only-input'})
+      await page.click('#backToDates')
       await page.click('#applyDates')
-      await page.waitForSelector('.audit-table')
+      await page.waitForSelector('article .original-text')
+      assert.match(await page.innerText('.check-results'),/1 публикация/)
+      assert.equal(await page.locator('dialog[open]').count(),0)
+      await page.click('[data-act=journal]')
+      await page.waitForSelector('.audit-table [data-snapshot]')
       const [path,post]=calls.pop()
       assert.equal(path,'/api/checks')
       assert.equal(post.keys.gemini,'test-only-input')
       assert(post.to>=post.from)
+      assert.equal(query.from,post.from)
+      assert.equal(query.to,post.to)
       assert(!await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes('test-only-input')))
       await page.keyboard.press('Escape')
       assert(await page.locator('#options').isVisible())
       await page.reload()
+      await page.waitForSelector('article .original-text')
+      await page.click('[data-act=exit-check]')
       await page.waitForSelector('article')
       await options()
       await page.click('#addKey')
@@ -518,7 +541,7 @@ try{
       if(await page.locator('#notice').isVisible()){
         assert.match(await page.locator('#notice').innerText(),/Google News|Reddit|X|App Store|Лента не обновлялась/)
         await page.evaluate(()=>scrollTo(0,440))
-        await page.waitForSelector('#filterPeek')
+        await checkPinned()
         assert(await page.locator('#notice').isVisible())
         await page.evaluate(()=>scrollTo(0,0))
         await page.click('#notice .details-link')
