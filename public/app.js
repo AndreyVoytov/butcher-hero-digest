@@ -1,3 +1,4 @@
+import {inlineRefs,videoUrl} from './references.js'
 import {settings,stamp,requestCheck} from './settings.js'
 import {glyphs} from './glyphs.js'
 import {briefOf} from './signals.js'
@@ -10,7 +11,8 @@ const params=new URLSearchParams(location.search)
 let demo=params.has('demo'), data, busy=false, timer, snapshots
 const icons={
  key:'M14 12a5.5 5.5 0 1 0-2-2L3 19v3h4v-3h3v-3zM17 6h.1',
- summary:'M10 4q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8zM19 2v6m-3-3h6',
+ saved:'M6 21V3h12v18l-6-4z',hidden:'M3 3l18 18M9 5.5C14 4 19 7 22 12l-3 4M6 7c-2 1-3 3-4 5 4 6 9 8 14 6M10 10a3 3 0 0 0 4 4',
+ retell:'M4 9V6h15l-3-3m3 3-3 3M20 15v3H5l3 3m-3-3 3-3',
  filter:'M3 5h18l-7 8v6l-4 2v-8z',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  search:'M20 20l-5-5M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0',
  studio:'M3 21h18M5 21V4h10v17M15 9h4v12M8 8h3m-3 4h3m-3 4h3',
@@ -43,7 +45,7 @@ const badge=name=>Object.hasOwn(sources,name)
 function moments(l){
   if(l.coverage==='gemini'&&l.authorChapters?.length)return moments({...l,coverage:'chapters',chapters:l.authorChapters})
   if(!l.chapters?.length)return ''
-  const list=l.chapters.map(m=>l.source==='YouTube'?ext(l.url+'&t='+Number(m.seconds)+'s',esc(m.time))+' '+esc(m.title):esc(m.time+' '+m.title))
+  const list=l.chapters.map(m=>videoUrl(l,m.seconds)?ext(videoUrl(l,m.seconds),esc(m.time))+' '+esc(m.title):esc(m.time+' '+m.title))
   return '<details class="moments"><summary>'+(l.sampled?'Проверенные кадры':l.coverage==='gemini'?'Примерные отметки ИИ':'Главы')+' · '+list.length+'</summary>'+list.map(m=>'<div>'+m+'</div>').join('')+'</details>'
 }
 function opinionLink(l){
@@ -65,21 +67,21 @@ function entry(l){
 }
 function compactSource(l){
   const name=l.title||l.author||'Публикация'
-  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date),l.rechecked&&'Найдено при перепроверке '+date(l.rechecked)].filter(Boolean)
+  const info=[l.source,l.author!==l.source&&l.author!==name&&l.author,(l.approx?'≈ ':'')+date(l.date)].filter(Boolean)
   const title=/^https:\/\//.test(l.url)?'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)
-  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.map(esc).join(' · ')+'</small></div></li>'
+  return '<li>'+badge(l.source)+'<div>'+title+'<small>'+info.map(esc).join(' · ')+'</small>'+opinionLink(l)+moments(l)+
+    (l.original?ext(l.original,'Оригинал студии'):'')+
+    (l.citation||l.excerpt?'<details class="excerpt"><summary>Фрагмент</summary><blockquote>'+esc(l.citation||l.excerpt)+'</blockquote></details>':'')+'</div></li>'
 }
-function linkedSummary(c){
-  const sentences=c.summary.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
-  return sentences.map((sentence,index)=>{
-    const links=c.links.filter(l=>l.citation&&l.sentence===index+1)
-    return esc(sentence)+links.map(l=>' <sup>'+ext(l.url,'['+(c.links.indexOf(l)+1)+']')+'</sup>').join('')
-  }).join(' ')
+function linkedSummary(c,body=c.summary){
+  const sentences=body.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/)
+  const refs=inlineRefs(c,sentences)
+  return sentences.map((sentence,index)=>esc(sentence)+refs[index].map(({url,label,title})=>
+    ' <a class="inline-ref" target="_blank" rel="noopener noreferrer" title="'+esc(title)+'" aria-label="'+esc(label+' · '+title)+'" href="'+esc(url)+'">'+esc(label)+'</a>').join('')).join(' ')
 }
-function card(c,index,{tools,meta,primary,categories,short,read,active}){
+function card(c,index,{tools,meta,primary,short,read,active,bookmark}){
   const l=c.links[0]
-  const names=[primary,...categories.filter(k=>k!==primary)].map(k=>kindLabels[k])
-  const typeName=names.join(' · ')+(['bug','exploit'].includes(primary)?' · Требует проверки':'')
+  const typeName=kindLabels[primary]
   const tip='<button class="kind-mark" aria-label="'+esc(typeName)+'">'+icon(primary,26)+'<span role="tooltip">'+esc(typeName)+'</span></button>'
   const marks=sourceMarks(c.links).map(mark=>mark.more?'<span class="count">+'+mark.more+'</span>':
     badge(mark.name)+(mark.count>1?'<span class="count">'+mark.count+'</span>':'')).join('')
@@ -88,9 +90,10 @@ function card(c,index,{tools,meta,primary,categories,short,read,active}){
   return `<article id="story-${index}" data-kind="${esc(c.kind)}" data-signal="${primary}" tabindex="-1" class="panel story${read?' read':''}${active?' target':''}">
     <div class="story-heading">${tip}
       ${short?'<button class="fold" title="Показать полный текст" aria-expanded="false" aria-controls="body-'+index+'">'+esc(c.title)+'</button>':'<h2>'+esc(c.title)+'</h2>'}
+      ${bookmark}
     </div>
     ${meta?'<div class="badges">'+meta+'</div>':''}
-    ${short&&preview?'<p class="preview">'+esc(preview)+'</p>':''}
+    ${short&&preview?'<p class="preview">'+linkedSummary(c,preview)+'</p>':''}
     <div id="body-${index}" class="story-body${short?' short':''}"${short?' hidden':''}>
       ${c.summary?'<p>'+linkedSummary(c)+'</p>':''}
       ${c.previous?.length?'<details><summary>Ранее в выпуске</summary>'+c.previous.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':''}
@@ -119,35 +122,31 @@ function showNotice(item){
     try{sessionStorage.setItem(item.key,'1')}catch{}
     el.hidden=true
   }
-  if(item.days)el.querySelector('.details-link').onclick=()=>{
-    if(item.days.length===1&&item.days[0].day===data.day)return showSources()
-    modal('Полнота данных',item.days.map(a=>'<details class="unit" data-report="'+a.day+'"><summary>'+long(a.day)+'</summary><div></div></details>').join(''))
-    for(const unit of document.querySelectorAll('[data-report]'))unit.ontoggle=async()=>{
-      if(!unit.open||unit.dataset.ready)return
-      const out=unit.querySelector('div')
-      out.textContent='Загрузка…'
-      try{
-        const report=unit.dataset.report===data.day?data.report:demo?snapshots.find(d=>d.day===unit.dataset.report).report:(await (await fetch('/api/digest?day='+unit.dataset.report)).json()).report
-        out.innerHTML=statusRows(true,report)+(report.ai.detail?'<p>'+esc(report.ai.detail)+'</p>':'')
-        unit.dataset.ready='1'
-      }catch{out.textContent='Не удалось загрузить проверку. Откройте дату ещё раз.'}
+  if(item.days)el.querySelector('.details-link').onclick=async()=>{
+    $('.settings-body').scrollTop=0
+    const section=$('#sidebar')
+    $('#options').showModal()
+    const reveal=()=>{
+      if($('#options').open){
+        section.focus({preventScroll:true})
+        section.scrollIntoView({block:'start'})
+      }
     }
+    reveal()
+    await config.reload()
+    if(document.activeElement===section)reveal()
   }
 }
 function notice(range,global){
   showNotice(data.local?{text:'Нет связи. Локальная копия за '+long(data.day),key:'offline-'+data.day}:coverageNotice(data,range,global,demo?Date.parse(snapshots[0].report.checked):Date.now()))
 }
-function statusRows(full=false,report=data.report,logs=[]){
-  return report.checks.map(s=>{
-    const ok=s.state==='ok',label=ok?'Проверен':s.state==='partial'?'Частично':'Недоступен'
-    const note=s.source==='X'&&s.detail?.includes('ключ')?' · нет ключа X API':!ok&&s.detail?.startsWith('HTTP')?' · '+s.detail.split(' · ')[0]:''
-    const extra=['web','browser','rss','range'].map(method=>logs.find(r=>r.source===s.source&&r.method===method)).filter(Boolean)
-    const details=extra.map(r=>'<small class="audit-note">'+({web:'Веб-проверка',browser:'Браузер',rss:'RSS с ПК',range:'За период'})[r.method]+
-      ' · '+stamp(r.checked)+' · '+({error:'нет доступа',ok:'проверен',partial:'частично'})[r.state]+'</small>').join('')
+function statusRows(checks){
+  return checks.map(s=>{
+    const ok=s.state==='ok',label=ok?'Проверено':s.state==='partial'?'Частично':'Недоступен'
+    const note=s.source==='X'&&s.detail?.includes('ключ')?' · нет ключа X API':!ok&&s.detail?.match(/^HTTP \d+/)?' · '+s.detail.match(/^HTTP \d+/)[0]:''
     return '<div class="check-row"><div>'+badge(s.source)+esc(s.source)+'<span class="'+(ok?'ok':'warn')+'">'+
-      (ok?icon('check',14):'')+label+'</span></div><small class="checked-at">'+stamp(report.checked)+esc(note)+'</small>'+
-      (!ok&&s.lastOk?'<small class="last-ok">Последний успех · '+stamp(s.lastOk)+'</small>':'')+details+
-      (full?'<small>'+esc(s.detail||('Найдено за период · '+s.found))+'</small>':'')+'</div>'
+      (ok?icon('check',14):'')+label+'</span></div><small class="checked-at">'+stamp(s.checked)+esc(note)+'</small>'+
+      (!ok&&s.lastOk?'<small class="last-ok" title="Последняя успешная проверка">'+stamp(s.lastOk)+'</small>':'')+'</div>'
   }).join('')
 }
 const config=settings({demo,esc,ext,icon,long,topics,modal,toast,statusRows,check:refresh})
@@ -158,15 +157,14 @@ function render(demos,initial){
   $('#tools').inert=$('#tools').hidden
   return reader.render(data,demos,initial)
 }
-function modal(title,html){
-  $('#options').close()
+function modal(title,html,keepOptions=false){
+  if(!keepOptions)$('#options').close()
   $('#dialogTitle').textContent=title
   $('#content').innerHTML=html
   $('dialog').showModal()
   $('#content').scrollTop=0
 }
-const show=panels({modal,esc,ext,date,stamp,statusRows,entry,toast})
-function showSources(){return show('sources',data,demo)}
+const show=panels({modal,esc,ext,date,stamp})
 function toast(s){
   $('.toast').textContent=s;$('.toast').hidden=false
   clearTimeout(timer);timer=setTimeout(()=>$('.toast').hidden=true,5500)
@@ -202,6 +200,7 @@ function navigate(day){
     next.searchParams.delete('topic')
     next.searchParams.delete('panel')
     next.searchParams.delete('version')
+    next.searchParams.delete('all')
     next.searchParams.delete('from')
     next.searchParams.delete('to')
     day?next.searchParams.set('day',day):next.searchParams.delete('day')
@@ -215,18 +214,18 @@ function button(){
 }
 async function refresh(range){
   if(demo||busy)return
-  $('#options').close()
+  if(!range)$('#options').close()
   busy=true;button()
   try{
     const step=msg=>{ $('#refresh').innerHTML=icon('refresh')+'<span>Проверяем…</span>'; toast(msg);clearTimeout(timer) }
     if(range){
-      step('Проверяем источники за период…')
+      step('Проверяем источники…')
       const res=await requestCheck('/api/checks',range)
       const result=await res.json()
-      if(!res.ok){toast(result.error);return}
+      if(!res.ok){modal('Проверка за дату','<p>'+esc(result.error)+'</p>',true);return}
       config.append(result.rows)
       $('.toast').hidden=true
-      if(!document.querySelector('dialog[open]'))config.archive(result.rows)
+      if(!$('#mainDialog').open)config.archive(result.rows)
       else toast('Результаты доступны в архиве проверок')
       return
     }
@@ -239,19 +238,20 @@ async function refresh(range){
     if(!res.ok){if(latest)await navigate(null);toast(r.error);return}
     await navigate(null)
     toast((latest?'Проверено каналов · '+latest.verified+'. ':'Поиск каналов пропущен. ')+(r.complete?'Проверка завершена':'Часть данных недоступна.'))
-  }catch{toast('Сбор прерван. Последний выпуск сохранён.')}
+  }catch{if(range&&$('#options').open&&!$('#mainDialog').open)modal('Проверка за дату','<p>Сбор прерван. Последний выпуск сохранён.</p>',true)
+    else toast('Сбор прерван. Последний выпуск сохранён.')}
   finally{busy=false;button()}
 }
 $('#refresh').onclick=()=>refresh()
 $('#settings').innerHTML=icon('gear',21)
 $('#optionsClose').innerHTML=icon('close',22)
-$('#settings').onclick=()=>{$('#options').showModal();config.reload()}
+$('#settings').onclick=()=>{$('#options').showModal();$('.settings-body').scrollTop=0;config.reload()}
 $('#optionsClose').onclick=()=>$('#options').close()
 $('#options').onclick=e=>{if(e.target===$('#options'))$('#options').close()}
 $('#searchToggle').innerHTML=icon('search',19)
 $('#searchClose').innerHTML=icon('close',18)
 $('.logo').onclick=e=>{e.preventDefault();navigate(null)}
-$('#sources').onclick=()=>data&&showSources()
+$('#sources').onclick=()=>data&&show('lab',data,demo)
 $('#close').innerHTML=icon('close',22)
 $('#close').onclick=()=>$('dialog').close()
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
@@ -322,21 +322,53 @@ function foldFilters(fold){
 }
 peek.onclick=()=>{foldFilters(false);$('#searchToggle').focus({preventScroll:true})}
 new ResizeObserver(()=>document.documentElement.style.setProperty('--mast-height',mast.offsetHeight+'px')).observe(mast)
+const touch=matchMedia('(pointer:coarse)')
+const viewport=window.visualViewport
+let minHeight=viewport?.height,maxHeight=minHeight,lastWidth=innerWidth
+// Observe a real change of usable height where possible. Do not treat zoom,
+// keyboard, orientation changes or overscroll bounce as a toolbar gesture.
+function trackBars(){
+  if(!touch.matches||!viewport||viewport.scale!==1||document.querySelector('dialog[open],input:focus,textarea:focus'))return
+  const h=viewport.height
+  if(lastWidth!==innerWidth||Math.abs(h-maxHeight)>165){
+    lastWidth=innerWidth
+    minHeight=maxHeight=h
+    scrollOrigin=scrollY
+    return
+  }
+  minHeight=Math.min(h,minHeight)
+  maxHeight=Math.max(h,maxHeight)
+  if(maxHeight-minHeight<28)return
+  const ratio=(h-minHeight)/(maxHeight-minHeight)
+  if(tools.hidden&&ratio<.2&&scrollOrigin-scrollY>24)foldFilters(false)
+  else if(!tools.hidden&&ratio>.8&&scrollY>80&&scrollY-scrollOrigin>28&&!document.querySelector('.pick-list:not([hidden])'))foldFilters(true)
+}
+viewport?.addEventListener('resize',trackBars,{passive:true})
 window.addEventListener('scroll',()=>{
-  const y=Math.max(0,scrollY)
+  if(document.querySelector('dialog[open]')||viewport&&Math.abs(viewport.scale-1)>.02)return
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight))
+  const phone=touch.matches
+  const up=phone?Math.max(112,Math.min(170,innerHeight*.17)):56
   if(tools.hidden){
     scrollOrigin=Math.max(scrollOrigin,y)
-    if(y<32||scrollOrigin-y>=56)foldFilters(false)
+    if(y<24||scrollOrigin-y>=up)foldFilters(false)
   }else{
     scrollOrigin=Math.min(scrollOrigin,y)
-    if(y>95&&y-scrollOrigin>=56&&!document.querySelector('.pick-list:not([hidden]),dialog[open]')&&document.activeElement!==$('#query'))foldFilters(true)
+    if(y>95&&y-scrollOrigin>=(phone?82:56)&&!document.querySelector('.pick-list:not([hidden])')&&document.activeElement!==$('#query'))foldFilters(true)
   }
+  const focused=document.activeElement?.closest('.kind-mark')
+  if(focused)placeTip(focused)
 },{passive:true})
+function placeTip(target){
+  const mark=target.closest('.kind-mark')
+  if(mark)mark.classList.toggle('below',mark.getBoundingClientRect().top-mast.getBoundingClientRect().bottom<50)
+}
+for(const event of ['focusin','pointerover','pointerdown'])document.addEventListener(event,e=>placeTip(e.target))
 try{
-  await load(params.has('version')||params.has('from')?null:params.get('day'),true)
+  await load(params.has('all')||params.has('version')||params.has('from')?null:params.get('day'),true)
   if(params.get('panel')==='journal'){
     await config.reload()
-    config.archive(undefined,params.get('method')==='browser'?'external':'range')
+    config.archive()
   }else if(params.has('panel'))await show(params.get('panel'),data,demo)
 }catch(e){
   let saved

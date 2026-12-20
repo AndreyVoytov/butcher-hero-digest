@@ -1,3 +1,4 @@
+import {supplement} from './supplement.mjs'
 import {writeFile} from 'node:fs/promises'
 const base=process.env.BASE_URL||'https://butcher-hero-digest.andreyvoytov.workers.dev'
 const resp=await fetch(new URL('/api/digest',base))
@@ -13,6 +14,7 @@ for(const {day} of full.archive.slice(1)){
   if(!r.ok)throw Error(day+' HTTP '+r.status)
   snapshot.push(await r.json())
 }
+supplement(snapshot)
 await writeFile('public/demo.json',JSON.stringify(snapshot,null,2)+'\n')
 console.log(snapshot.map(s=>[s.day,s.cards.length]))
 const lines=['# Hero Pulse · '+full.day,'','Снимок рабочего выпуска. Статусы относятся ко времени проверки.','']

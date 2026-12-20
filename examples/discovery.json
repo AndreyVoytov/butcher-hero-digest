@@ -1,0 +1,182 @@
+{
+  "checked": "2026-12-20T00:02:20.000Z",
+  "method": "browser",
+  "posts": [
+    {
+      "source": "X",
+      "kind": "discussion",
+      "topic": "x-2134284664567464382",
+      "url": "https://x.com/zayngloucester/status/2134284664567464382",
+      "date": "2026-12-19T13:48:11Z",
+      "author": "Zayn Vtuber",
+      "title": "Zayn советует новичкам попробовать Butcher Hero через AppGallery",
+      "summary": "В рекламном посте Zayn с энтузиазмом рассказывает, как просто освоиться в игре. Он предлагает исследовать 17 островов и сражаться в Башне боссов, а новичкам советует присмотреться к стартовому набору New Player Value Pack. Своих результатов прохождения автор не приводит.",
+      "brief": "Zayn считает игру простой для новичков и рекомендует стартовый набор в посте об AppGallery.",
+      "signals": [
+        "store",
+        "praise"
+      ]
+    },
+    {
+      "source": "X",
+      "kind": "discussion",
+      "topic": "x-2133323107347956112",
+      "url": "https://x.com/gimjun480223/status/2133323107347956112",
+      "date": "2026-12-16T22:07:18Z",
+      "author": "kj",
+      "title": "Игрок радуется подарочному коду, но сам код не публикует",
+      "summary": "kj пишет, что ему повезло получить подарочный код для Butcher Hero, и зовёт других попробовать. Ссылка ведёт на сторонний сайт AAYYY. Ни самого кода, ни подтверждения, что игра выдала награду, в посте нет.",
+      "brief": "kj радуется получению кода, но даёт только ссылку на сайт. Активация не подтверждена.",
+      "signals": [
+        "rewards"
+      ]
+    },
+    {
+      "source": "X",
+      "kind": "discussion",
+      "topic": "x-2133908478972629425",
+      "url": "https://x.com/multicast_games/status/2133908478972629425",
+      "date": "2026-12-18T12:53:22Z",
+      "author": "multicast_games",
+      "title": "Multicast предлагает выбрать киноафишу для героя",
+      "summary": "Студия показала два постера с героем игры и предложила проголосовать за один из них. Вариант A отсылает к Doomsday, вариант B — к «Дюне». У поста есть пометка об использовании ИИ.",
+      "brief": "Multicast предлагает проголосовать за одну из двух киноафиш с героем.",
+      "signals": [
+        "other"
+      ]
+    },
+    {
+      "source": "X",
+      "kind": "discussion",
+      "topic": "x-2133248978577760417",
+      "url": "https://x.com/multicast_games/status/2133248978577760417",
+      "date": "2026-12-16T17:12:44Z",
+      "author": "multicast_games",
+      "title": "Четыре духа добрались до Короля вампиров",
+      "summary": "В шуточном посте Multicast предлагает игрокам решить, что делать, когда четыре духа уже добрались до Короля вампиров. Погнаться за ними или продолжать бить босса?",
+      "brief": "Multicast шутит о выборе между погоней за духами и атакой на босса.",
+      "signals": [
+        "other"
+      ]
+    },
+    {
+      "source": "Reddit",
+      "kind": "discussion",
+      "topic": "reddit-1yovsg8",
+      "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovsg8/event_chest_limit/",
+      "date": "2026-12-19T19:35:11Z",
+      "author": "Tosaku_7",
+      "title": "Можно ли копить сундуки после окончания события",
+      "summary": "Tosaku_7 нравится открывать сразу много сундуков. Он заметил, что они остаются после окончания события, и хочет накопить несколько сотен. Игрок опасается, что здесь действует такой же лимит, как у билетов в Башню боссов. В ответах пока обсуждают уровень босса, а не запас сундуков.",
+      "brief": "Игроку нравится открывать сундуки пачками. Он спрашивает, есть ли предел у их запаса.",
+      "signals": [
+        "question"
+      ]
+    },
+    {
+      "source": "Reddit",
+      "kind": "discussion",
+      "topic": "reddit-1yovij5",
+      "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovij5/e_possibile_crescere_di_vip_senza_pagare/",
+      "date": "2026-12-19T19:22:40Z",
+      "author": "Matste0306",
+      "title": "Засчитываются ли покупки за выигранную валюту в VIP",
+      "summary": "Matste0306 ищет способ повысить VIP без реальных трат и спрашивает, подойдут ли покупки за выигранную валюту. Один из участников настроен скептически и отвечает, что честным способом это невозможно. Подтверждения от студии в ветке нет.",
+      "brief": "Игрок хочет повысить VIP без оплаты. В комментариях сомневаются, что это возможно.",
+      "signals": [
+        "question",
+        "store"
+      ]
+    },
+    {
+      "source": "Reddit",
+      "kind": "discussion",
+      "topic": "reddit-1yoz32j",
+      "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yoz32j/three_weeks_in_island_13_medal_unlocked/",
+      "date": "2026-12-19T22:08:38.235Z",
+      "author": "igorauts",
+      "title": "Медаль за 13-й остров за три недели игры",
+      "summary": "igorauts гордится тем, что получил медаль за 13-й остров за 21 день. Он со смехом признаёт, что поспешил с переходом на следующий остров, где едва справляется даже со слабыми врагами. С предыдущим боссом помог быстрый кинжал в пятом слоте — он позволял ударить дважды до отхода и отсрочить лечение босса.",
+      "brief": "Игрок рад медали за 13-й остров за три недели, но шутит, что на 14-й пришёл слишком рано.",
+      "signals": [
+        "progress",
+        "tactics"
+      ]
+    },
+    {
+      "source": "Reddit",
+      "kind": "discussion",
+      "topic": "reddit-1yozfh4",
+      "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/",
+      "date": "2026-12-19T22:25:49.663Z",
+      "author": "Neljas",
+      "title": "Даёт ли закрытый VIP-слот бонус зелёному оружию",
+      "summary": "Neljas иронизирует над монетизацией и сомневается, сработает ли бонус зелёного ножа и молота за пустой слот, если VIP ещё не открыт. В ответах игроки различают пустой и заблокированный слот. По их опыту, бонус даёт только открытая ячейка без предмета.",
+      "brief": "Игроки считают, что закрытый VIP-слот не даёт бонуса зелёному оружию за пустую ячейку.",
+      "signals": [
+        "question",
+        "tactics"
+      ],
+      "replies": [
+        {
+          "author": "Tosaku_7",
+          "date": "2026-12-19T23:02:25.029Z",
+          "title": "Мнение о заблокированных ячейках",
+          "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/comment/19udom46v9z0j/"
+        },
+        {
+          "author": "Hookweave",
+          "date": "2026-12-19T22:38:50.192Z",
+          "title": "Какие слоты дают бонус и когда полезен молот",
+          "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/comment/19udnk940z7gl/"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "kind": "discussion",
+      "topic": "reddit-1yp13kb",
+      "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yp13kb/chaotic_soul/",
+      "date": "2026-12-19T23:50:27.930Z",
+      "author": "Financial-Bed-3023",
+      "title": "Где быстрее получить души хаоса",
+      "summary": "Игрок просит сравнить способы добычи душ хаоса. Ему нужен самый простой или быстрый вариант. Своего маршрута для сравнения в посте он не приводит.",
+      "brief": "Игрок ищет самый быстрый способ добыть души хаоса.",
+      "signals": [
+        "question"
+      ]
+    },
+    {
+      "source": "App Store",
+      "kind": "review",
+      "author": "Link3140",
+      "topic": "ios-map-alpha",
+      "date": "2026-12-05T12:00:00Z",
+      "approx": true,
+      "url": "https://apps.apple.com/us/app/butcher-hero-monster-idle-rpg/id6757722046?see-all=reviews&platform=iphone#:~:text=adjust%20the%20minimap%E2%80%99s%20transparency",
+      "title": "Игрок предлагает настраивать прозрачность мини-карты",
+      "summary": "Link3140 хвалит подбор экипировки, но мини-карта мешает видеть поле боя. Он предлагает добавить в настройки ползунок прозрачности от 0 до 100%.",
+      "brief": "Игроку нравится собирать комплекты, но он просит сделать мини-карту прозрачнее.",
+      "signals": [
+        "idea",
+        "praise"
+      ]
+    },
+    {
+      "source": "Google News",
+      "kind": "article",
+      "author": "GamingonPhone",
+      "topic": "gamingonphone-codes",
+      "date": "2026-10-10T12:00:00Z",
+      "approx": true,
+      "url": "https://gamingonphone.com/guides/butcher-hero-monster-idle-rpg-redeem-codes-and-how-to-use-them/",
+      "title": "В гайде GamingonPhone нет действующих кодов",
+      "summary": "Обозреватель GamingonPhone хвалит игровой процесс и объясняет, чем полезны бесплатные награды. Однако в таблице за 24 сентября вместо активных кодов стоят прочерки TBA. На момент публикации автор не нашёл в игре раздела для их ввода.",
+      "brief": "Автор хвалит игру, но в сентябрьской таблице ни одного рабочего кода.",
+      "signals": [
+        "rewards"
+      ],
+      "passage": "The game doesn’t have a redemption center for you to use the codes"
+    }
+  ]
+}

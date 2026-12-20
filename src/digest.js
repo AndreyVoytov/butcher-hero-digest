@@ -1,4 +1,4 @@
-import {sourceRules,officialCards} from './studio.js'
+import {sourceRules,officialCards,retellCards} from './studio.js'
 import {fetchReleases} from './releases.js'
 import {combineReleases} from '../public/period.js'
 import {appleReleases} from '../public/apple-releases.js'
@@ -104,8 +104,13 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     const queued=(await all(db,'SELECT item FROM pending')).map(s=>JSON.parse(s.item))
     const config=await sourceRules(db)
     const raw=results.flatMap(s=>s.items)
-    const studio=officialCards([...queued,...raw],config)
-    const rows=raw.filter(i=>keep(i,config))
+    const candidates=[...queued,...raw]
+    const originals=await all(db,"SELECT body FROM studio_posts WHERE day>=? AND json_extract(body,'$.kind')='studio' ORDER BY day DESC LIMIT 250",dayOf(now-35*dayMs))
+    const reposts=retellCards(candidates,config,originals.flatMap(r=>JSON.parse(r.body).links))
+    const copies=new Set(reposts.map(c=>canonical(c.links[0].url)))
+    const studio=[...officialCards(candidates,config),...reposts]
+    const independent=i=>!copies.has(canonical(i.url))&&keep(i,config)
+    const rows=raw.filter(independent)
     const prior=new Map((await all(db,'SELECT topic,body FROM cards WHERE day=?',day)).map(c=>[c.topic,JSON.parse(c.body)]))
     for(const c of prior.values())for(const l of c.links)if(l.chapters?.length>=4){
       for(const k of keys(l).filter(k=>k.startsWith('chapters:')))known.add(k)
@@ -136,7 +141,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
         if(l.day!==day)keys(i).forEach(k=>known.delete(k))
       }
     }
-    const docs=select([...queued,...rows],known,config)
+    const docs=select([...queued.filter(independent),...rows],known,config)
     const related=docs.filter(i=>comparison(i))
     const groups=groupsFor(docs.filter(i=>i.coverage!=='title'&&!comparison(i)))
     // A late transcript or detailed chapter list can improve a card already seen.
@@ -174,7 +179,7 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     }
     const checks=results.map(({source,state,detail,items})=>{
       if(state==='ok')push('INSERT OR REPLACE INTO sources VALUES(?,?)',source,date(now))
-      return {source,state,detail,found:items.filter(i=>keep(i,config)).length,lastOk:state==='ok'?date(now):last[source]}
+      return {source,state,detail,found:items.filter(independent).length,lastOk:state==='ok'?date(now):last[source]}
     })
     const budgetDay=(env.TEXT_BUDGET||'')+day
     const quota=await query(db,'SELECT calls FROM budget WHERE day=?',budgetDay).first()

@@ -1,11 +1,11 @@
 import {counts,changes} from './insights.js'
 import {scoreFilter,pairs,simulate} from './bench.js'
 
-const titles={sources:'Проверка источников',communities:'Поиск сообществ',quality:'Качество выжимок',lab:'Проверка сбоев',analysis:'Разбор выпуска'}
-const tabs={sources:'Сбор',communities:'Каналы',quality:'Качество',lab:'Сбои'}
+const titles={communities:'Поиск сообществ',quality:'Качество выжимок',lab:'Проверка сбоев',analysis:'Разбор выпуска'}
+const tabs={lab:'Сбои',quality:'Качество',communities:'Каналы'}
 let simulation, benchmark
 
-export function panels({modal,esc,ext,date,stamp,statusRows,entry,toast}){
+export function panels({modal,esc,ext,date,stamp}){
   const when=s=>s?stamp(s):'ещё не проверено'
   const line=(label,value)=>'<div class="metric"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>'
   const group=(title,html,open=false)=>'<details class="unit" '+(open?'open':'')+'><summary>'+esc(title)+'</summary>'+html+'</details>'
@@ -36,33 +36,6 @@ export function panels({modal,esc,ext,date,stamp,statusRows,entry,toast}){
       (pending.length?group('Ожидают проверки или недоступны · '+pending.length,list(pending,show)):'')+
       (scout.history||[]).map(audit).join('')
   }
-  function sources(data,demo){
-    const ai=data.report.ai,history=data.scout?.history||[],refs=history.flatMap(s=>s.refs||[])
-    const samples=Object.entries(history[0]?.samples||{}).sort()
-    const queries=[...new Set(samples.flatMap(([,q])=>Object.keys(q)))]
-    const auditQueries=queries.map(key=>{
-      const values=samples.filter(([,q])=>key in q).map(([day,q])=>[day,q[key]])
-      const last=values.at(-1)[1]
-      const hits=values.filter(([,v])=>v>0)
-      return line(key,last==null?'Ошибка':last===0&&hits.length?'Был результат, сейчас 0':String(last))+
-        '<small>'+values.slice(-7).map(([d,n])=>date(d)+' · '+(n??'сбой')).join(' / ')+'</small>'
-    }).join('')
-    const video=history[0]?.checks.find(c=>c.source==='Gemini · видео')
-    const rss=history[0]?.checks.find(c=>c.source==='YouTube RSS')
-    const x=new Set(refs.filter(s=>s.platform==='X').map(i=>i.url))
-    const reddit=new Set(refs.filter(s=>s.platform==='Reddit').map(i=>i.url))
-    const leads=data.cards.filter(c=>c.label==='title')
-    return '<p>'+(demo?'Снимок автоматического сбора. Проверка площадок отключена.':'Выпуск за '+date(data.day,{day:'numeric',month:'long',year:'numeric'})+'. Проверка '+stamp(data.report.checked)+'. Каналы студии и повторы исключаются.')+'</p>'+
-      (ai.provider?line('Выжимки публикаций',ai.provider):'')+
-      (video?line('Gemini · видео',video.detail||('За проверку · '+video.found)):'')+
-      (rss?line('YouTube RSS',rss.detail||('Проверено · '+rss.found)):'')+
-      (leads.length?group('Только заголовок · '+leads.length,'<p>Недостаточно материала для выжимки. Проверяем повторно в течение недели.</p>'+leads.flatMap(c=>c.links).map(entry).join('')):'')+
-      (queries.length?group('История запросов · '+queries.length,'<p>Последняя проверка в каждый день за месяц. Число результатов до удаления повторов. Сбой не считается пустым ответом.</p>'+auditQueries):'')+
-      statusRows(true)+'<p>'+esc(ai.detail||'ИИ · '+(demo?'Сохранённые выжимки':'Ошибок обработки нет'))+' · В очереди '+data.report.pending+'</p>'+
-      '<h3>Дополнительный поиск</h3><small>Проверяем ссылки в сторонних материалах. Охват поиска внутри X и Reddit ограничен.</small>'+
-      line('Ссылки на X',x.size)+line('Ссылки на Reddit',reddit.size)+history.map(audit).join('')+
-      '<p>Выпуски по дате находки. Знаком ≈ отмечены приблизительные даты оригиналов. Первый проход охватывает до семи дней.</p>'
-  }
   async function quality(){
     const f=scoreFilter(),pct=v=>(100*v).toLocaleString('ru',{maximumFractionDigits:1})+'%'
     let result='<p>Контрольные примеры размечены отдельно от ленты. Маленькая выборка помогает ловить регрессии.</p>'+
@@ -83,9 +56,9 @@ export function panels({modal,esc,ext,date,stamp,statusRows,entry,toast}){
     simulation=simulate(data.cards,simulation,action||'reset')
     const {source,ready,pending,added,missing}=simulation
     const messages={reset:'Выберите сбой или повторите сбор.',down:source+' недоступен. Пропущено ссылок · '+missing+'. Предыдущий выпуск сохранён.',quota:'Квота ИИ закончилась. Материалы ждут повторной обработки.',repeat:'Повторный запуск. Новых ссылок после сверки · '+added+'.',recover:'Обработка возобновлена. Вернулось ссылок · '+added+'.'}
-    return '<p>Локальная симуляция на ссылках выпуска. Архив и сервер остаются без изменений.</p><div class="buttons">'+
+    return '<p>Симуляция на ссылках открытого выпуска. Проверьте, что произойдёт при сбое, повторном запуске или восстановлении. Запросов к ИИ и записи в базу нет.</p><div class="buttons">'+
       Object.entries({down:'Отключить '+(source||'источник'),quota:'Исчерпать квоту',repeat:'Повторить сбор',recover:'Восстановить',reset:'Сброс'}).map(([k,t])=>'<button data-sim="'+k+'" aria-pressed="'+(k===action)+'">'+esc(t)+'</button>').join('')+
-      '</div><div role="status" class="result"><p>'+esc(messages[simulation.action])+'</p>'+line('Ссылок обработано',ready)+line('Очередь ИИ',pending)+line('Архив',data.archive.length+' вып.')+'</div>'
+      '</div><div role="status" class="result"><p>'+esc(messages[simulation.action])+'</p>'+line('Ссылок после фильтрации',ready+pending+missing)+line('Обработано',ready)+line('Пропущено из-за сбоя',missing)+line('Ждут обработки ИИ',pending)+'</div>'
   }
   function analysis(data){
     const cards=data.cards.filter(c=>c.label!=='title'),links=cards.flatMap(c=>c.links)
@@ -142,7 +115,7 @@ export function panels({modal,esc,ext,date,stamp,statusRows,entry,toast}){
   return async function show(name,data,demo,action){
     if(!Object.hasOwn(titles,name)||!data)return
     const nav=name==='analysis'?'':'<div class="buttons tabs">'+Object.entries(tabs).map(([k,t])=>'<button data-open="'+k+'" aria-pressed="'+(k===name)+'">'+t+'</button>').join('')+'</div>'
-    const body=name==='sources'?sources(data,demo):name==='quality'?await quality():name==='communities'?directory(data):name==='analysis'?analysis(data):lab(data,action)
+    const body=name==='quality'?await quality():name==='communities'?directory(data):name==='analysis'?analysis(data):lab(data,action)
     modal(titles[name],nav+body)
   }
 }

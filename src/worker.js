@@ -54,6 +54,11 @@ export default {
         return reply(await measure(env))
       }
       if(url.pathname==='/api/checks'&&req.method==='GET')return reply({...await journal(env.DB),canShareKeys:!!env.KEY_VAULT&&await authorized(req,env,ctx)})
+      if(url.pathname==='/api/key'&&req.method==='GET'){
+        if(!env.KEY_VAULT||!await authorized(req,env,ctx))return reply({providers:[]})
+        const {results}=await env.DB.prepare('SELECT provider,active FROM provider_secrets ORDER BY provider').bind().all()
+        return reply({providers:results,authorized:true})
+      }
       if(url.pathname==='/api/key'&&req.method==='PUT'){
         if(req.headers.get('Origin')!==url.origin||req.headers.get('X-Digest')!=='settings'||!await authorized(req,env,ctx))return reply({error:'Для общих ключей нужен вход через Cloudflare Access.'},403)
         const {status,...result}=await saveKey(req,env)

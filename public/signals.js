@@ -20,7 +20,7 @@ const patterns={
   progress:/прохо[жд]|побед|побежд|открыл|уровень|рекорд|разблокир|достижени/i
 }
 export function signalsOf(card){
-  if(card.kind==='studio')return ['studio']
+  if(['studio','retell'].includes(card.kind))return [card.kind]
   const text=[card.title,card.summary,...(card.links||[]).flatMap(l=>[l.title,l.excerpt,l.citation])].join(' ')
   const picked=new Set((Array.isArray(card.signals)?card.signals:[]).filter(s=>Object.hasOwn(signals,s)))
   if(!picked.size){

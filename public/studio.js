@@ -3,7 +3,7 @@ import {isOfficial} from './filter.js'
 export {defaults,parseProfiles as parseRules} from './profiles.js'
 
 export const platforms=['App Store','BH Wiki','Check-App','Google News','Reddit','Rutube','Steam','Telegram','X','YouTube']
-export const kindLabels={...signals,summary:'Выжимки',studio:'Наши источники'}
+export const kindLabels={...signals,saved:'Закладки',retell:'Пересказ',studio:'Наши источники',hidden:'Скрытые'}
 function variants(row){
   const titles=row.links.map(l=>l.title||'')
   const sizes=[...new Set(titles.map(t=>t.match(/(\d{3,4})x(\d{3,4})/i)?.slice(1).join('×')).filter(Boolean))]
@@ -15,6 +15,7 @@ function variants(row){
 export function splitSources(cards,config){
   const list=[],groups=new Map()
   for(const c of cards){
+    if(c.kind==='retell'){list.push(c);continue}
     if(c.kind==='studio'){
       if(!c.group){list.push(c);continue}
       const key=c.day+'/'+c.group
@@ -40,8 +41,7 @@ export function splitSources(cards,config){
   return list
 }
 export function fits(c,types,sites){
-  const own=c.kind==='studio'
-  if(own&&!types.includes('studio'))return false
+  if(['studio','retell'].includes(c.kind)&&!types.includes(c.kind))return false
   if(types.length&&!signalsOf(c).some(s=>types.includes(s)))return false
   return !sites.length||c.links.some(l=>sites.includes(l.source))
 }

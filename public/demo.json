@@ -6,7 +6,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -56,7 +56,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 22,
+        "count": 23,
         "failed": [
           {
             "source": "App Store",
@@ -3268,7 +3268,8 @@
               {
                 "seconds": 151,
                 "time": "02:31",
-                "title": "Бой на зелёном острове"
+                "title": "Бой на зелёном острове",
+                "sentence": 1
               },
               {
                 "seconds": 341,
@@ -3278,7 +3279,8 @@
               {
                 "seconds": 375,
                 "time": "06:15",
-                "title": "У каменного круга собрано 2 из 7 самоцветов Титана"
+                "title": "У каменного круга собрано 2 из 7 самоцветов Титана",
+                "sentence": 3
               }
             ],
             "channelId": "UCqshNy7iB-4VHQVBgxt7hMQ",
@@ -3315,7 +3317,9 @@
             "kind": "guide",
             "coverage": "excerpt",
             "updated": true,
-            "used": true
+            "used": true,
+            "passage": "Shop banners that say the first purchase will remove ads are easy to",
+            "sentence": 2
           }
         ],
         "rank": 11,
@@ -3386,7 +3390,8 @@
               {
                 "seconds": 93,
                 "time": "01:33",
-                "title": "Эволюция шлема: «Багровое эхо»"
+                "title": "Эволюция шлема: «Багровое эхо»",
+                "sentence": 1
               },
               {
                 "seconds": 147,
@@ -3416,7 +3421,8 @@
               {
                 "seconds": 538,
                 "time": "08:58",
-                "title": "Вторая попытка и победа"
+                "title": "Вторая попытка и победа",
+                "sentence": 3
               },
               {
                 "seconds": 580,
@@ -3465,7 +3471,8 @@
               {
                 "seconds": 331,
                 "time": "05:31",
-                "title": "Оптимальное использование аксессуаров"
+                "title": "Оптимальное использование аксессуаров",
+                "sentence": 1
               },
               {
                 "seconds": 513,
@@ -3602,7 +3609,8 @@
               {
                 "seconds": 341,
                 "time": "05:41",
-                "title": "Эволюция сета Хранителя рун в божественный класс"
+                "title": "Эволюция сета Хранителя рун в божественный класс",
+                "sentence": 1
               },
               {
                 "seconds": 390,
@@ -3617,7 +3625,8 @@
               {
                 "seconds": 517,
                 "time": "08:37",
-                "title": "Тест сета в Башне боссов (Викинги)"
+                "title": "Тест сета в Башне боссов (Викинги)",
+                "sentence": 2
               },
               {
                 "seconds": 699,
@@ -3693,7 +3702,9 @@
             "kind": "guide",
             "coverage": "excerpt",
             "updated": true,
-            "used": true
+            "used": true,
+            "passage": "Iron Skin: huge +200% armor, but -75% healing from regen, lifesteal, fountain, and",
+            "sentence": 3
           }
         ],
         "rank": 11,
@@ -3897,9 +3908,9 @@
         "topic": "reddit-1yoi108",
         "kind": "discussion",
         "label": "opinion",
-        "title": "Новичок не понимает, какие функции уже доступны",
-        "summary": "В ответ на просьбу новичка о помощи Tosaku_7 перечисляет портал на первом острове, шахту и промокоды. Он считает их недоработанными. Версию игры участники не указали.",
-        "brief": "Игрок называет портал, шахту и ввод промокодов недоработанными. Версия игры неизвестна.",
+        "title": "Почему новичок не может воспользоваться порталом",
+        "summary": "Новичок не понимает, как воспользоваться функциями, которые уже видит в игре. Tosaku_7 разделяет его недоумение и считает портал на первом острове, шахту и ввод промокодов недоработанными.",
+        "brief": "По мнению Tosaku_7, новичка сбивают с толку недоработанные портал, шахта и промокоды.",
         "signals": [
           "complaint",
           "question"
@@ -3944,9 +3955,9 @@
         "topic": "reddit-1yorfcb",
         "kind": "discussion",
         "label": "opinion",
-        "title": "Ускоряется ли восстановление здоровья перед победой",
-        "summary": "Автор ролика заметил, что при низком запасе здоровья противник быстрее лечится. В ответ ему написали, что такое поведение ожидаемо. Как меняется скорость лечения, участники не измеряли.",
-        "brief": "По наблюдению автора, раненый противник лечится быстрее. Другой игрок считает это обычной механикой.",
+        "title": "Игрока озадачило быстрое лечение противника перед победой",
+        "summary": "Jazzlike-District213 заметил, что почти побеждённый противник стал быстрее восстанавливать здоровье, и спросил, нормально ли это. Другой игрок считает такое поведение обычным. Замеров скорости лечения в обсуждении нет.",
+        "brief": "Игрок удивился, как быстро лечится почти побеждённый противник. В ответ его заверили, что это обычно.",
         "signals": [
           "question",
           "balance"
@@ -3991,9 +4002,9 @@
         "topic": "reddit-1yo73qm",
         "kind": "discussion",
         "label": "report",
-        "title": "На Android не применяются сохранённые фильтры",
-        "summary": "Due_Direction6548 сообщает, что выбранные настройки фильтров не применяются уже больше двух месяцев. О том, что на iOS они работают, автор знает только со слов других игроков.",
-        "brief": "Игрок сообщает о сбое пресетов фильтров на Android. На iOS он сам их не проверял.",
+        "title": "Игрок жалуется на сброс фильтров на Android",
+        "summary": "Due_Direction6548 недоволен тем, что сохранённые настройки фильтров на Android не применяются уже больше двух месяцев. Он сравнивает это с отзывами игроков на iOS, у которых те же фильтры работают.",
+        "brief": "Игрок жалуется, что на Android больше двух месяцев не применяются сохранённые настройки фильтров.",
         "signals": [
           "bug",
           "complaint"
@@ -4041,6 +4052,83 @@
         ],
         "rank": 0,
         "previous": []
+      },
+      {
+        "topic": "x-2134284664567464382",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Zayn советует новичкам попробовать Butcher Hero через AppGallery",
+        "summary": "В рекламном посте Zayn с энтузиазмом рассказывает, как просто освоиться в игре. Он предлагает исследовать 17 островов и сражаться в Башне боссов, а новичкам советует присмотреться к стартовому набору New Player Value Pack. Своих результатов прохождения автор не приводит.",
+        "brief": "Zayn считает игру простой для новичков и рекомендует стартовый набор в посте об AppGallery.",
+        "signals": [
+          "store",
+          "praise"
+        ],
+        "links": [
+          {
+            "url": "https://x.com/zayngloucester/status/2134284664567464382",
+            "author": "Zayn Vtuber",
+            "date": "2026-12-19T13:48:11Z",
+            "source": "X",
+            "title": "Zayn советует новичкам попробовать Butcher Hero через AppGallery",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
+      },
+      {
+        "topic": "reddit-1yovsg8",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Можно ли копить сундуки после окончания события",
+        "summary": "Tosaku_7 нравится открывать сразу много сундуков. Он заметил, что они остаются после окончания события, и хочет накопить несколько сотен. Игрок опасается, что здесь действует такой же лимит, как у билетов в Башню боссов. В ответах пока обсуждают уровень босса, а не запас сундуков.",
+        "brief": "Игроку нравится открывать сундуки пачками. Он спрашивает, есть ли предел у их запаса.",
+        "signals": [
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovsg8/event_chest_limit/",
+            "author": "Tosaku_7",
+            "date": "2026-12-19T19:35:11Z",
+            "source": "Reddit",
+            "title": "Можно ли копить сундуки после окончания события",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
+      },
+      {
+        "topic": "reddit-1yovij5",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Засчитываются ли покупки за выигранную валюту в VIP",
+        "summary": "Matste0306 ищет способ повысить VIP без реальных трат и спрашивает, подойдут ли покупки за выигранную валюту. Один из участников настроен скептически и отвечает, что честным способом это невозможно. Подтверждения от студии в ветке нет.",
+        "brief": "Игрок хочет повысить VIP без оплаты. В комментариях сомневаются, что это возможно.",
+        "signals": [
+          "question",
+          "store"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovij5/e_possibile_crescere_di_vip_senza_pagare/",
+            "author": "Matste0306",
+            "date": "2026-12-19T19:22:40Z",
+            "source": "Reddit",
+            "title": "Засчитываются ли покупки за выигранную валюту в VIP",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
       }
     ],
     "report": {
@@ -4933,6 +5021,284 @@
         "state": "error",
         "detail": "Для поиска X нужен вход. Публичный индекс Google по site:x.com не дал совпадений. Полнота неизвестна.",
         "items": []
+      },
+      {
+        "from": "2026-12-19",
+        "to": "2026-12-19",
+        "source": "X",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-12-19T13:48:11Z",
+            "url": "https://x.com/zayngloucester/status/2134284664567464382",
+            "title": "Zayn советует новичкам попробовать Butcher Hero через AppGallery",
+            "summary": "В рекламном посте Zayn с энтузиазмом рассказывает, как просто освоиться в игре. Он предлагает исследовать 17 островов и сражаться в Башне боссов, а новичкам советует присмотреться к стартовому набору New Player Value Pack. Своих результатов прохождения автор не приводит."
+          }
+        ]
+      },
+      {
+        "from": "2026-12-17",
+        "to": "2026-12-17",
+        "source": "X",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-12-16T22:07:18Z",
+            "url": "https://x.com/gimjun480223/status/2133323107347956112",
+            "title": "Игрок радуется подарочному коду, но сам код не публикует",
+            "summary": "kj пишет, что ему повезло получить подарочный код для Butcher Hero, и зовёт других попробовать. Ссылка ведёт на сторонний сайт AAYYY. Ни самого кода, ни подтверждения, что игра выдала награду, в посте нет."
+          }
+        ]
+      },
+      {
+        "from": "2026-12-19",
+        "to": "2026-12-19",
+        "source": "Reddit",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-12-19T19:35:11Z",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovsg8/event_chest_limit/",
+            "title": "Можно ли копить сундуки после окончания события",
+            "summary": "Tosaku_7 нравится открывать сразу много сундуков. Он заметил, что они остаются после окончания события, и хочет накопить несколько сотен. Игрок опасается, что здесь действует такой же лимит, как у билетов в Башню боссов. В ответах пока обсуждают уровень босса, а не запас сундуков."
+          },
+          {
+            "date": "2026-12-19T19:22:40Z",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yovij5/e_possibile_crescere_di_vip_senza_pagare/",
+            "title": "Засчитываются ли покупки за выигранную валюту в VIP",
+            "summary": "Matste0306 ищет способ повысить VIP без реальных трат и спрашивает, подойдут ли покупки за выигранную валюту. Один из участников настроен скептически и отвечает, что честным способом это невозможно. Подтверждения от студии в ветке нет."
+          }
+        ]
+      },
+      {
+        "from": "2026-12-20",
+        "to": "2026-12-20",
+        "source": "Reddit",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-12-19T22:08:38.235Z",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yoz32j/three_weeks_in_island_13_medal_unlocked/",
+            "title": "Медаль за 13-й остров за три недели игры",
+            "summary": "igorauts гордится тем, что получил медаль за 13-й остров за 21 день. Он со смехом признаёт, что поспешил с переходом на следующий остров, где едва справляется даже со слабыми врагами. С предыдущим боссом помог быстрый кинжал в пятом слоте — он позволял ударить дважды до отхода и отсрочить лечение босса."
+          },
+          {
+            "date": "2026-12-19T22:25:49.663Z",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/",
+            "title": "Даёт ли закрытый VIP-слот бонус зелёному оружию",
+            "summary": "Neljas иронизирует над монетизацией и сомневается, сработает ли бонус зелёного ножа и молота за пустой слот, если VIP ещё не открыт. В ответах игроки различают пустой и заблокированный слот. По их опыту, бонус даёт только открытая ячейка без предмета."
+          },
+          {
+            "date": "2026-12-19T23:50:27.930Z",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yp13kb/chaotic_soul/",
+            "title": "Где быстрее получить души хаоса",
+            "summary": "Игрок просит сравнить способы добычи душ хаоса. Ему нужен самый простой или быстрый вариант. Своего маршрута для сравнения в посте он не приводит."
+          }
+        ]
+      },
+      {
+        "from": "2026-12-05",
+        "to": "2026-12-05",
+        "source": "App Store",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-12-05T12:00:00Z",
+            "url": "https://apps.apple.com/us/app/butcher-hero-monster-idle-rpg/id6757722046?see-all=reviews&platform=iphone#:~:text=adjust%20the%20minimap%E2%80%99s%20transparency",
+            "title": "Игрок предлагает настраивать прозрачность мини-карты",
+            "approx": true,
+            "summary": "Link3140 хвалит подбор экипировки, но мини-карта мешает видеть поле боя. Он предлагает добавить в настройки ползунок прозрачности от 0 до 100%."
+          }
+        ]
+      },
+      {
+        "from": "2026-10-10",
+        "to": "2026-10-10",
+        "source": "Google News",
+        "checked": "2026-12-20T00:02:20.000Z",
+        "method": "browser",
+        "state": "partial",
+        "items": [
+          {
+            "date": "2026-10-10T12:00:00Z",
+            "url": "https://gamingonphone.com/guides/butcher-hero-monster-idle-rpg-redeem-codes-and-how-to-use-them/",
+            "title": "В гайде GamingonPhone нет действующих кодов",
+            "approx": true,
+            "summary": "Обозреватель GamingonPhone хвалит игровой процесс и объясняет, чем полезны бесплатные награды. Однако в таблице за 24 сентября вместо активных кодов стоят прочерки TBA. На момент публикации автор не нашёл в игре раздела для их ввода."
+          }
+        ]
+      }
+    ],
+    "additional": [
+      {
+        "topic": "reddit-1yoz32j",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Медаль за 13-й остров за три недели игры",
+        "summary": "igorauts гордится тем, что получил медаль за 13-й остров за 21 день. Он со смехом признаёт, что поспешил с переходом на следующий остров, где едва справляется даже со слабыми врагами. С предыдущим боссом помог быстрый кинжал в пятом слоте — он позволял ударить дважды до отхода и отсрочить лечение босса.",
+        "brief": "Игрок рад медали за 13-й остров за три недели, но шутит, что на 14-й пришёл слишком рано.",
+        "signals": [
+          "progress",
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yoz32j/three_weeks_in_island_13_medal_unlocked/",
+            "author": "igorauts",
+            "date": "2026-12-19T22:08:38.235Z",
+            "source": "Reddit",
+            "title": "Медаль за 13-й остров за три недели игры",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true,
+        "day": "2026-12-20"
+      },
+      {
+        "topic": "reddit-1yozfh4",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Даёт ли закрытый VIP-слот бонус зелёному оружию",
+        "summary": "Neljas иронизирует над монетизацией и сомневается, сработает ли бонус зелёного ножа и молота за пустой слот, если VIP ещё не открыт. В ответах игроки различают пустой и заблокированный слот. По их опыту, бонус даёт только открытая ячейка без предмета.",
+        "brief": "Игроки считают, что закрытый VIP-слот не даёт бонуса зелёному оружию за пустую ячейку.",
+        "signals": [
+          "question",
+          "tactics"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/",
+            "author": "Neljas",
+            "date": "2026-12-19T22:25:49.663Z",
+            "source": "Reddit",
+            "title": "Даёт ли закрытый VIP-слот бонус зелёному оружию",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          },
+          {
+            "author": "Tosaku_7",
+            "date": "2026-12-19T23:02:25.029Z",
+            "title": "Мнение о заблокированных ячейках",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/comment/19udom46v9z0j/",
+            "kind": "discussion",
+            "source": "Reddit",
+            "reply": true,
+            "thread": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          },
+          {
+            "author": "Hookweave",
+            "date": "2026-12-19T22:38:50.192Z",
+            "title": "Какие слоты дают бонус и когда полезен молот",
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/comment/19udnk940z7gl/",
+            "kind": "discussion",
+            "source": "Reddit",
+            "reply": true,
+            "thread": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yozfh4/question_regarding_green_knifehammer/",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true,
+        "day": "2026-12-20"
+      },
+      {
+        "topic": "reddit-1yp13kb",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Где быстрее получить души хаоса",
+        "summary": "Игрок просит сравнить способы добычи душ хаоса. Ему нужен самый простой или быстрый вариант. Своего маршрута для сравнения в посте он не приводит.",
+        "brief": "Игрок ищет самый быстрый способ добыть души хаоса.",
+        "signals": [
+          "question"
+        ],
+        "links": [
+          {
+            "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1yp13kb/chaotic_soul/",
+            "author": "Financial-Bed-3023",
+            "date": "2026-12-19T23:50:27.930Z",
+            "source": "Reddit",
+            "title": "Где быстрее получить души хаоса",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true,
+        "day": "2026-12-20"
+      },
+      {
+        "topic": "ios-map-alpha",
+        "kind": "review",
+        "label": "publication",
+        "title": "Игрок предлагает настраивать прозрачность мини-карты",
+        "summary": "Link3140 хвалит подбор экипировки, но мини-карта мешает видеть поле боя. Он предлагает добавить в настройки ползунок прозрачности от 0 до 100%.",
+        "brief": "Игроку нравится собирать комплекты, но он просит сделать мини-карту прозрачнее.",
+        "signals": [
+          "idea",
+          "praise"
+        ],
+        "links": [
+          {
+            "url": "https://apps.apple.com/us/app/butcher-hero-monster-idle-rpg/id6757722046?see-all=reviews&platform=iphone#:~:text=adjust%20the%20minimap%E2%80%99s%20transparency",
+            "author": "Link3140",
+            "date": "2026-12-05T12:00:00Z",
+            "source": "App Store",
+            "title": "Игрок предлагает настраивать прозрачность мини-карты",
+            "kind": "review",
+            "approx": true,
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true,
+        "day": "2026-12-05"
+      },
+      {
+        "topic": "gamingonphone-codes",
+        "kind": "article",
+        "label": "publication",
+        "title": "В гайде GamingonPhone нет действующих кодов",
+        "summary": "Обозреватель GamingonPhone хвалит игровой процесс и объясняет, чем полезны бесплатные награды. Однако в таблице за 24 сентября вместо активных кодов стоят прочерки TBA. На момент публикации автор не нашёл в игре раздела для их ввода.",
+        "brief": "Автор хвалит игру, но в сентябрьской таблице ни одного рабочего кода.",
+        "signals": [
+          "rewards"
+        ],
+        "links": [
+          {
+            "url": "https://gamingonphone.com/guides/butcher-hero-monster-idle-rpg-redeem-codes-and-how-to-use-them/",
+            "author": "GamingonPhone",
+            "date": "2026-10-10T12:00:00Z",
+            "source": "Google News",
+            "title": "В гайде GamingonPhone нет действующих кодов",
+            "kind": "article",
+            "approx": true,
+            "passage": "The game doesn’t have a redemption center for you to use the codes",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true,
+        "day": "2026-10-10"
       }
     ]
   },
@@ -4943,7 +5309,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -4993,7 +5359,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 22,
+        "count": 23,
         "failed": [
           {
             "source": "App Store",
@@ -6710,6 +7076,31 @@
             "excerpt": "Butcher Hero Idle RPG Games YouTube Shorts gameplay featuring BC Explainer VikingsBoss 001. Watch the mobile game action, key moments, and quick highlights from this clip. Subscribe for more Butcher Hero Idle RPG Games gameplay, walkthrough"
           }
         ]
+      },
+      {
+        "topic": "x-2133908478972629425",
+        "kind": "studio",
+        "label": "studio",
+        "title": "Multicast предлагает выбрать киноафишу для героя",
+        "summary": "Студия показала два постера с героем игры и предложила проголосовать за один из них. Вариант A отсылает к Doomsday, вариант B — к «Дюне». У поста есть пометка об использовании ИИ.",
+        "brief": "Multicast предлагает проголосовать за одну из двух киноафиш с героем.",
+        "signals": [
+          "other"
+        ],
+        "links": [
+          {
+            "url": "https://x.com/multicast_games/status/2133908478972629425",
+            "author": "multicast_games",
+            "date": "2026-12-18T12:53:22Z",
+            "source": "X",
+            "title": "Multicast предлагает выбрать киноафишу для героя",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
       }
     ],
     "releases": [
@@ -8059,7 +8450,8 @@
               {
                 "seconds": 110,
                 "time": "01:50",
-                "title": "Битва с боссом"
+                "title": "Битва с боссом",
+                "sentence": 2
               },
               {
                 "seconds": 331,
@@ -8101,7 +8493,9 @@
             "kind": "guide",
             "coverage": "excerpt",
             "updated": true,
-            "used": true
+            "used": true,
+            "passage": "A weapon’s own on hit, on crit, and on super crit abilities count",
+            "sentence": 2
           }
         ],
         "rank": 11,
@@ -8129,7 +8523,9 @@
             "kind": "guide",
             "coverage": "excerpt",
             "updated": true,
-            "used": true
+            "used": true,
+            "passage": "The Island Knight achievement is the long-term completion goal of Butcher Hero’s island",
+            "sentence": 2
           }
         ],
         "rank": 11,
@@ -8159,7 +8555,8 @@
               {
                 "seconds": 46,
                 "time": "00:46",
-                "title": "Краткий разбор нововведений обновления 2.2"
+                "title": "Краткий разбор нововведений обновления 2.2",
+                "sentence": 1
               },
               {
                 "seconds": 612,
@@ -8174,7 +8571,8 @@
               {
                 "seconds": 1166,
                 "time": "19:26",
-                "title": "Прохождение ивентовых волн и тактика боя"
+                "title": "Прохождение ивентовых волн и тактика боя",
+                "sentence": 2
               },
               {
                 "seconds": 1682,
@@ -8291,7 +8689,8 @@
               {
                 "seconds": 23,
                 "time": "00:23",
-                "title": "Бой с врагами"
+                "title": "Бой с врагами",
+                "sentence": 1
               },
               {
                 "seconds": 37,
@@ -8301,7 +8700,8 @@
               {
                 "seconds": 44,
                 "time": "00:44",
-                "title": "Выбор босса в меню"
+                "title": "Выбор босса в меню",
+                "sentence": 2
               }
             ],
             "channelId": "UCegDy2wnV1FjOM4BBhVCCKA",
@@ -8343,7 +8743,8 @@
               {
                 "seconds": 9,
                 "time": "00:09",
-                "title": "Сражение с ордой големов"
+                "title": "Сражение с ордой големов",
+                "sentence": 2
               },
               {
                 "seconds": 28,
@@ -8353,7 +8754,8 @@
               {
                 "seconds": 41,
                 "time": "00:41",
-                "title": "Получение наград из сундука"
+                "title": "Получение наград из сундука",
+                "sentence": 3
               }
             ],
             "channelId": "UCegDy2wnV1FjOM4BBhVCCKA",
@@ -8777,7 +9179,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -8827,7 +9229,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 22,
+        "count": 23,
         "failed": [
           {
             "source": "App Store",
@@ -11450,8 +11852,8 @@
     ],
     "cards": [
       {
-        "title": "Что дают за 25 тайников и где искать следующий",
-        "summary": "За 25-й тайник Cruz Control получил достижение Archaeologist, новый аватар и божественную душу. Следующий сундук он нашёл на снежном острове в конце зелёной ледяной дорожки, за глыбами льда. В подборке есть и маршрут tuna65 по тайникам пятой локации.",
+        "title": "Cruz Control открыл 25-й тайник и показал секретную награду",
+        "summary": "В ролике о поиске сундуков Cruz Control особенно выделяет 25-й тайник, за который получил достижение Archaeologist, новый аватар и божественную душу. В отдельном видео он показывает путь к 26-му сундуку на снежном острове — по зелёной ледяной дорожке за глыбы льда. В другом гайде tuna65 показывает тайники пятой локации.",
         "label": "analysis",
         "kind": "video",
         "topic": "chests",
@@ -11483,7 +11885,8 @@
               {
                 "seconds": 12,
                 "time": "00:12",
-                "title": "Первый секретный сундук"
+                "title": "Первый секретный сундук",
+                "sentence": 3
               },
               {
                 "seconds": 23,
@@ -11525,7 +11928,8 @@
               {
                 "seconds": 154,
                 "time": "2:34",
-                "title": "Hidden chest 25 (Archaeologist)"
+                "title": "Hidden chest 25 (Archaeologist)",
+                "sentence": 1
               },
               {
                 "seconds": 189,
@@ -11556,12 +11960,13 @@
         ],
         "rank": 14,
         "previous": [],
-        "brief": "За 25-й тайник Cruz Control получил аватар и божественную душу. Следующий он нашёл за глыбами льда.",
+        "brief": "Cruz Control показывает секретную награду за 25 тайников — новый аватар и божественную душу.",
         "signals": [
           "rewards",
           "progress"
         ],
-        "briefRevision": 2
+        "briefRevision": 2,
+        "reviewed": true
       },
       {
         "title": "Как меняется прокачка аксессуаров с двойным опытом",
@@ -11654,7 +12059,8 @@
               {
                 "seconds": 156,
                 "time": "2:36",
-                "title": "The dodge boss"
+                "title": "The dodge boss",
+                "sentence": 1
               },
               {
                 "seconds": 194,
@@ -11669,7 +12075,8 @@
               {
                 "seconds": 423,
                 "time": "7:03",
-                "title": "Dodge boss round 2"
+                "title": "Dodge boss round 2",
+                "sentence": 3
               }
             ],
             "channelId": "UCDqG4DYPhYesoCGCQsXV8Ew",
@@ -11752,8 +12159,8 @@
         "briefRevision": 2
       },
       {
-        "title": "Почему у игрока не сработал ни один из 48 кодов",
-        "summary": "Cruz Control собрал в одном видео 48 попыток активации промокодов, включая K58E, который, по словам зрителей, у них сработал. Сам игрок не получил награду ни разу. Он связывает это с ограничением на число активаций для одного аккаунта.",
+        "title": "Почему у Cruz Control не сработал даже проверенный зрителями код",
+        "summary": "Cruz Control пытается понять, почему зрители получили награду за K58E, а он нет. В ролике он показывает 48 неудачных попыток активировать разные коды. Игрок подозревает, что исчерпал лимит своего аккаунта.",
         "label": "analysis",
         "kind": "video",
         "topic": "post-1p6fjo3c8kuev",
@@ -11800,7 +12207,8 @@
               {
                 "seconds": 78,
                 "time": "1:18",
-                "title": "Batch 6: K58E, BUTCHER777, HOOK2024, HERO888, WELCOME2024, VIP111"
+                "title": "Batch 6: K58E, BUTCHER777, HOOK2024, HERO888, WELCOME2024, VIP111",
+                "sentence": 1
               },
               {
                 "seconds": 99,
@@ -11821,11 +12229,12 @@
         ],
         "rank": 11,
         "previous": [],
-        "brief": "У Cruz Control игра отклонила все 48 кодов. Зрители при этом сообщили об успешной активации K58E.",
+        "brief": "У Cruz Control не сработал даже K58E, который помог зрителям. Он подозревает лимит на своём аккаунте.",
         "signals": [
           "rewards"
         ],
-        "briefRevision": 2
+        "briefRevision": 2,
+        "reviewed": true
       },
       {
         "title": "Десятая локация — заброшенный полярный форпост",
@@ -11881,7 +12290,8 @@
               {
                 "seconds": 18,
                 "time": "00:18",
-                "title": "Успешная атака и уничтожение противника"
+                "title": "Успешная атака и уничтожение противника",
+                "sentence": 2
               },
               {
                 "seconds": 23,
@@ -11933,7 +12343,8 @@
               {
                 "seconds": 30,
                 "time": "00:30",
-                "title": "Завершение этапа и демонстрация достигнутого результата"
+                "title": "Завершение этапа и демонстрация достигнутого результата",
+                "sentence": 1
               }
             ],
             "channelId": "UCyd9iLnH2IIzr24TGBGELjA",
@@ -12032,7 +12443,8 @@
               {
                 "seconds": 11,
                 "time": "00:11",
-                "title": "Первый сундук за шоколадным препятствием"
+                "title": "Первый сундук за шоколадным препятствием",
+                "sentence": 2
               },
               {
                 "seconds": 23,
@@ -12042,7 +12454,8 @@
               {
                 "seconds": 45,
                 "time": "00:45",
-                "title": "Третий сундук в зоне с тематикой Minecraft"
+                "title": "Третий сундук в зоне с тематикой Minecraft",
+                "sentence": 3
               },
               {
                 "seconds": 56,
@@ -12105,12 +12518,14 @@
               {
                 "seconds": 245,
                 "time": "4:05",
-                "title": "Demonic Berserker 1–3"
+                "title": "Demonic Berserker 1–3",
+                "sentence": 1
               },
               {
                 "seconds": 328,
                 "time": "5:28",
-                "title": "Berserker 4 (2 tries)"
+                "title": "Berserker 4 (2 tries)",
+                "sentence": 3
               }
             ],
             "channelId": "UCDqG4DYPhYesoCGCQsXV8Ew",
@@ -12434,6 +12849,31 @@
         ],
         "rank": 0,
         "previous": []
+      },
+      {
+        "topic": "x-2133323107347956112",
+        "kind": "discussion",
+        "label": "publication",
+        "title": "Игрок радуется подарочному коду, но сам код не публикует",
+        "summary": "kj пишет, что ему повезло получить подарочный код для Butcher Hero, и зовёт других попробовать. Ссылка ведёт на сторонний сайт AAYYY. Ни самого кода, ни подтверждения, что игра выдала награду, в посте нет.",
+        "brief": "kj радуется получению кода, но даёт только ссылку на сайт. Активация не подтверждена.",
+        "signals": [
+          "rewards"
+        ],
+        "links": [
+          {
+            "url": "https://x.com/gimjun480223/status/2133323107347956112",
+            "author": "kj",
+            "date": "2026-12-16T22:07:18Z",
+            "source": "X",
+            "title": "Игрок радуется подарочному коду, но сам код не публикует",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
       }
     ],
     "report": {
@@ -12526,7 +12966,7 @@
         "day": "2026-12-19",
         "complete": 0,
         "checked": "2026-12-19T05:00:45.975Z",
-        "count": 19,
+        "count": 22,
         "failed": [
           {
             "source": "App Store",
@@ -12576,7 +13016,7 @@
         "day": "2026-12-17",
         "complete": 0,
         "checked": "2026-12-17T05:00:45.885Z",
-        "count": 22,
+        "count": 23,
         "failed": [
           {
             "source": "App Store",
@@ -14155,6 +14595,31 @@
             "excerpt": "Four spirits just reached Vampire King. Chase them or keep swinging?"
           }
         ]
+      },
+      {
+        "topic": "x-2133248978577760417",
+        "kind": "studio",
+        "label": "studio",
+        "title": "Четыре духа добрались до Короля вампиров",
+        "summary": "В шуточном посте Multicast предлагает игрокам решить, что делать, когда четыре духа уже добрались до Короля вампиров. Погнаться за ними или продолжать бить босса?",
+        "brief": "Multicast шутит о выборе между погоней за духами и атакой на босса.",
+        "signals": [
+          "other"
+        ],
+        "links": [
+          {
+            "url": "https://x.com/multicast_games/status/2133248978577760417",
+            "author": "multicast_games",
+            "date": "2026-12-16T17:12:44Z",
+            "source": "X",
+            "title": "Четыре духа добрались до Короля вампиров",
+            "kind": "discussion",
+            "coverage": "full",
+            "discoveredAt": "2026-12-20T00:02:20.000Z"
+          }
+        ],
+        "rank": 0,
+        "reviewed": true
       }
     ],
     "releases": [
@@ -14436,7 +14901,9 @@
             "kind": "guide",
             "coverage": "excerpt",
             "updated": true,
-            "excerpt": "Crystal Jar is the Mythic accessory free-to-play players chase first in Butcher Hero (Hook’n’Chew RPG / Monster Idle RPG). It stores event golem souls, converts them into Event Cry…"
+            "excerpt": "Crystal Jar is the Mythic accessory free-to-play players chase first in Butcher Hero (Hook’n’Chew RPG / Monster Idle RPG). It stores event golem souls, converts them into Event Cry…",
+            "passage": "Stored souls convert to Event Crystals when the Mythic you want is on",
+            "sentence": 2
           },
           {
             "source": "Check-App",
@@ -14446,7 +14913,9 @@
             "date": "2026-12-14T10:37:57.000Z",
             "kind": "guide",
             "coverage": "article",
-            "approx": false
+            "approx": false,
+            "passage": "Zusätzliche Kristallgolems kannst du mit Gems kaufen. Allerdings erhöht sich der Preis mit",
+            "sentence": 1
           },
           {
             "source": "YouTube",
@@ -14560,7 +15029,8 @@
               {
                 "seconds": 241,
                 "time": "04:01",
-                "title": "Расчёт кристаллов и големов на три кольца"
+                "title": "Расчёт кристаллов и големов на три кольца",
+                "sentence": 1
               },
               {
                 "seconds": 385,
@@ -14575,7 +15045,8 @@
               {
                 "seconds": 596,
                 "time": "09:56",
-                "title": "Получение трёх колец и прокачка до максимума"
+                "title": "Получение трёх колец и прокачка до максимума",
+                "sentence": 2
               },
               {
                 "seconds": 668,
@@ -14921,7 +15392,9 @@
             "kind": "guide",
             "coverage": "article",
             "approx": false,
-            "excerpt": "Fast zehn Millionen Lebenspunkte, heftige Angriffe und eine Regeneration, die mühsam erzielten Schaden innerhalb kurzer Zeit wieder zunichtemacht: Der Shroomvale-Drache auf Insel 8…"
+            "excerpt": "Fast zehn Millionen Lebenspunkte, heftige Angriffe und eine Regeneration, die mühsam erzielten Schaden innerhalb kurzer Zeit wieder zunichtemacht: Der Shroomvale-Drache auf Insel 8…",
+            "passage": "Damit bleibt dir ungefähr eine Sekunde, in der du von der beschleunigten Heilung",
+            "sentence": 2
           },
           {
             "source": "YouTube",
@@ -15083,7 +15556,8 @@
               {
                 "seconds": 679,
                 "time": "11:19",
-                "title": "Башня боссов"
+                "title": "Башня боссов",
+                "sentence": 1
               }
             ],
             "discoveredAt": "2026-12-16T15:06:39.397Z"
@@ -15160,7 +15634,8 @@
               {
                 "seconds": 58,
                 "time": "00:58",
-                "title": "Краб: разбор способностей и билд с токсичным молотом (10 этаж)"
+                "title": "Краб: разбор способностей и билд с токсичным молотом (10 этаж)",
+                "sentence": 2
               },
               {
                 "seconds": 564,
@@ -15190,7 +15665,8 @@
               {
                 "seconds": 2534,
                 "time": "42:14",
-                "title": "Лич: связка токсичного молота и щита эгиды"
+                "title": "Лич: связка токсичного молота и щита эгиды",
+                "sentence": 3
               },
               {
                 "seconds": 2766,
@@ -15273,7 +15749,8 @@
               {
                 "seconds": 55,
                 "time": "00:55",
-                "title": "Магазин снаряжения и экипировки"
+                "title": "Магазин снаряжения и экипировки",
+                "sentence": 3
               },
               {
                 "seconds": 124,
@@ -15312,7 +15789,9 @@
             "date": "2026-12-10T09:36:51.000Z",
             "kind": "guide",
             "coverage": "article",
-            "approx": false
+            "approx": false,
+            "passage": "Mit dem Slime Spawn erhalten selbst schwache Gegner aus den Anfangsgebieten wieder eine",
+            "sentence": 1
           }
         ],
         "rank": 47,
@@ -15338,7 +15817,9 @@
             "date": "2026-12-10T00:00:00.000Z",
             "kind": "guide",
             "coverage": "excerpt",
-            "updated": true
+            "updated": true,
+            "passage": "No. Without the Demonic Forge there is no Geode loop to accelerate. Unlock",
+            "sentence": 2
           }
         ],
         "rank": 46,
@@ -15365,7 +15846,9 @@
             "date": "2026-12-10T00:00:00.000Z",
             "kind": "guide",
             "coverage": "excerpt",
-            "updated": true
+            "updated": true,
+            "passage": "Every Soul Tree purchase grants amulet XP. When the amulet levels, the game",
+            "sentence": 2
           }
         ],
         "rank": 45,
@@ -15608,7 +16091,8 @@
               {
                 "seconds": 16,
                 "time": "00:16",
-                "title": "Маршрут ко второму сундуку через трубы"
+                "title": "Маршрут ко второму сундуку через трубы",
+                "sentence": 2
               },
               {
                 "seconds": 25,
@@ -15618,7 +16102,8 @@
               {
                 "seconds": 38,
                 "time": "00:38",
-                "title": "Путь к заключительному четвёртому сундуку"
+                "title": "Путь к заключительному четвёртому сундуку",
+                "sentence": 3
               }
             ],
             "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
@@ -15760,7 +16245,8 @@
               {
                 "seconds": 144,
                 "time": "02:24",
-                "title": "Облачные сохранения и исправление багов"
+                "title": "Облачные сохранения и исправление багов",
+                "sentence": 1
               },
               {
                 "seconds": 185,
@@ -15790,7 +16276,8 @@
               {
                 "seconds": 508,
                 "time": "08:28",
-                "title": "Битва с боссом и первый талисман (аксессуар)"
+                "title": "Битва с боссом и первый талисман (аксессуар)",
+                "sentence": 2
               },
               {
                 "seconds": 614,
@@ -15839,7 +16326,8 @@
               {
                 "seconds": 12,
                 "time": "00:12",
-                "title": "Первый сундук за рампой"
+                "title": "Первый сундук за рампой",
+                "sentence": 1
               },
               {
                 "seconds": 18,
@@ -15854,7 +16342,8 @@
               {
                 "seconds": 36,
                 "time": "00:36",
-                "title": "Четвертый сундук под палубой"
+                "title": "Четвертый сундук под палубой",
+                "sentence": 2
               }
             ],
             "channelId": "UCqK5a12otDdYMny_vjDY-Qg",
@@ -15906,7 +16395,8 @@
               {
                 "seconds": 141,
                 "time": "02:21",
-                "title": "Нижняя ветка: станы викингов и снижение ярости берсерка"
+                "title": "Нижняя ветка: станы викингов и снижение ярости берсерка",
+                "sentence": 1
               },
               {
                 "seconds": 222,
@@ -16105,7 +16595,8 @@
               {
                 "seconds": 526,
                 "time": "08:46",
-                "title": "Победа над фиолетовым всадником"
+                "title": "Победа над фиолетовым всадником",
+                "sentence": 1
               },
               {
                 "seconds": 622,
@@ -16302,7 +16793,8 @@
               {
                 "seconds": 72,
                 "time": "01:12",
-                "title": "Почему у игроков разный интерфейс (A/B-тест)"
+                "title": "Почему у игроков разный интерфейс (A/B-тест)",
+                "sentence": 1
               },
               {
                 "seconds": 168,
@@ -16322,7 +16814,8 @@
               {
                 "seconds": 479,
                 "time": "07:59",
-                "title": "Сравнение двух систем: какая версия выгоднее"
+                "title": "Сравнение двух систем: какая версия выгоднее",
+                "sentence": 3
               },
               {
                 "seconds": 520,
@@ -16421,7 +16914,8 @@
               {
                 "seconds": 77,
                 "time": "01:17",
-                "title": "Какие характеристики качать первыми (ХП, реген, вампиризм)"
+                "title": "Какие характеристики качать первыми (ХП, реген, вампиризм)",
+                "sentence": 1
               },
               {
                 "seconds": 185,
@@ -16436,7 +16930,8 @@
               {
                 "seconds": 508,
                 "time": "08:28",
-                "title": "Тактика кайта и отхила у фонтана (правило 5 секунд)"
+                "title": "Тактика кайта и отхила у фонтана (правило 5 секунд)",
+                "sentence": 2
               },
               {
                 "seconds": 666,

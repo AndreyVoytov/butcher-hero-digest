@@ -1,7 +1,7 @@
 import {monthGrid,shiftDay,inPeriod,periodText} from './period.js'
 const $=s=>document.querySelector(s)
 
-export function openDates({archive,range,day,modal,icon,long,topics,choose,check=false}){
+export function openDates({archive,range,day,modal,icon,long,topics,choose,check=false,extra=0}){
   const first=check?'1970-01-01':archive.at(-1).day,last=check?day:archive[0].day
   const actual=new Map(archive.map(row=>[row.day,row]))
   const active=range||{from:day,to:day}
@@ -10,12 +10,14 @@ export function openDates({archive,range,day,modal,icon,long,topics,choose,check
   if(from>to||from>last){from='';to=''}
   function list(){
     modal('Выбрать дату','<button id="calendarMode" class="period-switch">'+icon('calendar',17)+'Календарь</button>'+
-      '<div class="date-list">'+archive.map(a=>'<button class="archive-row" aria-pressed="'+inPeriod(a.day,active)+'" data-day="'+a.day+'">'+
+      '<button class="archive-row" id="allDates" aria-pressed="'+!!active.all+'">За всё время<span>'+topics(archive.reduce((total,a)=>total+a.count,extra))+'</span></button>'+
+      '<div class="date-list">'+archive.map(a=>'<button class="archive-row" aria-pressed="'+(!active.all&&inPeriod(a.day,active))+'" data-day="'+a.day+'">'+
       long(a.day)+(a.sample?' · подборка':'')+'<span>'+topics(a.count)+'</span></button>').join('')+'</div>')
+    $('#allDates').onclick=()=>choose({from:first,to:last,all:true})
     $('#calendarMode').onclick=calendar
   }
   function calendar(){
-    if(check)modal('Проверка источников за дату','<div id="calendar"></div><small class="check-caption">Даты публикаций по UTC+4. Проверим доступные ленты и сохраним ссылки в архиве проверок. Выпуски останутся без изменений.</small>')
+    if(check)modal('Проверка за дату','<div id="calendar"></div><small class="check-caption">Даты публикаций по UTC+4. Проверим доступные ленты и сохраним ссылки в архиве проверок. Выпуски останутся без изменений.</small>')
     else modal('Выбрать дату','<button id="listMode" class="period-switch">'+icon('compact',17)+'Список</button><div id="calendar"></div>')
     if(!check)$('#listMode').onclick=list
     $('#calendar').onclick=e=>{

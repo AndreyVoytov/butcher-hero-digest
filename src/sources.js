@@ -103,10 +103,12 @@ export function redditItem(d,thread) {
   const title=d.link_title||d.title||thread?.title||''
   const url='https://www.reddit.com'+d.permalink
   const text=reply?d.body:d.selftext
+  const parent=d.crosspost_parent_list?.[0]
   return {kind:'discussion',title,text:(!text||['[removed]','[deleted]'].includes(text))?'':text,
     author:d.author,handle:d.author,scoped:/^(?:ButcherHero_HooknChew|ButcherHeroOfficial)$/i.test(d.subreddit),url,
     thread:'https://www.reddit.com/comments/'+(reply?d.link_id.slice(3):d.id)+'/',
-    reply,context:thread?.text?.slice(0,480),origin:d.url_overridden_by_dest,
+    reply,context:thread?.text?.slice(0,480),origin:parent?.permalink?'https://www.reddit.com'+parent.permalink:d.url_overridden_by_dest,
+    originalAuthor:parent?.author,
     repost:!!d.crosspost_parent && !text,date:iso(d.created_utc*1000)}
 }
 export async function reddit({env,note,since}) {
@@ -138,7 +140,7 @@ export function tweets(data) {
     const author=users.get(t.author_id)||'i'
     const url='https://x.com/'+author+'/status/'+t.id
     const refs=t.referenced_tweets||[]
-    const parent=posts.get(refs.find(r=>r.type!=='retweeted')?.id)
+    const parent=posts.get((refs.find(r=>r.type==='retweeted')||refs[0])?.id)
     const origin=parent?'https://x.com/'+(users.get(parent.author_id)||'i')+'/status/'+parent.id:''
     return {title:'',author,url,origin,kind:'discussion',text:t.text,context:parent?.text,
       date:iso(t.created_at),thread:'https://x.com/i/status/'+t.conversation_id,reply:t.conversation_id!==t.id,

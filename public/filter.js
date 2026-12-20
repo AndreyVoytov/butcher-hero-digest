@@ -32,12 +32,32 @@ const stripped = s => (s||'').replace(/https?:\/\/\S+|[@#]\S+/g,'').trim()
 export function isOfficial(item,config=rules){
   return matchesProfile(item,config)
 }
+const forwarded=/^\s*(?:rt\s+@|repost\s+from|перепост от)/i
+// A repost needs an identifiable publisher post. Merely mentioning the game,
+// linking a community or adding a substantive opinion is insufficient.
+export function repostSource(item,config=rules){
+  const {title='',text='',origin='',url}=item
+  if(!canonical(url)||isOfficial(item,config)||item.reply&&!item.repost)return ''
+  const body=title+' '+text
+  if(unrelated.test(title)||noise.test(body)||(!item.scoped&&!game.test(body)))return ''
+  if(!item.repost&&!forwarded.test(text)&&!forwarded.test(title)&&words(stripped(text)).length>=42&&words(stripped(text))!==words(stripped(title)))return ''
+  for(const v of [origin,...(body.match(/https?:\/\/\S+/g)||[])]){
+    const id=canonical(v.replace(/[),.!]+$/,''))
+    if(!id)continue
+    const u=new URL(id)
+    const evidence=id===canonical(origin)&&item.originalAuthor?{source:item.source,author:item.originalAuthor}:{}
+    if(!isOfficial({url:id,...evidence},config))continue
+    if(u.pathname==='/'||config.profiles.some(p=>canonical(p.url)===id))continue
+    return id
+  }
+  return ''
+}
 export function keep(item, config=rules) {
-  const {title='',text='',author='',handle='',url,origin='',kind} = item
+  const {title='',text='',url,origin='',kind} = item
   const own=title+' '+text
   if (!canonical(url) || isOfficial(item,config)) return false
   if (unrelated.test(title) || noise.test(own) || (!item.scoped && !game.test(own))) return false
-  if (item.repost || /^\s*(?:rt\s+@|repost\s+from|перепост от)/i.test(text) || /^\s*(?:rt\s+@|repost\s+from|перепост от)/i.test(own)) return false
+  if (item.repost || forwarded.test(text) || forwarded.test(own)) return false
   const citesStudio=officialUrl(origin,config) || (own.match(/https?:\/\/\S+/g)||[]).some(v=>officialUrl(v,config))
   const contribution=words(stripped(text))
   if (citesStudio && (contribution.length<42 || contribution===words(stripped(title)))) return false

@@ -1,11 +1,11 @@
 import {emptyMessage} from './coverage.js'
-import {signalsOf,briefOf,signalNames} from './signals.js'
+import {signalsOf} from './signals.js'
 import {defaults,fits,kindLabels,splitSources,platforms} from './studio.js'
 import {appleReleases} from './apple-releases.js'
 import {periods,combineReleases,validDay,inPeriod,periodText} from './period.js'
 import {openDates} from './calendar.js'
 import {pickList,editSources} from './controls.js'
-import {changes,counts,keyOf,selectLeads,patchDelta,queryPlan} from './insights.js'
+import {changes,counts,keyOf,patchDelta,queryPlan} from './insights.js'
 
 export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entry,card,modal,toast,navigate,notice}){
   const $=s=>document.querySelector(s)
@@ -22,8 +22,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     return [reviews===items?plural(items,{one:'отзыв',few:'отзыва',many:'отзывов'}):articleCount(items),
       authors&&plural(authors,{one:'автор',few:'автора',many:'авторов'}),sites===1?c.links[0].source:plural(sites,{one:'площадка',few:'площадки',many:'площадок'})].filter(Boolean).join(' · ')
   }
-  let highlighted=new Set()
-  let data,issue=[],all,fetching,types=[],rows=[],scope='issue',search='',sites=[],version='',pinned='',historyCards,range,releasePeriods,sources,loadId=0
+  let data,issue=[],additional=[],all,fetching,types=[],rows=[],scope='issue',search='',sites=[],version='',pinned='',historyCards,range,releasePeriods,sources,loadId=0
   const current=()=>new URL(location.href).searchParams.get('topic')
   function link(c){
     const url=new URL('/',location.origin)
@@ -72,12 +71,11 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
   function renderCard(c){
     const index=rows.indexOf(c),m=state(c)
     const tools=button('menu',index,icon('dots',20),'class="mini" title="Действия с карточкой" aria-label="Действия с карточкой"')
-    const meta=(m.read?'<span class="read-flag">'+icon('check',14)+' Прочитано</span>':'')+
-      (m.error?'<span class="change rise">Проверить выжимку</span>':'')+(scope==='hidden'?button('restore',index,'Вернуть'):'')
+    const meta=visible(c)?'':'<span>Скрыто</span>'
+    const bookmark=m.saved?button('save',index,icon('saved',19),'class="bookmark" aria-pressed="true" title="Убрать из закладок" aria-label="Убрать из закладок"'):''
     const categories=signalsOf(c)
-    if(highlighted.has(c))categories.unshift('summary')
     const primary=categories.find(k=>types.includes(k))||categories[0]
-    return card(c,index,{tools,meta,primary,categories,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
+    return card(c,index,{tools,meta,primary,bookmark,short:prefs.short&&keyOf(c)!==pinned,read:m.read,active:keyOf(c)===pinned})
   }
   function jump(topic){
     const index=rows.findIndex(c=>c.topic===topic&&c.day===data.day)
@@ -108,7 +106,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
       el.setAttribute('aria-pressed',String(active))
       el.innerHTML=icon(kind,16)+'<span>'+esc(title)+'</span>'+icon(active?'check':'down',15)
     }
-    picker('#date',!selectedVersion,'calendar',period?periodText(period):global?'Все выпуски':day?long(day):'Дата выпуска')
+    picker('#date',!selectedVersion,'calendar',period?.all?'За всё время':period?periodText(period):global?'За всё время':day?long(day):'Дата выпуска')
     picker('#version',!!selectedVersion,'layers',selectedVersion?'Версия '+selectedVersion:'Версия игры')
     $('#bolt').setAttribute('aria-pressed',String(prefs.short))
     $('#bolt').title=prefs.short?'Показать полные тексты':'Показать краткие тексты'
@@ -147,7 +145,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
       toast('Этот период недоступен. Показан последний выпуск.')
       return
     }
-    if(!initial&&!next.version&&next.from===next.to)return navigate(next.from)
+    if(!initial&&!next.version&&!next.all&&next.from===next.to)return navigate(next.from)
     const token=loadId
     const apply=async signal=>{
       await archive()
@@ -158,7 +156,9 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
       reset(true)
       const url=new URL(location.href)
       for(const key of ['day','topic','panel','version','from','to'])url.searchParams.delete(key)
-      if(version)url.searchParams.set('version',version)
+      url.searchParams.delete('all')
+      if(next.all)url.searchParams.set('all','1')
+      else if(version)url.searchParams.set('version',version)
       else{
         url.searchParams.set('from',range.from)
         url.searchParams.set('to',range.to)
@@ -170,7 +170,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
   $('#date').onclick=()=>{
     if(!data)return
     const {range,day}=selection()
-    openDates({archive:data.archive,range,day,modal,icon,long,topics,choose:choosePeriod})
+    openDates({archive:data.archive,range,day,modal,icon,long,topics,choose:choosePeriod,extra:additional.length})
   }
   $('#version').onclick=()=>{
     if(!data)return
@@ -190,29 +190,28 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     caption()
     const global=range||search||['saved','hidden','review'].includes(scope)
     if(!pending)notice(range,!!global)
-    const pool=splitSources((global&&all?all:issue).filter(c=>inPeriod(c.day,range)),sourceConfig())
+    const includeExtra=additional.length&&(range?.all||!range&&search)
+    const cards=includeExtra&&all?[...all,...additional].sort((a,b)=>b.day.localeCompare(a.day)):global&&all?all:issue
+    const pool=splitSources(cards.filter(c=>range?.all||inPeriod(c.day,range)),sourceConfig())
     const plan=queryPlan(search,pool,data.report)
-    const list=pool.filter(c=>{
-      if(pinned===keyOf(c))return true
-      if(scope==='hidden'?visible(c):scope==='review'?!state(c).error:!visible(c))return false
-      if(scope==='saved'&&!bookmark(c)||scope==='unread'&&state(c).read)return false
-      return plan.match(c)
-    })
+    const list=pool.filter(c=>(!sites.length||c.links.some(l=>sites.includes(l.source)))&&plan.match(c))
     platformPick(sources,sites)
-    const byType=Object.fromEntries(signalNames.map(name=>[name,0]))
-    for(const c of list.filter(c=>fits(c,[],sites)))for(const name of signalsOf(c))byType[name]++
-    const studio=list.filter(c=>c.kind==='studio'&&fits(c,['studio'],sites))
-    const leads=selectLeads(list.filter(c=>fits(c,[],sites)))
-    highlighted=new Set(types.includes('summary')?leads.map(r=>r.item):[])
-    byType.studio=studio.length
-    byType.summary=leads.length
+    const byType=Object.fromEntries(Object.keys(kindLabels).map(name=>[name,0]))
+    for(const c of list){
+      if(!visible(c)){byType.hidden++;continue}
+      if(bookmark(c))byType.saved++
+      for(const name of signalsOf(c))byType[name]++
+    }
     typePick(kindLabels,types,byType)
     if(pending)return
-    $('#density').innerHTML=icon(prefs.short?'expand':'compact',17)+'<span>'+(prefs.short?'Подробный режим':'Компактный режим')+'</span>'
-    $('#density').setAttribute('aria-pressed',String(prefs.short))
-    const regular=list.filter(c=>fits(c,types,sites)||pinned===keyOf(c))
-    rows=[...highlighted,...regular.filter(c=>!highlighted.has(c))]
-    const searchedPeriod=range||(!all?{from:data.day,to:data.day}:{from:data.archive.at(-1).day,to:data.archive[0].day})
+    rows=list.filter(c=>{
+      if(!visible(c))return types.includes('hidden')
+      if(pinned===keyOf(c))return true
+      if(bookmark(c)&&types.includes('saved')&&(!['studio','retell'].includes(c.kind)||types.length===1))return true
+      if(bookmark(c)&&!types.includes('saved')&&Object.keys(kindLabels).every(k=>['studio','retell','saved','hidden'].includes(k)||types.includes(k)))return false
+      return fits(c,types,sites)
+    })
+    const searchedPeriod=includeExtra?{from:cards.at(-1)?.day||data.day,to:cards[0]?.day||data.day}:range||(!all?{from:data.day,to:data.day}:{from:data.archive.at(-1).day,to:data.archive[0].day})
     const context=search?'Поиск за период: '+periodText(searchedPeriod):scope==='saved'?'Закладки':scope==='unread'?'Непрочитанные':scope==='hidden'?'Скрытые':scope==='review'?'Отмеченные ошибки':''
     $('#results').innerHTML=context?'<div class="results-line"><span>'+esc(context)+'</span><b>'+topics(rows.length)+'</b></div>':''
     if(search.includes('?')&&(rows.length||plan.hint)){
@@ -258,16 +257,12 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     clearTimeout(delay)
     delay=setTimeout(refresh,140)
   }
-  $('#density').onclick=$('#bolt').onclick=()=>{if(!data)return;prefs.short=!prefs.short;pinned='';save();paint();$('#options').close()}
+  $('#bolt').onclick=()=>{if(!data)return;prefs.short=!prefs.short;pinned='';save();paint();$('#options').close()}
   function menu(c,id){
     const m=state(c)
     modal('Действия с карточкой','<p>'+esc(c.title)+'</p><div class="reader-actions">'+
       button('save',id,m.saved?'Убрать из закладок':'Добавить в закладки')+
-      button('read',id,m.read?'Отметить непрочитанным':'Отметить прочитанным')+
-      button('share',id,'Скопировать ссылку')+button('proof',id,'Посмотреть материалы')+
-      (visible(c)?button('hide',id,'Скрыть')+button('irrelevant',id,'Нерелевантно'):button('restore',id,'Вернуть в ленту'))+
-      button('error',id,m.error?'Снять отметку об ошибке':'Ошибка выжимки')+
-      (m.error||m.irrelevant?button('export',id,'Скопировать замечание'):'')+
+      (visible(c)?button('hide',id,'Скрыть'):button('restore',id,'Вернуть в ленту'))+
       '</div><small>Отметки и закладки хранятся в этом браузере.</small>')
   }
   async function copy(text){
@@ -378,6 +373,7 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     version='';range=null
     const dated=d=>[...d.cards,...(d.studio||[])].filter(c=>c.label!=='title').map(c=>({...c,day:d.day}))
     issue=dated(data)
+    additional=demos?.[0]?.additional||[]
     historyCards=demos?.filter(d=>!d.sample).flatMap(dated)
     const checkNames=(demos||[data]).flatMap(d=>d.report.checks.map(c=>c.source))
     const available=[...new Set([...platforms,...checkNames,...(data.platforms||[]),...(historyCards||issue).flatMap(c=>c.links.map(l=>l.source))])].sort()
@@ -387,7 +383,8 @@ export function makeReader({demo,badge,esc,ext,date,long,icon,topics,plural,entr
     releasePeriods=periods(releases,data.archive[0].day)
     const params=new URL(location.href).searchParams
     if(initial&&params.has('type'))types=params.getAll('type').filter(t=>Object.hasOwn(kindLabels,t))
-    if(initial&&params.has('version'))await choosePeriod(releasePeriods.find(v=>v.version===params.get('version')),true)
+    if(initial&&params.has('all'))await choosePeriod({from:data.archive.at(-1).day,to:data.archive[0].day,all:true},true)
+    else if(initial&&params.has('version'))await choosePeriod(releasePeriods.find(v=>v.version===params.get('version')),true)
     else if(initial&&params.has('from'))await choosePeriod({from:params.get('from'),to:params.get('to')},true)
     if(initial&&current()&&!range)pinned=data.day+'/'+current()
     if(!pending)paint()

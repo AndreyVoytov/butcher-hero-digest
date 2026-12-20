@@ -1,5 +1,18 @@
 import {parseRules} from './studio.js'
 
+const platformGlyph={'App Store':'appStore','Google News':'news',Reddit:'reddit',Telegram:'telegram',Discord:'discord',YouTube:'youtube'}
+const platformPath={
+  X:'M3 3h5l13 18h-5zM3 21l7.8-9M13.2 10 20 3',
+  Rutube:'M4 20V5h10a5 5 0 0 1 0 10H4m9 0 6 5M20 4h.1',
+  Steam:'M2 12l7 3m-1 4a3.5 3.5 0 1 0-1.5-5m2.8-1.7 3.3-4.2a5 5 0 1 1 5 5l-4.4 3.5M20 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  'BH Wiki':'M4 12a8 8 0 1 1 16 0l-3 4v4H7v-4zM8 11h1m6 0h1m-6 6v3m4-3v3',
+  'Check-App':'M20 13a8.5 8.5 0 1 1-5-9M8 10l4 4 9-10'
+}
+function platformIcon(name,icon){
+  if(Object.hasOwn(platformPath,name))return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+platformPath[name]+'"/></svg>'
+  return icon(Object.hasOwn(platformGlyph,name)?platformGlyph[name]:'link',19)
+}
+
 export function pickList(root,label,icon,esc,change){
   const id=root.id+'-list'
   root.innerHTML='<button class="pick-button" aria-expanded="false" aria-controls="'+id+'"><span></span><i></i></button>'+
@@ -46,7 +59,7 @@ export function pickList(root,label,icon,esc,change){
   }
   let signature=''
   return (options,selected,counts)=>{
-    defaults=Object.keys(options).filter(key=>root.id!=='types'||!['studio','summary'].includes(key))
+    defaults=Object.keys(options).filter(key=>root.id!=='types'||!['studio','retell','hidden'].includes(key))
     selection=[...selected]
     if(prior&&(selected.length!==1||selected[0]!==prior.key||prior.values.some(k=>k!=='none'&&!Object.hasOwn(options,k))))prior=null
     const active=selected.length>0
@@ -62,10 +75,10 @@ export function pickList(root,label,icon,esc,change){
     const next=JSON.stringify(options)
     if(signature!==next){
       signature=next
-      panel.innerHTML='<div><label><input type="checkbox" data-all>'+(root.id==='types'?'Все основные':'Все')+'</label><button data-clear>Сбросить</button></div>'+
-        Object.entries(options).map(([key,name])=>(key==='summary'?'<small>Дополнительно</small>':'')+
-          '<div class="option"><label><input type="checkbox" value="'+esc(key)+'">'+
-          (counts&&Object.hasOwn(counts,key)?icon(key,18):'')+'<span>'+esc(name)+'</span>'+
+      panel.innerHTML='<div><label><input type="checkbox" data-all>'+(root.id==='types'?'Основные':'Все')+'</label><button data-clear>Сбросить</button></div>'+
+        Object.entries(options).map(([key,name])=>(key==='retell'?'<small>Дополнительно</small>':'')+
+          '<div class="option"'+(counts?' data-signal="'+esc(key)+'"':'')+'><label><input type="checkbox" value="'+esc(key)+'">'+
+          (counts?icon(key,18):platformIcon(key,icon))+'<span>'+esc(name)+'</span>'+
           (counts&&Object.hasOwn(counts,key)?'<span class="type-count" data-count="'+esc(key)+'"></span>':'')+'</label>'+
           '<button type="button" data-only="'+esc(key)+'">'+icon('filter',15)+'</button></div>').join('')
     }

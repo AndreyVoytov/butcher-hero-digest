@@ -8,7 +8,7 @@ export const rules = {
 }
 export const watch = {
   reddit: '"Butcher Hero" OR "Hook n Chew" OR "ButcherHero" OR "Butcher Hero Boss Tower" OR "Бутчер Хиро"',
-  x: '("Butcher Hero" OR "ButcherHero" OR "Hook n Chew" OR "Бутчер Хиро" OR ("Crystal Jar" "Gem Ring")) -is:retweet',
+  x: '("Butcher Hero" OR "ButcherHero" OR "Hook n Chew" OR "Бутчер Хиро" OR ("Crystal Jar" "Gem Ring"))',
   news: '"Butcher Hero" OR "ButcherHero" OR "Hook\'n\'Chew" OR "Бутчер Хиро" OR ("Crystal Jar" "Gem Ring")',
   youtube: ['Butcher Hero', 'ButcherHero boss tower', 'Hook n Chew crystal golems', 'Бутчер Хиро'],
 }
