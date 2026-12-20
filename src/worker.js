@@ -68,7 +68,8 @@ export default {
           }
           try{return reply(await googleSearch({key,from:input.from,to:input.to}))}
           catch(e){
-            const reason=e.message==='no_search'?'Gemini не подтвердил поиск в Google.':e.message==='HTTP 429'?'Исчерпана квота Gemini.':
+            const reason=e.message==='billing'?'Для поиска через Gemini нужен биллинг. Резервная модель на этом ключе не ответила.':
+              e.message==='no_search'?'Gemini не подтвердил поиск в Google.':e.message==='HTTP 429'?'Исчерпана квота Gemini.':
               /^HTTP \d+(?: · [а-яё ]+)?$/i.test(e.message)?'Gemini · '+e.message:'Не удалось получить ответ с поиском Google.'
             return reply({error:reason},502)
           }

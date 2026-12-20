@@ -4,6 +4,7 @@ import {webSearch} from '../src/web-search.js'
 import {collect} from '../src/sources.js'
 import {select} from '../src/filter.js'
 import {runtime} from '../src/credentials.js'
+import {googleSearch} from '../src/google.js'
 import worker from '../src/worker.js'
 import {openDatabase} from '../scripts/sqlite.mjs'
 import {checkView} from '../public/journal.js'
@@ -108,4 +109,22 @@ test('Ручной поиск Google сразу работает с ключом
     assert.equal(db.prepare('SELECT count(*) n FROM '+table).bind().first().n,0)
   }
   assert.equal(db.prepare('SELECT calls FROM budget').bind().first().calls,1)
+})
+
+test('При требовании биллинга поиск пробует 2.5 Flash-Lite. Ошибку ключа не повторяет',async()=>{
+  let fail='billing required'
+  const seen=[]
+  const request=async (url,init)=>{
+    const {model}=JSON.parse(init.body)
+    seen.push(model)
+    if(model!=='gemini-2.5-flash-lite')return Response.json({error:{message:fail}},{status:429})
+    return Response.json({steps:[{type:'google_search_result',result:[]},
+      {type:'model_output',content:[{type:'text',text:'Ответ модели'}]}]})
+  }
+  const search=()=>googleSearch({...range,key:'test-only-key',request})
+  assert.equal((await search()).content[0].text,'Ответ модели')
+  assert.deepEqual(seen,['gemini-3.1-flash-lite','gemini-2.5-flash-lite'])
+  fail='API_KEY_INVALID'
+  await assert.rejects(search(),/ключ отклонён/)
+  assert.equal(seen.length,3)
 })

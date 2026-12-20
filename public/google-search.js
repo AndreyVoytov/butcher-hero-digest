@@ -1,5 +1,5 @@
 import {personalKeys,openKeys} from './keys.js'
-import {periodText} from './period.js'
+import {periodText,shiftDay} from './period.js'
 
 function safeLink(url){
   try{
@@ -73,6 +73,16 @@ export async function openSearch({range,back,modal,icon}){
     '<div class="buttons"><button id="backToDates">К датам</button></div>',true)
   const dialog=document.querySelector('#mainDialog')
   const result=dialog.querySelector('#googleResults')
+  const fallback=()=>{
+    const link=document.createElement('a')
+    link.href='https://www.google.com/search?q='+encodeURIComponent('"Butcher Hero" after:'+shiftDay(range.from,-1)+' before:'+shiftDay(range.to,1))
+    link.textContent='Открыть Google за эти даты'
+    link.rel='noopener noreferrer'
+    link.target='_blank'
+    const p=document.createElement('p')
+    p.append(link)
+    result.append(p)
+  }
   const controller=new AbortController()
   dialog.addEventListener('close',()=>{controller.abort();result.replaceChildren()},{once:true})
   dialog.querySelector('#backToDates').onclick=()=>{controller.abort();back()}
@@ -83,6 +93,7 @@ export async function openSearch({range,back,modal,icon}){
     const body=await res.json()
     if(!res.ok){
       result.textContent=body.error||'Ошибка поиска'
+      fallback()
       if(!keys.gemini&&res.status===400){
         const add=document.createElement('button')
         add.textContent='Добавить ключ'
@@ -92,5 +103,5 @@ export async function openSearch({range,back,modal,icon}){
       return
     }
     result.replaceChildren(groundedAnswer(body))
-  }catch{result.textContent='Не удалось показать ответ Google. Попробуйте позже.'}
+  }catch{result.textContent='Не удалось показать ответ Google. Попробуйте позже.';fallback()}
 }
