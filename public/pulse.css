@@ -11,6 +11,10 @@ html{overflow-anchor:none;scroll-padding-top:calc(var(--mast-height) + 10px)}
 button,.pick-list label,summary{-webkit-user-select:none;user-select:none}
 :where(button,input[type=checkbox]):focus:not(:focus-visible){outline:none}
 #mast{--peek-height:42px;position:sticky;top:0;z-index:15;border:0;overflow-anchor:none}
+#mast.no-issue #datebar,#mast.no-issue .filter-area{display:none}
+#mast.no-issue+.wrap{padding-top:16px}
+#mast.no-issue .topline{margin-bottom:0}
+#startSettings{padding:10px 16px;margin:8px auto 0;border-radius:10px;background:var(--accent);color:#192214;font-size:14px}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#171719;box-shadow:inset 0 -1px #ffffff13}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#151518fa 3%,#17171bc9 42%,#12121444 68%,#141416bd 96%),url(cover.webp) center 43%/cover no-repeat;filter:grayscale(1);opacity:.82}
 .banner{padding:10px 0 12px}

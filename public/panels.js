@@ -9,7 +9,7 @@ export function panels({modal,esc,ext,date,stamp}){
   const when=s=>s?stamp(s):'ещё не проверено'
   const line=(label,value)=>'<div class="metric"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>'
   const group=(title,html,open=false)=>'<details class="unit" '+(open?'open':'')+'><summary>'+esc(title)+'</summary>'+html+'</details>'
-  const audit=s=>group('Cloudflare · '+when(s.checked),
+  const audit=s=>group('Проверка · '+when(s.checked),
     s.checks.map(c=>line(c.source,c.state==='ok'?'✓ '+c.found:c.detail)+(c.retryAt?'<small>Повтор после '+when(c.retryAt)+'</small>':'')).join(''))
   const list=(items,format)=>items.map(format).join('')
   function directory(data){

@@ -30,7 +30,7 @@ export async function read(db,day) {
   }
   const latest=archive[0]?.day
   day ||=latest
-  if(!day)return {archive,cards:[],report:null}
+  if(!day)return {archive,cards:[],report:null,sourceRules:await sourceRules(db)}
   const issue=await query(db,'SELECT * FROM issues WHERE day=?',day).first()
   if(!issue)return null
   const cards=(await all(db,'SELECT body FROM cards WHERE day=?',day)).map(r=>JSON.parse(r.body))
@@ -271,12 +271,15 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
     const quota=await query(db,'SELECT calls FROM budget WHERE day=?',budgetDay).first()
     let calls=quota?.calls||0
     const aiStatus={state:'ok',processed:0,detail:'',videos:0}
-    try{
-      const {name,model}=engine(env)
-      Object.assign(aiStatus,{provider:name,model})
-    }catch(e){
-      aiStatus.state='error'
-      aiStatus.detail=failure(e)
+    const localWithoutModel=env.LOCAL===true&&(!env.AI_PROVIDER||env.AI_PROVIDER==='cloudflare')
+    if(!localWithoutModel){
+      try{
+        const {name,model}=engine(env)
+        Object.assign(aiStatus,{provider:name,model})
+      }catch(e){
+        aiStatus.state='error'
+        aiStatus.detail=failure(e)
+      }
     }
     // A single verified video already includes Russian editorial text. Publish it even
     // when the independent text quota is exhausted. Mixed topics still need synthesis.
@@ -295,6 +298,12 @@ export async function run(env,{now=Date.now(),force=false,load=collect,ai=summar
       accepted.push(v)
       saveCard(card)
       aiStatus.videos++
+    }
+    if(localWithoutModel&&remaining.length){
+      aiStatus.state='error'
+      waiting.push(...remaining.flatMap(group=>group.docs))
+      aiStatus.detail='В очереди на пересказ — '+waiting.length+'. Добавьте ключ ИИ в настройках и повторите проверку'
+      remaining.length=0
     }
     const step=queued.length&&remaining.length<=4?1:3
     for(let offset=0;offset<remaining.length;offset+=step){

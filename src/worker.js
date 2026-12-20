@@ -67,7 +67,7 @@ export default {
       }
       if(['/api/run','/api/scan','/api/checks'].includes(url.pathname) && req.method==='POST'){
         if(req.headers.get('X-Digest')!=='run' || (req.headers.has('Origin') && req.headers.get('Origin')!==url.origin))return reply({error:'Запрос отклонён'},403)
-        const force=hasRunToken
+        const force=hasRunToken||env.LOCAL===true
         const input=req.body?await req.json().catch(()=>null):{}
         if(!input||!validKeys(input.keys??{}))return reply({error:'Проверьте ключи и параметры запроса'},400)
         env=await runtime(env,input.keys??{})
@@ -75,10 +75,10 @@ export default {
           const now=Date.now()
           if(!validRange(input,now))return reply({error:'Проверьте даты периода'},400)
           const result=await recheck(env,input,now,force)
-          return result?reply(result):reply({error:'Сбор уже идёт или был запущен менее 15 минут назад.'},429)
+          return result?reply(result):reply({error:force?'Сбор уже идёт.':'Сбор уже идёт или был запущен менее 15 минут назад.'},429)
         }
         if(url.pathname==='/api/scan'&&url.searchParams.has('video')){
-          if(!force)return reply({error:'Нет доступа'},403)
+          if(!hasRunToken)return reply({error:'Нет доступа'},403)
           const value=await analyzeKnownVideo(env,url.searchParams.get('video'))
           return value?reply(value):reply({error:'Видео не найдено в недавних публикациях'},404)
         }
@@ -92,7 +92,7 @@ export default {
         }
         const result=await run(env,{force})
         if(result)await syncStudio(env).catch(()=>console.warn('studio update skipped'))
-        return result?reply(result):reply({error:'Сбор уже идёт или недавно завершён. Повторный запуск доступен раз в 15 минут.'},429)
+        return result?reply(result):reply({error:force?'Сбор уже идёт.':'Сбор уже идёт или недавно завершён. Повторный запуск доступен раз в 15 минут.'},429)
       }
       if(url.pathname.startsWith('/api/'))return reply({error:'Нет такого маршрута'},404)
       return env.ASSETS.fetch(req)

@@ -6,6 +6,27 @@ const base=process.env.BASE_URL||process.env.DEMO_URL||'http://127.0.0.1:4173'
 await mkdir('.local',{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||undefined})
 try{
+  const local=await browser.newPage({viewport:{width:390,height:844}})
+  await local.goto(base+'/?demo=1')
+  if(await local.locator('meta[name=local-worker]').count()){
+    await local.waitForSelector('article')
+    await local.click('#mode')
+    await local.waitForSelector('#feed .empty h2, #feed .story, #feed .headlines',{timeout:60000})
+    assert.equal(await local.getAttribute('#mode','aria-checked'),'false')
+    if(await local.locator('#startSettings').isVisible()){
+      assert(await local.locator('.filter-area').isHidden())
+      await local.click('#startSettings')
+    }else await local.click('#settings')
+    assert(await local.locator('#refresh').isVisible())
+    await local.click('#addKey')
+    await local.waitForSelector('#keyForm button[type=submit]:enabled')
+    await local.keyboard.press('Escape')
+    await local.keyboard.press('Escape')
+    await local.click('#mode')
+    await local.waitForSelector('article')
+    assert.equal(await local.getAttribute('#mode','aria-checked'),'true')
+  }
+  await local.close()
   for(const width of [390,412]){
     const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width,height:844}})
     await phone.goto(base+'/?demo=1')

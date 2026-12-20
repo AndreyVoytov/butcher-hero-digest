@@ -3,7 +3,7 @@ import {runtime,validKeys} from '../src/credentials.js'
 import {coverageNotice,emptyMessage} from '../public/coverage.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {DatabaseSync} from 'node:sqlite'
+import {openDatabase} from '../scripts/sqlite.mjs'
 import {readFileSync} from 'node:fs'
 import {keep,select,keys,canonical} from '../src/filter.js'
 import {tweets,steamPosts,collect,feedVideos} from '../src/sources.js'
@@ -18,18 +18,7 @@ const when=new Date(now).toISOString()
 const review={title:'Butcher Hero — обновление 2.2',author:'RPG Desk',kind:'article',date:when,source:'Блог',url:'https://review.example/patch',text:'Я проверил награду за новый квест на двух островах и сравнил стоимость улучшений до и после патча.'}
 const origin='https://www.multicastgames.com/news/patch'
 const official={...review,url:origin,author:'Multicast Games',text:'Вышло обновление 2.2.'}
-function sqlite(){
-  const db=new DatabaseSync(':memory:')
-  db.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'))
-  db.exec(readFileSync(new URL('../migrations/0002.sql',import.meta.url),'utf8'))
-  db.exec(readFileSync(new URL('../migrations/0003.sql',import.meta.url),'utf8'))
-  db.exec(readFileSync(new URL('../migrations/0004.sql',import.meta.url),'utf8'))
-  return {DB:{
-    prepare(sql){return {bind(...args){const stmt=db.prepare(sql)
-      return {first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>stmt.run(...args)}}}},
-    batch(batch){db.exec('BEGIN');try{batch.forEach(s=>s.run());db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}
-  }}
-}
+const sqlite=()=>({DB:openDatabase(':memory:')})
 const load=(...items)=>async()=>[{source:'Блог',state:'ok',detail:'',items}]
 const ai=async(_,groups)=>groups.map(([i])=>({title:i.title,summary:i.text,label:'analysis'}))
 const options={now,force:true,load:load(review),ai}

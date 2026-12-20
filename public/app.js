@@ -8,6 +8,7 @@ import {makeReader} from './reader.js'
 import {panels} from './panels.js'
 const $=selector=>document.querySelector(selector)
 const params=new URLSearchParams(location.search)
+const localWorker=!!document.querySelector('meta[name=local-worker]')
 let demo=params.has('demo'), data, busy=false, timer, snapshots
 const icons={
  key:'M14 12a5.5 5.5 0 1 0-2-2L3 19v3h4v-3h3v-3zM17 6h.1',
@@ -168,6 +169,7 @@ function statusRows(checks){
 const config=settings({demo,esc,ext,icon,long,topics,modal,statusRows,check:refresh})
 const reader=makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,card,headlineList,modal,toast,navigate,notice})
 function render(demos,initial){
+  $('#mast').classList.remove('no-issue')
   if(demo)config.set(demos[0].report,demos[0].observations||[])
   else if(!data.latest||data.day===data.latest)config.set(data.report)
   $('#tools').inert=$('#tools').hidden
@@ -188,7 +190,14 @@ function toast(s){
 async function load(day,initial=false,signal){
   const url=demo?'/demo.json':'/api/digest'+(day?'?day='+encodeURIComponent(day):'')
   const result=await fetch(url,{signal})
-  if(!result.ok)throw Error(result.status===404?'Выпуск не найден':'Нет связи с сервером')
+  if(!result.ok){
+    if(result.status===404)throw Error('Выпуск не найден')
+    if(localWorker&&!demo&&result.status===503){
+      const body=await result.json().catch(()=>null)
+      if(body?.error)throw Error(body.error)
+    }
+    throw Error('Нет связи с сервером')
+  }
   const body=await result.json()
   signal?.throwIfAborted()
   if(demo){
@@ -198,7 +207,13 @@ async function load(day,initial=false,signal){
     data={...(body.find(i=>i.day===day)||body[0]),archive}
   }else{
     if(!body.report){
-      $('#feed').innerHTML='<div class="panel empty"><h2>Проверок пока не было</h2><p>Запустите проверку в настройках или включите демо вверху.</p></div>'
+      $('#mast').classList.add('no-issue')
+      reader.setRules(body.sourceRules)
+      const hint=localWorker?'Запустите сбор в настройках. Для пересказов добавьте ключ ИИ. Сохранённые примеры доступны в демо без ключа.':
+        'Запустите проверку в настройках или включите демо вверху.'
+      $('#feed').innerHTML='<div class="panel empty"><h2>Проверок пока не было</h2><p>'+hint+'</p>'+
+        '<button id="startSettings">Открыть настройки</button></div>'
+      $('#startSettings').onclick=()=>$('#settings').click()
       $('#tools').inert=true
       config.set(null)
       return
@@ -382,6 +397,7 @@ function placeTip(target){
 }
 for(const event of ['focusin','pointerover','pointerdown'])document.addEventListener(event,e=>placeTip(e.target))
 try{
+  if(localWorker&&!demo)$('#mast').classList.add('no-issue')
   await load(params.has('all')||params.has('version')||params.has('from')?null:params.get('day'),true)
   if(params.get('panel')==='journal'){
     await config.reload()

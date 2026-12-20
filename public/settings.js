@@ -18,17 +18,12 @@ export function settings({demo,esc,ext,icon,long,topics,modal,statusRows,check})
   runAt.setUTCHours(5,0,0,0)
   const hour=runAt.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
-  $('#schedule').textContent='Автосбор ежедневно в 05:00 UTC · '+hour+' по вашему времени ('+zone+').'
+  const local=document.querySelector('meta[name=local-worker]')?.content
+  $('#schedule').textContent=local==='manual'?'Локальный сбор вручную · SQLite':
+    'Автосбор ежедневно в 05:00 UTC · '+hour+' по вашему времени ('+zone+').'+(local?' Пока запущен npm start.':'')
   $('#mode').setAttribute('aria-checked',String(demo))
   $('#mode').title=demo?'Открыть живую ленту':'Открыть сохранённые выпуски без ключей'
-  $('#mode').onclick=()=>{
-    if(demo&&document.querySelector('meta[name=offline-demo]')){
-      modal('Локальное демо','<p>Для работы с ключами и проверки источников нужен запущенный Worker.</p>'+
-        ext('https://butcher-hero-digest.andreyvoytov.workers.dev/','Открыть рабочую ленту'))
-      return
-    }
-    location.assign(demo?'/':'/?demo=1')
-  }
+  $('#mode').onclick=()=>location.assign(demo?'/':'/?demo=1')
   for(const id of ['refresh','checkDates','addKey'])$('#'+id).hidden=demo
   $('#journal').insertAdjacentHTML('afterbegin',icon('clock'))
   $('#editSources').insertAdjacentHTML('afterbegin',icon('studio'))

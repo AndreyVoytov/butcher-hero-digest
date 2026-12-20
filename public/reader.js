@@ -92,7 +92,8 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
     scrollTo(0,Math.max(0,top-$('#mast').getBoundingClientRect().bottom-8))
     node.focus({preventScroll:true})
   }
-  const sourceConfig=()=>data?.sourceRules?.profiles?data.sourceRules:defaults()
+  let initialRules
+  const sourceConfig=()=>data?.sourceRules||initialRules||defaults()
   const platformPick=pickList($('#platform'),'Площадки',icon,esc,v=>{sites=v;pinned='';scrollTo(0,0);paint()})
   const typePick=pickList($('#types'),'Типы',icon,esc,v=>{
     types=v;pinned=''
@@ -187,9 +188,10 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
   }
   $('#editSources').onclick=()=>editSources({config:sourceConfig(),esc,modal,demo,icon,badge,apply:next=>{
     if(data)data.sourceRules=next
+    else initialRules=next
     $('dialog').close()
     if(data)paint()
-    toast('Список сохранён для всех')
+    toast('Список сохранён')
   }})
   function showResults(plan,cards,includeExtra){
     const results=$('#results')
@@ -404,5 +406,5 @@ export function makeReader({demo,badge,esc,ext,long,icon,topics,plural,entry,car
       if(pinned&&!pending)jump(current())
     }else if(initial)await restore()
   }
-  return {render,transition}
+  return {render,transition,setRules:rules=>{initialRules=rules}}
 }
